@@ -19,8 +19,10 @@ const GRADE_NAMES = ['Forgot', 'Hard', 'Good', 'Easy']
 const GRADE_CLASS = ['btn-miss', 'btn-warning', 'btn-success', 'btn-info']
 /** Cards that come back within this window are shown again in the same session. */
 const RETRY_WINDOW = 15 * 60_000
+/** Cards per round; after a round you choose whether to do more. */
+const ROUND = 20
 
-type Loaded = { cards: Record<string, ReviewCard>; faces: Record<string, CardFace>; queue: string[]; total: number; nextDue?: Date }
+type Loaded = { cards: Record<string, ReviewCard>; faces: Record<string, CardFace>; queue: string[]; rest: string[]; total: number; nextDue?: Date }
 
 export default function Review() {
   const toast = useToast()
@@ -38,15 +40,35 @@ export default function Review() {
       const faces = cardFaces(custom)
       const known = cards.filter(c => showable(c, faces))
       const now = new Date()
-      const queue = buildQueue(known, now)
+      const all = buildQueue(known, now)
+      const queue = all.slice(0, ROUND)
       const later = known.filter(c => c.fsrs.state !== State.New && new Date(c.fsrs.due) > now).map(c => new Date(c.fsrs.due))
       const nextDue = later.length ? new Date(Math.min(...later.map(Number))) : undefined
-      setS({ cards: Object.fromEntries(known.map(c => [c.id, c])), faces, queue, total: queue.length, nextDue })
+      setS({ cards: Object.fromEntries(known.map(c => [c.id, c])), faces, queue, rest: all.slice(ROUND), total: queue.length, nextDue })
     })().catch(e => toast(`Couldn't load your review: ${e.message}`, 'error'))
     return () => audio.stop()
   }, [toast])
 
   if (!s) return <main className="screen"><p className="muted">Loading…</p></main>
+
+  // A round is done but more cards are due: stop here or do another round.
+  if (!s.queue.length && s.rest.length) {
+    const more = () => {
+      const queue = s.rest.slice(0, ROUND)
+      setS({ ...s, queue, rest: s.rest.slice(ROUND), total: queue.length })
+    }
+    return (
+      <main className="screen">
+        <h1>Round done ✓</h1>
+        <div className="card">
+          <p className="text-5xl font-extrabold text-primary mb-2">{reviewed}</p>
+          <p className="muted">cards reviewed. {s.rest.length} more {s.rest.length === 1 ? 'is' : 'are'} due today. They wait until you come back.</p>
+        </div>
+        <button className="btn btn-primary btn-block btn-big" onClick={more}>Review {Math.min(ROUND, s.rest.length)} more</button>
+        <Link className="btn btn-tonal btn-block btn-big mt-3" to={from} style={{ textDecoration: 'none' }}>Stop for now</Link>
+      </main>
+    )
+  }
 
   if (!s.queue.length) {
     const later = Object.values(s.cards).filter(c => c.fsrs.state !== State.New).map(c => +new Date(c.fsrs.due))

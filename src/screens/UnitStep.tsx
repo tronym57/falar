@@ -48,7 +48,7 @@ export default function UnitStep() {
 
       {done && (
         <div className="status-bar">
-          <span><b>✓ Completed</b>{best !== undefined && <span className="muted"> · best {Math.round(best * 100)}%</span>}</span>
+          <span className="status-text"><b>✓ Completed</b>{best !== undefined && <span className="small block">Best score: {Math.round(best * 100)}%</span>}</span>
           <button className="btn btn-sm btn-ghost" onClick={() => save(() => markStepNotDone(unit.n, meta.slug), `${meta.title} marked as not done.`)}>Mark as not done</button>
         </div>
       )}

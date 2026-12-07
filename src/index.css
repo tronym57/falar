@@ -163,7 +163,7 @@ p { margin: 0 0 10px; }
 /* Direction C (see STYLEGUIDE "Card or flat?"): text sits flat and full width; only what you tap is a tile.
    A flat section: no box, 48 px and one hairline above it (none right after a heading or label). */
 .sect { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
-h1 + .sect, .section-label + .sect, .step-head + .sect, .sect:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .sect:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .sect > h2:first-child, .sect > h3:first-child { margin-top: 0; }
 /* Info rows inside a flat section: spacing instead of lines. */
 .sect > .row { border-bottom: 0; padding: 12px 0; }
@@ -499,6 +499,9 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .sect:first-child { marg
 .status-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; margin: -4px 0 20px;
   background: var(--tint); color: var(--tonal-fg); border-radius: 14px; }
 .status-bar .btn { color: var(--tonal-fg); }
+.status-text { line-height: 1.35; }
+.status-text .small { opacity: .8; }
+.status-bar .btn { flex-shrink: 0; }
 .practise-card { margin-top: 48px; background: var(--tint); border-color: transparent; box-shadow: none; }
 .practise-card .btn-big { margin-top: 8px; }
 .practise-card .tried { margin: 4px 0 6px; }
