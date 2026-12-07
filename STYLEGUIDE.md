@@ -75,7 +75,13 @@ Surfaces: page `#f3f5f2` / `#0f1312`, card `#ffffff` / `#182019`, raised hover `
 - **Cards:** radius 18, padding 20, level-1 depth. Tappable cards get a chevron and a pressed state.
 - **Buttons grow with their label.** Never a fixed height: a label that wraps makes the button taller (min height = its size). Round icon buttons (`btn-circle`) are the only fixed ones. Check new screens at 320 px (iPhone SE).
 - **Stacked full-width buttons get a 10 px gap** (global rule on `.btn-block + .btn-block`). Never let two buttons touch.
-- **Card or flat?** Use a card for a single-tap tile (a banner like Daily review) or a short list. A form with several controls (chips, selectors, a start button) sits flat on the page (`.flat-section`, hairlines above and below) so it uses the full width.
+- **Card or flat? (direction C, Dec 2026; live on Desenrasca, the model for other screens)** Text sits flat on the page at full width; only what you tap gets a tile.
+  - **Flat:** headings, explanations, forms with several controls (`.flat-section`).
+  - **Soft tile** (surface colour, radius 16, padding 16, no border or shadow): a phrase to play or save, an answer option, a single-tap banner (Daily review), a list row you tap.
+  - **Tinted panel:** tips and notes (amber), rules (green tint), never plain grey text.
+  - **Small actions are round 44 px icon buttons** (▶, ＋, ✓) beside the text, not rows of labelled buttons, so the Portuguese stays the strongest thing.
+  - **Breathing room:** 48 px plus one hairline between sections (e.g. two questions), 24–32 px between groups inside a section, 10 px between tiles, 4–8 px inside an item. Never a line between items of one section.
+  - A box around a whole section is the exception (the one "Practise it now" call to action), not the default.
 - **Mistakes** use the soft apricot `--miss-*` tokens, never alarm red (and never green). Red stays for real errors (failed save, broken audio).
 - **Panels:** rule = tint + green accent bar; tip = amber; Portugal-vs-Brazil = flag stripe.
 - **Tab bar:** active tab shows a tonal pill behind the icon, green label.

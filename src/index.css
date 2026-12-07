@@ -227,20 +227,6 @@ p { margin: 0 0 10px; }
 /* Ask */
 .title-row { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; }
 .title-row h1 { margin: 0; }
-.ask-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
-.ask-input { font-size: 17px; resize: none; }
-/* Flat on the page, full width: a hairline between questions instead of a box around each. */
-.ask-answer { border-top: 1px solid var(--line); padding: 20px 0 24px; }
-.ask-q-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-.ask-q { flex: 1; font-weight: 600; margin: 0; }
-.ask-delete { flex: none; margin: -4px -8px 0 0; color: var(--muted); font-size: 16px; }
-.ask-error { margin: 12px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--color-error); }
-.ask-say { padding: 10px 0; }
-.ask-say + .ask-say { border-top: 1px solid var(--line); }
-.ask-pt { font-size: 19px; font-weight: 600; line-height: 1.4; }
-.ask-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.ask-note { margin-top: 8px; color: var(--muted); }
-.ask-meaning { margin: 32px 4px 8px; text-align: center; }
 .continue-row { color: inherit; text-decoration: none; }
 .dock { border-top: 1px solid var(--line); height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   background: var(--surface-1); box-shadow: 0 -2px 12px rgb(16 48 34 / 0.06); }
@@ -578,21 +564,11 @@ p { margin: 0 0 10px; }
 .info-banner p { margin: 2px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
 .info-icon { font-size: 20px; line-height: 1.2; color: var(--color-info); font-weight: 700; }
 
-/* Desenrasca: refinements, waiting */
-.ask-refined { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
-.ask-wait { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 4px 0; }
-.ask-refine-open { margin-top: 16px; }
-.ask-refine { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-.ask-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.ask-refine-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* Answer feedback: why a near-miss is wrong; "I don't know" under Check */
 .feedback .why { font-size: 15px; opacity: .9; }
 .dont-know { margin-top: 8px; color: var(--muted); }
 
-/* Desenrasca: the question is the section's title, stronger than the answers under it */
-.ask-q { font-size: 21px; font-weight: 700; line-height: 1.3; }
-.ask-refined .ask-q { font-size: 18px; }
 
 /* Parts of a long practice */
 .practice-head .part-tag { min-width: 0; font-weight: 600; }
@@ -648,3 +624,38 @@ p { margin: 0 0 10px; }
 .feedback .why-btn { border: 1px solid color-mix(in oklab, currentColor 25%, transparent); }
 .feedback .why-ai { font-size: 15px; }
 .answer-diff.right { border-color: var(--color-success); background: color-mix(in oklab, var(--color-success) 10%, var(--surface-1)); }
+
+/* ---------- Desenrasca (direction C): text flat and full width, only what you tap is a tile ---------- */
+.ask-form { display: flex; flex-direction: column; gap: 12px; }
+.ask-input { font-size: 17px; resize: none; }
+/* Lots of room between questions: one hairline, then 48 px above the next question. */
+.ask-answer { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+.ask-form + .ask-answer, .ask-form + .ask-error + .ask-answer { border-top: 0; padding-top: 0; }
+.ask-q-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 20px; }
+.ask-q { flex: 1; margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3; }
+.ask-delete { flex: none; margin: -4px -10px 0 0; color: var(--muted); font-size: 16px; }
+/* A phrase you can say: soft tile, Portuguese strongest, round actions on the right. */
+.ask-say { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 16px; background: var(--surface-1); }
+.ask-say + .ask-say { margin-top: 10px; }
+.ask-say-text { flex: 1; min-width: 0; }
+.ask-pt { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.35; }
+.ask-en { margin: 4px 0 0; color: var(--muted); }
+.ask-actions { display: flex; gap: 8px; flex: none; }
+.ask-icon { width: 44px; height: 44px; min-height: 44px; background: var(--tonal-bg); color: var(--tonal-fg); border: 0; font-size: 16px; }
+.ask-icon.playing { background: var(--color-primary); color: var(--color-primary-content); }
+.ask-icon.saved { background: transparent; color: var(--color-primary); }
+/* Tips look different from answers: amber panel. Plain text sits on the page. */
+.ask-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--amber-bg); font-size: 15px; line-height: 1.45; }
+.ask-text { margin: 12px 0 0; }
+.ask-wait { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 4px 0; }
+.ask-error { margin: 16px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--color-error); }
+/* A follow-up in the same question: its own sub-heading, with room above. */
+.ask-refined { margin-top: 32px; }
+.ask-refined .ask-q { font-size: 18px; }
+.ask-refined .ask-q-row { margin-bottom: 14px; }
+.ask-refine-open { margin-top: 24px; }
+.ask-refine { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask-refine-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.ask-meaning { margin: 64px 4px 8px; text-align: center; }
+

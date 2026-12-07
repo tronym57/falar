@@ -109,22 +109,26 @@ function Turn({ q, a, clip: base, streaming, refinement, onDelete }: { q: string
         <p className="ask-wait" role="status"><span className="loading loading-dots loading-md text-primary" /> Finding what to say…</p>
       )}
       {blocks.map((b, i) => {
-        if (b.kind === 'note') return <p key={i} className="small ask-note">💡 {b.text}</p>
-        if (b.kind === 'text') return <p key={i}>{b.text}</p>
+        if (b.kind === 'note') return <p key={i} className="ask-note">💡 {b.text}</p>
+        if (b.kind === 'text') return <p key={i} className="ask-text">{b.text}</p>
         const clip = `${base}-${i}`
         const done = !streaming || i < blocks.length - 1
         const br = done ? bpProblems(b.pt) : []
+        const isSaved = saved.has(fold(b.pt))
+        // Something you can say: a tile, with its two actions as round buttons beside it.
         return (
           <div key={i} className="ask-say">
-            <p className="ask-pt" lang="pt-PT">{b.pt}</p>
-            {b.en && <p className="muted">{b.en}</p>}
-            {br.length > 0 && <p className="small text-warning">⚠ This may be Brazilian: {br.join('; ')}</p>}
+            <div className="ask-say-text">
+              <p className="ask-pt" lang="pt-PT">{b.pt}</p>
+              {b.en && <p className="ask-en">{b.en}</p>}
+              {br.length > 0 && <p className="small text-warning">⚠ This may be Brazilian: {br.join('; ')}</p>}
+            </div>
             {done && (
               <div className="ask-actions">
-                <button className={'btn btn-tonal btn-sm' + (playing === clip ? ' playing' : '')} onClick={() => audio.speak(clip, b.pt)}>{playing === clip ? '🔊 Playing' : '▶ Listen'}</button>
-                {saved.has(fold(b.pt))
-                  ? <button className="btn btn-ghost btn-sm" onClick={() => toast('Already in My words. Find it in the Vocab tab.')}>Saved ✓</button>
-                  : <button className="btn btn-tonal btn-sm" onClick={() => b.en ? save(b.pt, b.en) : toast('This one has no English meaning to save it with.')}>＋ Save to practise</button>}
+                <button className={'btn btn-circle ask-icon' + (playing === clip ? ' playing' : '')} aria-label={playing === clip ? 'Playing' : `Listen: ${b.pt}`} onClick={() => audio.speak(clip, b.pt)}>{playing === clip ? '🔊' : '▶'}</button>
+                {isSaved
+                  ? <button className="btn btn-circle ask-icon saved" aria-label="Saved to My words" onClick={() => toast('Already in My words. Find it in the Vocab tab.')}>✓</button>
+                  : <button className="btn btn-circle ask-icon" aria-label={`Save to practise: ${b.pt}`} onClick={() => b.en ? save(b.pt, b.en) : toast('This one has no English meaning to save it with.')}>＋</button>}
               </div>
             )}
           </div>
