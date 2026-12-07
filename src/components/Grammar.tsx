@@ -41,7 +41,7 @@ function Section({ s }: { s: GrammarSection }) {
       )
     case 'examples':
       return (
-        <div className="card">
+        <div className="examples">
           <h3>Examples</h3>
           {s.items.map(e => <AudioRow key={e.id} id={e.id} pt={e.pt} en={e.en} />)}
         </div>

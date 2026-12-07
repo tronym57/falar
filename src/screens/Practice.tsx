@@ -306,7 +306,7 @@ function Results({ mode, unit, step, items, closeTo, next, score, firstTry, onRe
       </div>
 
       {byPart && (
-        <div className="card">
+        <div className="sect">
           <h2>By part</h2>
           {PARTS.filter(p => byPart[p.id]).map(p => {
             const r = byPart[p.id]!
@@ -322,7 +322,7 @@ function Results({ mode, unit, step, items, closeTo, next, score, firstTry, onRe
       )}
 
       {missed.length > 0 && (
-        <div className="card">
+        <div className="sect">
           <h2>To review</h2>
           {missed.map(x => <p key={x.id} className="missed">{describe(x)}</p>)}
         </div>

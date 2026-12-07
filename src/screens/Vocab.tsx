@@ -89,7 +89,7 @@ export default function Vocab() {
         <button className="btn btn-tonal btn-block btn-big" style={{ marginBottom: 32 }} onClick={() => setAdding(true)}>+ Add a word you heard</button>
       )}
 
-      <section className="card">
+      <section className="sect">
         <p className="muted">{shown.length} {shown.length === 1 ? 'item' : 'items'}</p>
         {shown.length === 0 && <p>{filter === 'mine' ? 'You haven’t added any words yet.' : 'Nothing matches.'}</p>}
         {shown.map(f => {

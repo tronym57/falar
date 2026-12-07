@@ -45,7 +45,7 @@ export default function LookAlikes() {
           </button>
         )
         return (
-          <section key={p.id} className="card">
+          <section key={p.id} className="sect">
             <h2 style={{ marginBottom: 2 }}>{p.words[0].pt} <span className="muted" style={{ fontWeight: 400 }}>/</span> {p.words[1].pt}</h2>
             <p className="muted small" style={{ marginBottom: 8 }}>{p.why}</p>
             {p.words.map(w => (

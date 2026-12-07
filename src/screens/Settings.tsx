@@ -20,12 +20,12 @@ export default function Settings() {
   return (
     <main className="screen">
       <h1>Settings</h1>
-      <div className="card">
+      <div className="sect">
         <div className="row"><span>Connection</span><span className="muted">{online ? 'Online' : 'Offline ✓ app still works'}</span></div>
         <div className="row"><span>Version</span><span className="muted">{__APP_VERSION__}</span></div>
       </div>
       <p className="section-label">Look &amp; sound</p>
-      <div className="card">
+      <div className="sect">
         <div className="row"><span>Mode</span>
           <div className="flex gap-2" role="radiogroup" aria-label="Mode">
             {MODES.map(m => (

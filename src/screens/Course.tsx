@@ -39,7 +39,7 @@ export default function Course() {
       })}
 
       <p className="section-label">Later in A1</p>
-      <div className="card">
+      <div className="tile-list">
         {later.map(u => (
           <button key={u.n} className="row tap locked-row" onClick={() => toast(`Unit ${u.n} isn't built yet. Units 0–3 come first.`)}>
             <span className="flex items-center gap-3"><span className="unit-n">{u.n}</span>{u.title}</span>

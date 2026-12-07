@@ -99,7 +99,7 @@ function DialogueView({ d }: { d: Dialogue }) {
   const ids = d.lines.map(l => l.id)
   const isPlaying = ids.includes(playing ?? '')
   return (
-    <section className="card">
+    <section className="sect">
       <h2>{d.title}</h2>
       <p className="muted">{d.en}</p>
       <button className="btn btn-primary btn-sm my-2" onClick={() => (isPlaying ? audio.stop() : audio.playAll(ids))}>
@@ -129,7 +129,7 @@ function DialogueView({ d }: { d: Dialogue }) {
 
 function Phrases({ unit }: { unit: Unit }) {
   return (
-    <section className="card">
+    <section className="sect">
       {unit.phrases.map(p => (
         <AudioRow key={p.id} id={p.id} pt={p.pt} en={p.en} extra={p.note && <span className="note">{p.note}</span>} />
       ))}
@@ -139,7 +139,7 @@ function Phrases({ unit }: { unit: Unit }) {
 
 function Vocab({ unit }: { unit: Unit }) {
   return (
-    <section className="card">
+    <section className="sect">
       {unit.vocab.map(v => (
         <AudioRow key={v.id} id={v.id} pt={v.pt} en={v.en} extra={v.note && <span className="note">{v.note}</span>} />
       ))}
@@ -215,7 +215,7 @@ function Shadowing({ d }: { d: Dialogue }) {
   }
 
   return (
-    <section className="card">
+    <section className="sect">
       <h2>🔁 Shadowing: {d.title}</h2>
       <p className="muted">Listen, record yourself saying the line, then hear both back to back. Copy the rhythm, not just the words.</p>
       {d.lines.map(l => {

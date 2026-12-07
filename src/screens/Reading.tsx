@@ -100,7 +100,7 @@ function AnyTopic() {
     } finally { setBusy(false) }
   }
   return (
-    <section className="card ai-card">
+    <section className="sect ai-card">
       <h2>✨ Read about anything</h2>
       <p className="muted">Type a topic. You get a short A1 text in European Portuguese with every word explained and 5 questions.</p>
       <div className="talk-input" style={{ marginTop: 12 }}>

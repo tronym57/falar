@@ -32,7 +32,7 @@ export default function Unit() {
       <p className="section-label" style={{ marginTop: 12, marginBottom: 4 }}>Unit {unit.n}</p>
       <h1 style={{ marginTop: 0, marginBottom: 8 }}>{unit.title}</h1>
       <p className="muted" style={{ marginBottom: 24 }}>{unit.scene}</p>
-      <div className="card step-list">
+      <div className="tile-list step-list">
         {unitSteps.map((step, i) => {
           const p = progress?.[step.slug]
           const open = hasContent && step.ready

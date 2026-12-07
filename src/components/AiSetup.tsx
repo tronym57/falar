@@ -26,7 +26,7 @@ export function AiSetup({ onDone }: { onDone?: () => void }) {
   }
 
   return (
-    <section className="card ai-setup">
+    <section className="sect ai-setup">
       <h2>Connect Gemini (free)</h2>
       <p className="muted">The conversation partner and reading on any topic use Google's Gemini AI. It's free with your own API key:</p>
       <ol className="steps-list">
@@ -49,7 +49,7 @@ export function NameSetting() {
   const { name } = useAi()
   const [me, setMe] = useState(name)
   return (
-    <section className="card">
+    <section className="sect">
       <label className="small muted" htmlFor="my-name">Your first name, for the greeting and conversation characters</label>
       <div className="row-btns" style={{ marginTop: 6 }}>
         <input id="my-name" className="input" value={me} onChange={e => setMe(e.target.value)} autoComplete="given-name" />
@@ -65,7 +65,7 @@ export function AiSettings() {
   const { connected, model } = useAi()
   if (!connected) return <AiSetup />
   return (
-    <section className="card">
+    <section className="sect">
       <h2>Conversation partner</h2>
       <p className="muted">Connected to Gemini{model ? ` (${model.replace('models/', '')})` : ''}. Used for conversations and reading on any topic.</p>
       <button className="btn btn-ghost btn-block mt-3" onClick={() => {

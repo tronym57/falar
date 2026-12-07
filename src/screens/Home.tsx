@@ -64,7 +64,7 @@ export default function Home() {
 
       {open.length > 0 && <>
         <p className="section-label">Pick up where you stopped</p>
-        <div className="card step-list">
+        <div className="tile-list step-list">
           {open.slice(0, 3).map(({ s, answered, total, to }) => (
             <Link key={s.key} className="row tap continue-row" to={to}>
               <span>

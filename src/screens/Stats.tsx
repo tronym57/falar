@@ -33,7 +33,7 @@ function Body({ s }: { s: S }) {
     </div>
 
     <p className="section-label">Last 30 days</p>
-    <div className="card">
+    <div className="sect">
       <Activity days={s.days} />
       <p className="muted mt-3">
         This week: <b className="text-base-content">{s.thisWeek}</b> answers and reviews, {duration(s.minutesThisWeek)}.{' '}
@@ -42,7 +42,7 @@ function Body({ s }: { s: S }) {
     </div>
 
     <p className="section-label">Words</p>
-    <div className="card">
+    <div className="sect">
       {wordsTotal === 0 ? <p className="muted">Words appear here once you finish a unit’s Key phrases or Vocabulary step.</p> : <>
         <div className="stat-bar" role="img" aria-label={`${s.words.known} known well, ${s.words.learning} learning, ${s.words.notStarted} not started`}>
           {s.words.known > 0 && <span className="known" style={{ flexGrow: s.words.known }} />}
@@ -58,14 +58,14 @@ function Body({ s }: { s: S }) {
     </div>
 
     <p className="section-label">Practice</p>
-    <div className="card">
+    <div className="sect">
       <Row k="Questions answered" v={s.answers} />
       {s.rightShare !== null && <Row k="Answers right" v={`${Math.round(s.rightShare * 100)}%`} />}
       <Row k="Review cards done" v={s.reviews} />
     </div>
 
     <p className="section-label">Course</p>
-    <div className="card">
+    <div className="sect">
       <Row k="Steps finished" v={`${s.steps.done} of ${s.steps.total}`} />
       <progress className="progress progress-primary w-full my-3" value={pct(s.steps.done, s.steps.total)} max={100} />
       <Row k="Units complete" v={`${s.unitsComplete} of ${s.unitsTotal}`} />

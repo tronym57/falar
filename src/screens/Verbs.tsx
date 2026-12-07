@@ -116,7 +116,7 @@ export function VerbScreen() {
       <p className="muted">{v.en}</p>
       <div className="flex gap-2" style={{ margin: '8px 0 14px' }}><span className="badge badge-ghost">{v.kind}</span><MasteryBadge m={mastery?.[v.id]} /></div>
 
-      <section className="card">
+      <section className="sect">
         <div className="step-head" style={{ marginBottom: 4 }}>
           <h3 style={{ margin: 0 }}>Present tense</h3>
           <button className="btn btn-sm btn-tonal" onClick={() => (playingTable ? audio.stop() : audio.playAll(allForms))}>
@@ -130,7 +130,7 @@ export function VerbScreen() {
 
       {v.note && <div className="card tip"><h3>💡 Good to know</h3><p>{v.note}</p></div>}
 
-      <section className="card">
+      <section className="sect">
         <h3>Examples</h3>
         {v.examples.map(x => <AudioRow key={x.id} id={x.id} pt={x.pt} en={x.en} />)}
       </section>

@@ -97,7 +97,7 @@ export function BackupSettings() {
   }
 
   return (
-    <section className="card">
+    <section className="sect">
       <h2>Backup</h2>
       {!st.connected ? (
         <>
@@ -220,7 +220,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
       )}
 
       {mode === 'github' && !found && (
-        <section className="card">
+        <section className="sect">
           <h2>Restore from GitHub</h2>
           <p className="muted">Paste the token you saved in your password manager. Lost it? Create a new one:</p>
           <TokenSteps />
