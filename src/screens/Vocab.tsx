@@ -95,7 +95,7 @@ export default function Vocab() {
         {shown.map(f => {
           const st = status(pairOf(f.id), f.unit, now)
           return (
-            <div key={f.id}>
+            <div key={f.id} className="vocab-item">
               <AudioRow id={f.id} pt={f.pt} en={f.en} tts={f.custom} aside={<span className={'badge badge-sm badge-soft ' + st.cls}>{st.label}</span>} />
               {f.custom && (
                 <button className="btn btn-xs btn-ghost text-error px-0" onClick={async () => {

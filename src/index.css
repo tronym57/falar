@@ -255,6 +255,8 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .se
   border: 0; border-radius: 14px; background: var(--surface-1); font: inherit; color: inherit; text-align: left;
   transition: background-color 120ms ease; }
 .audio-row:last-child { margin-bottom: 0; }
+.vocab-item { margin-bottom: 8px; }
+.vocab-item > .audio-row { margin-bottom: 0; }
 .audio-row:active { background: var(--surface-2); }
 .audio-row.playing { background: var(--tint); }
 .audio-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--tonal-bg); color: var(--tonal-fg);
