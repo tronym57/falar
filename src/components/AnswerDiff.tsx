@@ -1,6 +1,7 @@
 import type { Exercise } from '../content/types'
 import type { Answer } from './Exercises'
 import { wordDiff, type Piece } from '../diff'
+import { audio, useAudio } from '../audio'
 
 /** Typed answers: once answered, the field gives way to the answer box. Picked options and table answers don't need it. */
 export const isTyped = (ex: Exercise) =>
@@ -14,8 +15,9 @@ export const isSlip = (ex: Exercise, a: Answer) => isTyped(ex) && a.result.ok &&
  * Right under the question: the correct answer in big type, and what you wrote with the differences marked.
  * When it's right, just the correct spelling, so it's quick to read.
  */
-export function AnswerDiff({ answer }: { answer: Answer }) {
+export function AnswerDiff({ answer, clip }: { answer: Answer; clip?: string | null }) {
   const { given, result } = answer
+  const { playing } = useAudio()
   const d = wordDiff(given, result.expected)
   const off = d.given.some(p => p.mark !== 'ok') || d.expected.some(p => p.mark !== 'ok')
   const kind = !result.ok ? 'off' : off ? 'slip' : 'right'
@@ -26,7 +28,13 @@ export function AnswerDiff({ answer }: { answer: Answer }) {
         <p className="ad-given" lang="pt-PT"><Words pieces={d.given} side="given" /></p>
       </>}
       <p className="ad-label">{kind === 'off' ? 'Correct answer' : kind === 'slip' ? 'Correct spelling' : 'Your answer ✓'}</p>
-      <p className="ad-expected" lang="pt-PT">{kind === 'right' ? result.expected : <Words pieces={d.expected} side="expected" />}</p>
+      {/* With a recording, tap the answer to hear it again. */}
+      {clip
+        ? <button className="ad-expected ad-play tap" lang="pt-PT" onClick={() => audio.play(clip)} aria-label={`Hear it again: ${result.expected}`}>
+          {kind === 'right' ? result.expected : <Words pieces={d.expected} side="expected" />}
+          <span className="ad-speaker" aria-hidden>{playing === clip ? '🔊' : '▶'}</span>
+        </button>
+        : <p className="ad-expected" lang="pt-PT">{kind === 'right' ? result.expected : <Words pieces={d.expected} side="expected" />}</p>}
     </div>
   )
 }

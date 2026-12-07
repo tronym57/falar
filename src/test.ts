@@ -3,6 +3,7 @@ import type { Exercise, Part, ReadingText, Unit, Verb } from './content/types'
 import { listeningExtras, dialogueQuestions, lineExercise } from './listening'
 import { readingQuestions, readingTexts } from './content/reading'
 import { verbQuestions, verbs } from './verbs'
+import { a1Content } from './content'
 
 export const PARTS: { id: Part; title: string }[] = [
   { id: 'vocab', title: 'Vocabulary & phrases' },
@@ -41,6 +42,26 @@ const answersFor = (pt: string) =>
     return bare !== v ? [v, bare] : [v]
   }))]
 
+const addressee = Object.fromEntries(Object.values(a1Content).flatMap(u => u.phrases).filter(p => p.to).map(p => [p.id, p.to]))
+
+/**
+ * "Translate into Portuguese" for one word or phrase, so the English says exactly what's asked:
+ * - a phrase with "you" says who it's for: (to a friend) for tu, (polite) for você;
+ * - "português / portuguesa" asks one form at a time: Portuguese (a man) or (a woman);
+ * - nothing when the Portuguese is the English word ("Portugal"): there's nothing to translate.
+ */
+export function sayQuestion(it: { id: string; pt: string; en: string }, rand: () => number): { en: string; answers: string[] } | null {
+  const bare = (x: string) => x.replace(/^(o|a|os|as|um|uma) /, '').toLowerCase()
+  if (bare(it.pt) === it.en.toLowerCase()) return null
+  const forms = it.pt.split(' / ')
+  if (forms.length === 2 && /\(man \/ woman\)$/.test(it.en)) {
+    const k = rand() < 0.5 ? 0 : 1
+    return { en: it.en.replace(/\(man \/ woman\)$/, k ? '(a woman)' : '(a man)'), answers: answersFor(forms[k]) }
+  }
+  const to = addressee[it.id]
+  return { en: to ? `${it.en} (${to === 'friend' ? 'to a friend' : 'polite'})` : it.en, answers: answersFor(it.pt) }
+}
+
 /** Verbs and reading texts aren't part of a unit; by default all of them are in the pool. */
 export type Extras = { verbs?: Verb[]; texts?: ReadingText[] }
 
@@ -58,7 +79,8 @@ export function questionPool(units: Unit[], rand: () => number, extras: Extras =
   const listening: Exercise[] = []
   for (const it of items) {
     vocab.push({ id: `t-${it.id}-meaning`, type: 'choose', part: 'vocab', prompt: `What does “${it.pt}” mean?`, ...choice(it.en) })
-    vocab.push({ id: `t-${it.id}-say`, type: 'translate', part: 'vocab', en: it.en, answers: answersFor(it.pt) })
+    const say = sayQuestion(it, rand)
+    if (say) vocab.push({ id: `t-${it.id}-say`, type: 'translate', part: 'vocab', ...say })
     listening.push({ id: `t-${it.id}-listen`, type: 'listen-choose', part: 'listening', pt: it.pt, audio: it.id, ...choice(it.en) })
   }
 
@@ -194,7 +216,10 @@ export function lessonQuestions(unit: Unit, step: string, seed = Date.now()): Ex
   const toEn = shuffle(items, rand).map((it, i): Exercise => i % 3 === 2
     ? { id: `l-${it.id}-listen`, type: 'listen-choose', part: 'listening', pt: it.pt, audio: it.id, ...choiceFrom(it.en, meanings) }
     : { id: `l-${it.id}-meaning`, type: 'choose', part: 'vocab', prompt: `What does “${it.pt}” mean?`, ...choiceFrom(it.en, meanings) })
-  const toPt = shuffle(items, rand).map((it): Exercise => ({ id: `l-${it.id}-say`, type: 'translate', part: 'vocab', en: it.en, answers: answersFor(it.pt) }))
+  const toPt = shuffle(items, rand).flatMap((it): Exercise[] => {
+    const say = sayQuestion(it, rand)
+    return say ? [{ id: `l-${it.id}-say`, type: 'translate', part: 'vocab', ...say }] : []
+  })
   return [...toEn, ...toPt]
 }
 
@@ -211,10 +236,11 @@ export function wordQuestions(words: Word[], meanings: string[], prefix: string,
     return { options, answer: options.indexOf(right) }
   }
   return words.map((it, i): Exercise => {
-    const kind = i % 3 === 2 && it.custom ? 0 : i % 3
+    const say = sayQuestion(it, rand)
+    const kind = (i % 3 === 2 && it.custom) || (i % 3 === 1 && !say) ? 0 : i % 3
     switch (kind) {
       case 0: return { id: `${prefix}-${it.id}-meaning`, type: 'choose', part: 'vocab', prompt: `What does “${it.pt}” mean?`, ...choiceFrom(it.en) }
-      case 1: return { id: `${prefix}-${it.id}-say`, type: 'translate', part: 'vocab', en: it.en, answers: answersFor(it.pt) }
+      case 1: return { id: `${prefix}-${it.id}-say`, type: 'translate', part: 'vocab', ...say! }
       default: return { id: `${prefix}-${it.id}-listen`, type: 'listen-choose', part: 'listening', pt: it.pt, audio: it.id, ...choiceFrom(it.en) }
     }
   })

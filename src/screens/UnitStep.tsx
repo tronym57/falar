@@ -28,9 +28,10 @@ export default function UnitStep() {
   const next = unitSteps.slice(i + 1).find(s => s.ready)
   const done = !!progress?.[meta.slug]?.done
   const best = progress?.[meta.slug]?.bestScore
+  const tried = !done && best !== undefined // practised, but not to the pass mark yet
   const count = meta.slug === 'grammar' ? grammarLessonSize(unit)
     : meta.slug === 'speaking' ? speakingQuestions(unit).length
-    : meta.slug === 'phrases' ? unit.phrases.length * 2 : meta.slug === 'vocab' ? unit.vocab.length * 2 : LESSON_LENGTH
+    : meta.slug === 'phrases' || meta.slug === 'vocab' ? lessonQuestions(unit, meta.slug, 1).length : LESSON_LENGTH
 
   const save = async (fn: () => Promise<void>, msg: string) => {
     try { await fn(); toast(msg) } catch (e) { toast(`Couldn't save your progress: ${(e as Error).message}`, 'error') }
@@ -59,12 +60,13 @@ export default function UnitStep() {
       {step === 'speaking' && <SpeakingView unit={unit} />}
 
       <section className="card practise-card" id="practise">
-        <h2>{done ? 'Practise again' : 'Practise it now'}</h2>
+        <h2>{done || tried ? 'Practise again' : 'Practise it now'}</h2>
+        {tried && <p className="tried"><b>Your best so far: {Math.round(best! * 100)}%.</b> Practise again to reach {Math.round(PASS_MARK * 100)}% and complete it.</p>}
         <p className="muted">
-          {meta.slug === 'speaking' ? `${count} things to say out loud: ${unit.speaking.length} prompts, then a role-play of the dialogues.` : `${count} quick questions on this lesson.`}{!done && ` Get ${Math.round(PASS_MARK * 100)}% and it's marked as done.`}
+          {meta.slug === 'speaking' ? `${count} things to say out loud: ${unit.speaking.length} prompts, then a role-play of the dialogues.` : `${count} quick questions on this lesson.`}{!done && !tried && ` Get ${Math.round(PASS_MARK * 100)}% and it's marked as done.`}
         </p>
         <Link className={'btn btn-block btn-big ' + (done ? 'btn-tonal' : 'btn-primary')} to={`/unit/${unit.n}/${meta.slug}/practice`} onClick={() => audio.stop()}>
-          {done ? 'Practise again' : 'Practise now'}
+          {done || tried ? 'Practise again' : 'Practise now'}
         </Link>
         {!done && (
           <button className="btn btn-ghost btn-block mt-2" onClick={() => save(() => markStepDone(unit.n, meta.slug), `${meta.title} marked as done ✓`)}>

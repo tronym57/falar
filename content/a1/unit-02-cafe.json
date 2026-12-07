@@ -291,6 +291,7 @@
       "id": "u2-p04",
       "pt": "O que deseja?",
       "en": "What would you like?",
+      "to": "polite",
       "note": "What staff ask you.",
       "when": "The waiter comes to your table and asks you this."
     },
@@ -298,6 +299,7 @@
       "id": "u2-p05",
       "pt": "Diga!",
       "en": "Yes? / What can I get you?",
+      "to": "polite",
       "note": "Literally \"say!\". Staff use it all the time; it isn't rude.",
       "when": "Behind the counter, the staff look at you and say this."
     },
@@ -349,6 +351,7 @@
       "id": "u2-p13",
       "pt": "Aqui tem.",
       "en": "Here you are.",
+      "to": "polite",
       "when": "Handing over money, or giving someone what they asked for."
     },
     {
@@ -387,6 +390,7 @@
       "id": "u2-p19",
       "pt": "Tem pastéis de nata?",
       "en": "Do you have custard tarts?",
+      "to": "polite",
       "when": "Asking at a bakery if they have custard tarts."
     },
     {

@@ -17,7 +17,8 @@ export type Dialogue = {
   questions?: { id: string; q: string; options: string[]; answer: number; lines?: [number, number] }[]
 }
 
-export type Phrase = { id: string; pt: string; en: string; note?: string; when?: string } // when: a situation to use it in
+// when: a situation to use it in. to: who you say it to, when the English "you" doesn't tell tu from você.
+export type Phrase = { id: string; pt: string; en: string; note?: string; when?: string; to?: 'friend' | 'polite' }
 
 export type VocabItem = { id: string; pt: string; en: string; gender?: 'm' | 'f'; note?: string }
 

@@ -120,6 +120,9 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
   const current = byId[session.queue[0]]
   const remaining = new Set(session.queue).size
   const progress = (session.total - remaining) / session.total
+  // After every question was answered once, the missed ones come back until they're right.
+  const again = current.id in session.firstTry
+  const fixing = Object.keys(session.firstTry).length >= session.total
 
   const onAnswer = (a: Answer) => {
     setAnswer(a)
@@ -129,12 +132,7 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
     if (!a.result.ok && partOf(current) === 'grammar') addGrammarMistake(current).catch(() => {})
     // A soft chime when it's right; any replay below waits for it, so the two don't overlap.
     const chimed = a.result.ok && playChime()
-    // Hear the Portuguese with every answer: the clip of a listening question, or the recorded phrase or word asked about.
-    const recorded = wordOf(current)?.id
-    const clip = current.type === 'listen-choose' ? current.audio ?? current.id
-      : current.type === 'speak' ? current.audio // hear the model answer
-        : current.type === 'dictation' || current.type === 'listen-pick' || current.type === 'listen-gap' ? current.audio
-          : recorded && !recorded.startsWith('my-') ? recorded : null
+    const clip = clipOf(current)
     if (!clip) return
     if (chimed) replayTimer.current = window.setTimeout(() => audio.play(clip), CHIME_MS)
     else audio.play(clip)
@@ -222,13 +220,14 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
         <Link className="btn btn-ghost btn-circle btn-sm text-xl" to={closeTo} aria-label="Close (progress is saved)">✕</Link>
         <div className="run-bar"><motion.div className="run-fill" initial={false} animate={{ width: `${progress * 100}%` }} transition={{ type: 'spring', stiffness: 180, damping: 26 }} /></div>
         {session.parts && <span className="muted count part-tag">Part {session.part}/{session.parts}</span>}
-        <span className="muted count">{Math.min(Object.keys(session.firstTry).length + 1, session.total)}/{session.total}</span>
+        <span className="muted count">{fixing ? `${remaining} to fix` : `${Math.min(Object.keys(session.firstTry).length + 1, session.total)}/${session.total}`}</span>
       </div>
 
       {/* The next question slides in from the right. */}
       <motion.div key={current.id + ':' + turn} data-exercise={current.id} data-session={sessionKey} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}>
+        {again && <p className="again-tag">🔁 Once more: you missed this one earlier</p>}
         <ExerciseView ex={current} locked={!!answer} onAnswer={onAnswer} />
-        {answer && isTyped(current) && <AnswerDiff answer={answer} />}
+        {answer && isTyped(current) && <AnswerDiff answer={answer} clip={clipOf(current)} />}
       </motion.div>
 
       {answer && (() => {
@@ -265,6 +264,15 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
       })()}
     </main>
   )
+}
+
+/** Hear the Portuguese with every answer: the clip of a listening question, or the recorded phrase or word asked about. */
+function clipOf(ex: Exercise) {
+  const recorded = wordOf(ex)?.id
+  return ex.type === 'listen-choose' ? ex.audio ?? ex.id
+    : ex.type === 'speak' ? ex.audio // hear the model answer
+      : ex.type === 'dictation' || ex.type === 'listen-pick' || ex.type === 'listen-gap' ? ex.audio
+        : recorded && !recorded.startsWith('my-') ? recorded : null
 }
 
 type ResultsProps = { mode: Mode; unit?: number; step?: string; items: Exercise[]; closeTo: string; next?: { to: string; label: string }; score: number; firstTry: Record<string, boolean>; onRetry: () => void }

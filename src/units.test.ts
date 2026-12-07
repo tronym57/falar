@@ -30,10 +30,18 @@ describe('units 0–3', () => {
     expect(new Set(t.map(x => x.part ?? 'sentences')).size).toBeGreaterThanOrEqual(6)
   })
 
-  it('accepts either form of "dois / duas" and "alemão / alemã"', () => {
+  it('accepts either form of "dois / duas", and asks "alemão / alemã" one form at a time', () => {
     const say = questionPool(units, rng(1)).vocab.filter(x => x.type === 'translate')
     expect(say.find(x => x.id === 't-u3-v02-say')).toMatchObject({ answers: ['dois', 'duas'] })
-    expect(say.find(x => x.id === 't-u1-v07-say')).toMatchObject({ answers: ['alemão', 'alemã'] })
+    const de = say.find(x => x.id === 't-u1-v07-say')
+    expect([{ en: 'German (a man)', answers: ['alemão'] }, { en: 'German (a woman)', answers: ['alemã'] }]).toContainEqual({ en: de?.type === 'translate' && de.en, answers: de?.type === 'translate' && de.answers })
+  })
+
+  it('says who a "you" phrase is for, and skips words that are the same in English', () => {
+    const say = questionPool(units, rng(1)).vocab.filter(x => x.type === 'translate')
+    expect(say.find(x => x.id === 't-u1-p01-say')).toMatchObject({ en: "What's your name? (to a friend)", answers: ['Como te chamas?'] })
+    expect(say.find(x => x.id === 't-u1-p02-say')).toMatchObject({ en: "What's your name? (polite)" })
+    expect(say.find(x => x.id === 't-u1-v06-say')).toBeUndefined() // Portugal = Portugal
   })
 })
 

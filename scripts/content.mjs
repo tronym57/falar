@@ -224,7 +224,10 @@ function validate(u, errors, seenIds) {
       else if (b - a > 4) err(q.id, '"lines" should cover at most 5 lines')
     }
   }
-  for (const p of u.phrases ?? []) { id(p.id, 'phrase'); pt(p.pt, p.id); str(p.en, `${p.id} en`) }
+  for (const p of u.phrases ?? []) {
+    id(p.id, 'phrase'); pt(p.pt, p.id); str(p.en, `${p.id} en`)
+    if (p.to !== undefined && p.to !== 'friend' && p.to !== 'polite') err(p.id, '"to" must be "friend" or "polite"')
+  }
   for (const v of u.vocab ?? []) {
     id(v.id, 'vocab'); pt(v.pt, v.id); str(v.en, `${v.id} en`)
     if (v.gender && !['m', 'f'].includes(v.gender)) err(v.id, 'gender must be "m" or "f"')

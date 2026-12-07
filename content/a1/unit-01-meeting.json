@@ -270,6 +270,7 @@
       "id": "u1-p01",
       "pt": "Como te chamas?",
       "en": "What's your name?",
+      "to": "friend",
       "note": "To a friend or someone your age.",
       "when": "Meeting someone your age at a party or the beach."
     },
@@ -277,6 +278,7 @@
       "id": "u1-p02",
       "pt": "Como se chama?",
       "en": "What's your name?",
+      "to": "polite",
       "note": "Polite: to strangers and older people.",
       "when": "Meeting an older neighbour, or at a reception desk."
     },
@@ -304,6 +306,7 @@
       "id": "u1-p06",
       "pt": "De onde és?",
       "en": "Where are you from?",
+      "to": "friend",
       "note": "To a friend.",
       "when": "Chatting with someone your age at a bar."
     },
@@ -311,6 +314,7 @@
       "id": "u1-p07",
       "pt": "De onde é?",
       "en": "Where are you from?",
+      "to": "polite",
       "note": "Polite.",
       "when": "Talking to an older person or a stranger."
     },
@@ -339,6 +343,7 @@
       "id": "u1-p11",
       "pt": "És daqui?",
       "en": "Are you from here?",
+      "to": "friend",
       "note": "daqui = de + aqui.",
       "when": "Asking someone at the café if they're local."
     },
@@ -346,6 +351,7 @@
       "id": "u1-p12",
       "pt": "Onde moras?",
       "en": "Where do you live?",
+      "to": "friend",
       "note": "To a friend. Polite: Onde mora?",
       "when": "Asking a new friend where they live."
     },
@@ -392,6 +398,7 @@
       "id": "u1-p19",
       "pt": "Faça favor.",
       "en": "Go ahead. / Here you are.",
+      "to": "polite",
       "note": "Polite. Also said when handing something over.",
       "when": "Someone holds the door for you, or you hand over money at the till."
     },
@@ -399,6 +406,7 @@
       "id": "u1-p20",
       "pt": "Tenha um bom dia!",
       "en": "Have a good day!",
+      "to": "polite",
       "when": "Leaving a shop or saying goodbye to the cashier."
     }
   ],

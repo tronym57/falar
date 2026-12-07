@@ -308,6 +308,7 @@
       "id": "u3-p07",
       "pt": "Tem multibanco?",
       "en": "Do you take cards?",
+      "to": "polite",
       "note": "Multibanco is the Portuguese card network, and also the word for a cash machine.",
       "when": "At a small shop, to check they have a card machine."
     },
@@ -321,12 +322,14 @@
       "id": "u3-p09",
       "pt": "Tem troco?",
       "en": "Do you have change?",
+      "to": "polite",
       "when": "You only have a 20 euro note for a 2 euro coffee."
     },
     {
       "id": "u3-p10",
       "pt": "Aqui tem o troco.",
       "en": "Here's your change.",
+      "to": "polite",
       "when": "The cashier gives you your change."
     },
     {
@@ -369,6 +372,7 @@
       "id": "u3-p17",
       "pt": "Qual é o seu número de telemóvel?",
       "en": "What's your mobile number?",
+      "to": "polite",
       "note": "Polite. To a friend: Qual é o teu número?",
       "when": "Asking someone you've just met for their number."
     },
@@ -376,12 +380,14 @@
       "id": "u3-p18",
       "pt": "Pode repetir o número?",
       "en": "Can you repeat the number?",
+      "to": "polite",
       "when": "You didn't catch all the digits."
     },
     {
       "id": "u3-p19",
       "pt": "Quantos anos tens?",
       "en": "How old are you?",
+      "to": "friend",
       "note": "To a friend. Polite: Quantos anos tem?",
       "when": "Asking a new friend's age."
     },

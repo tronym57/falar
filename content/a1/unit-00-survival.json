@@ -299,6 +299,7 @@
       "id": "u0-p09",
       "pt": "Desculpe",
       "en": "Sorry / Excuse me",
+      "to": "polite",
       "note": "Polite form. With friends: \"desculpa\".",
       "when": "You bump into someone, or want a stranger's attention to ask the way."
     },
@@ -319,6 +320,7 @@
       "id": "u0-p12",
       "pt": "Pode repetir, por favor?",
       "en": "Can you repeat, please?",
+      "to": "polite",
       "when": "Someone speaks too fast, or you missed a number."
     },
     {
@@ -337,6 +339,7 @@
       "id": "u0-p15",
       "pt": "Fala inglês?",
       "en": "Do you speak English?",
+      "to": "polite",
       "when": "At the doctor's or the bank, when you're stuck."
     },
     {
