@@ -44,6 +44,13 @@ export async function sendAsk(question: string, to: string | null): Promise<bool
   }
 }
 
+/** Forget one question and its follow-ups. */
+export function deleteAsked(id: string) {
+  const list = state.list.filter(x => x.id !== id)
+  saveAsked(list)
+  set({ list, error: state.error?.to === id ? null : state.error })
+}
+
 /** Forget the questions here (and stop an answer being written). */
 export function clearAsked() {
   current?.abort()

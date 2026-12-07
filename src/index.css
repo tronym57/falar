@@ -222,12 +222,19 @@ p { margin: 0 0 10px; }
 .appbar-ask { margin-left: auto; padding: 6px 14px; border-radius: 99px; background: var(--tonal-bg); color: var(--tonal-fg);
   font-size: 15px; font-weight: 600; text-decoration: none; transition: transform 90ms ease, opacity 90ms ease; }
 .appbar-ask:active { transform: scale(0.95); opacity: 0.7; }
+/* On Desenrasca itself: filled, like a selected chip, so it's clear where you are. */
+.appbar-ask.active { background: var(--color-primary); color: var(--color-primary-content); }
 /* Ask */
 .title-row { display: flex; align-items: center; gap: 4px; margin-bottom: 16px; }
 .title-row h1 { margin: 0; }
-.ask-form { display: flex; flex-direction: column; gap: 10px; }
+.ask-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
 .ask-input { font-size: 17px; resize: none; }
-.ask-q { font-weight: 600; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+/* Flat on the page, full width: a hairline between questions instead of a box around each. */
+.ask-answer { border-top: 1px solid var(--line); padding: 20px 0 24px; }
+.ask-q-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.ask-q { flex: 1; font-weight: 600; margin: 0; }
+.ask-delete { flex: none; margin: -4px -8px 0 0; color: var(--muted); font-size: 16px; }
+.ask-error { margin: 12px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--color-error); }
 .ask-say { padding: 10px 0; }
 .ask-say + .ask-say { border-top: 1px solid var(--line); }
 .ask-pt { font-size: 19px; font-weight: 600; line-height: 1.4; }
@@ -574,7 +581,7 @@ p { margin: 0 0 10px; }
 /* Desenrasca: refinements, waiting */
 .ask-refined { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .ask-wait { display: flex; align-items: center; gap: 10px; color: var(--muted); margin: 4px 0; }
-.ask-refine-open { margin-top: 8px; margin-left: -8px; color: var(--tonal-fg); }
+.ask-refine-open { margin-top: 16px; }
 .ask-refine { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
 .ask-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ask-refine-actions { display: flex; justify-content: flex-end; gap: 8px; }
@@ -583,7 +590,7 @@ p { margin: 0 0 10px; }
 .feedback .why { font-size: 15px; opacity: .9; }
 .dont-know { margin-top: 8px; color: var(--muted); }
 
-/* Desenrasca: the question is the card's title, stronger than the answers under it */
+/* Desenrasca: the question is the section's title, stronger than the answers under it */
 .ask-q { font-size: 21px; font-weight: 700; line-height: 1.3; }
 .ask-refined .ask-q { font-size: 18px; }
 

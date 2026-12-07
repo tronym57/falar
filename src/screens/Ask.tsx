@@ -5,7 +5,7 @@ import { audio, useAudio } from '../audio'
 import { useAi } from '../ai'
 import { AiSetup } from '../components/AiSetup'
 import { parseAnswer } from '../ask'
-import { clearAsked, sendAsk, setDraft, useAskState } from '../askLive'
+import { clearAsked, deleteAsked, sendAsk, setDraft, useAskState } from '../askLive'
 import { addCustomWord } from '../review'
 import { bpProblems } from '../bp'
 import { db } from '../db'
@@ -43,7 +43,14 @@ export default function Ask() {
     clearAsked()
   }
 
-  const errorCard = (to: string | null) => error?.to === to && <div className="card border-error" role="alert"><p>{error.text}</p></div>
+  const remove = (id: string, q: string) => {
+    if (live?.to === id) return toast('Wait for this answer to finish first.')
+    if (!confirm(`Delete "${q}"? Phrases you saved stay in My words.`)) return
+    deleteAsked(id)
+    toast('Question deleted.')
+  }
+
+  const errorCard = (to: string | null) => error?.to === to && <p className="ask-error" role="alert">{error.text}</p>
 
   return (
     <main className="screen">
@@ -53,7 +60,7 @@ export default function Ask() {
         <h1>Desenrasca</h1>
       </div>
       {!connected ? <AiSetup /> : (
-        <form className="card ask-form" onSubmit={e => { e.preventDefault(); ask() }}>
+        <form className="ask-form" onSubmit={e => { e.preventDefault(); ask() }}>
           <textarea className="textarea w-full ask-input" rows={2} value={q} onChange={e => setDraft(e.target.value)} placeholder="A situation, question or word"
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }} />
           <button className="btn btn-primary btn-block btn-big" disabled={!!live}>
@@ -63,17 +70,17 @@ export default function Ask() {
         </form>
       )}
       {errorCard(null)}
-      {live?.to === null && <section className="card ask-answer"><Turn q={live.q} a={live.a} clip="ask-live" streaming /></section>}
+      {live?.to === null && <section className="ask-answer"><Turn q={live.q} a={live.a} clip="ask-live" streaming /></section>}
       {list.map(x => (
-        <section key={x.id} className="card ask-answer">
-          <Turn q={x.q} a={x.a} clip={`ask-${x.id}`} />
+        <section key={x.id} className="ask-answer">
+          <Turn q={x.q} a={x.a} clip={`ask-${x.id}`} onDelete={() => remove(x.id, x.q)} />
           {(x.more ?? []).map((m, i) => <Turn key={i} q={m.q} a={m.a} clip={`ask-${x.id}-${i}`} refinement />)}
           {live?.to === x.id && <Turn q={live.q} a={live.a} clip={`ask-${x.id}-live`} refinement streaming />}
           {errorCard(x.id)}
           {connected && <Refine busy={!!live} onSend={text => send(text, x.id)} />}
         </section>
       ))}
-      {list.length > 0 && <button className="btn btn-ghost btn-block mt-2" onClick={clear}>Clear these questions</button>}
+      {list.length > 1 && <button className="btn btn-ghost btn-block mt-2" onClick={clear}>Clear all questions</button>}
       <p className="small muted ask-meaning">
         <b lang="pt-PT">Desenrasca</b> (from <i lang="pt-PT">desenrascar</i>): to get yourself out of a tricky spot with whatever you have. Very Portuguese: <i lang="pt-PT">“Eu desenrasco-me.”</i> = I'll manage.
       </p>
@@ -82,7 +89,7 @@ export default function Ask() {
 }
 
 /** One question (or refinement) and its answer. */
-function Turn({ q, a, clip: base, streaming, refinement }: { q: string; a: string; clip: string; streaming?: boolean; refinement?: boolean }) {
+function Turn({ q, a, clip: base, streaming, refinement, onDelete }: { q: string; a: string; clip: string; streaming?: boolean; refinement?: boolean; onDelete?: () => void }) {
   const toast = useToast()
   const { playing } = useAudio()
   const mine = useLiveQuery(() => db.customWords.toArray())
@@ -94,7 +101,10 @@ function Turn({ q, a, clip: base, streaming, refinement }: { q: string; a: strin
   }
   return (
     <div className={refinement ? 'ask-turn ask-refined' : 'ask-turn'}>
-      <p className="ask-q">{refinement && <span className="muted">↳ </span>}{q}</p>
+      <div className="ask-q-row">
+        <p className="ask-q">{refinement && <span className="muted">↳ </span>}{q}</p>
+        {onDelete && <button className="btn btn-ghost btn-circle btn-sm ask-delete" aria-label={`Delete the question "${q}"`} onClick={onDelete}>✕</button>}
+      </div>
       {!blocks.length && streaming && (
         <p className="ask-wait" role="status"><span className="loading loading-dots loading-md text-primary" /> Finding what to say…</p>
       )}
@@ -125,7 +135,7 @@ function Turn({ q, a, clip: base, streaming, refinement }: { q: string; a: strin
   )
 }
 
-/** Refine an answer: one tap for the usual changes, or type more context. */
+/** Continue a question: one tap for the usual changes, or type a follow-up or more context. */
 function Refine({ busy, onSend }: { busy: boolean; onSend: (text: string) => Promise<boolean> }) {
   const toast = useToast()
   const [open, setOpen] = useState(false)
@@ -134,17 +144,17 @@ function Refine({ busy, onSend }: { busy: boolean; onSend: (text: string) => Pro
     if (!t.trim()) return toast('Type what to add or change, or tap one of the suggestions.')
     if (await onSend(t.trim())) { setText(''); setOpen(false) }
   }
-  if (!open) return <button className="btn btn-ghost btn-sm ask-refine-open" onClick={() => setOpen(true)}>✎ Refine this answer</button>
+  if (!open) return <button className="btn btn-tonal btn-block ask-refine-open" onClick={() => setOpen(true)}>💬 Continue this question</button>
   return (
     <form className="ask-refine" onSubmit={e => { e.preventDefault(); go(text) }}>
       <div className="ask-chips">
         {REFINE.map(r => <button key={r} type="button" className="btn btn-tonal btn-xs rounded-full" disabled={busy} onClick={() => go(r)}>{r}</button>)}
       </div>
       <textarea className="textarea w-full ask-input" rows={2} value={text} onChange={e => setText(e.target.value)} autoFocus
-        placeholder="Add context or ask for a change" onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(text) } }} />
+        placeholder="Ask a follow-up, add context or ask for a change" onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(text) } }} />
       <div className="ask-refine-actions">
         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}>Cancel</button>
-        <button className="btn btn-primary btn-sm" disabled={busy}>{busy ? <><span className="loading loading-spinner loading-xs" /> Answering…</> : 'Refine'}</button>
+        <button className="btn btn-primary btn-sm" disabled={busy}>{busy ? <><span className="loading loading-spinner loading-xs" /> Answering…</> : 'Send'}</button>
       </div>
     </form>
   )
