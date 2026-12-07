@@ -1,69 +1,46 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useNavigate } from 'react-router-dom'
 import { audio, useAudio } from '../audio'
-import { AiError, streamText, useAi } from '../ai'
+import { useAi } from '../ai'
 import { AiSetup } from '../components/AiSetup'
-import { ASK_SYSTEM, contextTurns, loadAsked, parseAnswer, saveAsked, threadTurns, type Asked } from '../ask'
+import { parseAnswer } from '../ask'
+import { clearAsked, sendAsk, setDraft, useAskState } from '../askLive'
 import { addCustomWord } from '../review'
 import { bpProblems } from '../bp'
 import { db } from '../db'
 import { useToast } from '../toast'
 
-const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N} ]/gu, '').trim()
-
-/** Live answer being written: to a new question (`to` null) or as a refinement of one (`to` its id). */
-type Live = { to: string | null; q: string; a: string }
+const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N} ]/gu, '').trim()
 
 /** Quick refinements, one tap each. */
 const REFINE = ['More polite', 'More casual', 'Simpler', 'Another way to say it']
 
-/** Ask what to say: answers stream in live; each phrase can be played and saved to My words; any answer can be refined. */
+/**
+ * Ask what to say: answers stream in live; each phrase can be played and saved to My words; any answer can be refined.
+ * The questions and the answer being written live outside this screen (askLive), so leaving it doesn't lose them.
+ */
 export default function Ask() {
   const toast = useToast()
   const navigate = useNavigate()
   const { connected } = useAi()
-  const [list, setList] = useState<Asked[]>(loadAsked)
-  const [q, setQ] = useState('')
-  const [live, setLive] = useState<Live | null>(null)
-  const [error, setError] = useState<{ to: string | null; text: string } | null>(null)
-  const stop = useRef<AbortController | null>(null)
-  useEffect(() => () => { stop.current?.abort(); audio.stop() }, [])
+  const { list, live, error, draft: q } = useAskState()
+  useEffect(() => () => audio.stop(), [])
 
-  /** Ask something new (`to` null) or refine an answer (`to` its id). Resolves true when it worked. */
-  const send = async (question: string, to: string | null) => {
-    if (live) { toast('Wait for this answer to finish first.'); return false }
-    const target = to ? list.find(x => x.id === to) : undefined
-    setError(null)
-    setLive({ to, q: question, a: '' })
-    const ctl = new AbortController()
-    stop.current = ctl
-    try {
-      const turns = target ? threadTurns(target, question) : contextTurns(list, question)
-      const a = await streamText({ system: ASK_SYSTEM, turns, signal: ctl.signal, onText: text => setLive({ to, q: question, a: text }) })
-      const next = target
-        ? list.map(x => x.id === to ? { ...x, more: [...(x.more ?? []), { q: question, a }] } : x)
-        : [{ id: Date.now().toString(36), q: question, a, at: new Date().toISOString() }, ...list]
-      setList(next)
-      saveAsked(next)
-      return true
-    } catch (e) {
-      if (!ctl.signal.aborted) setError({ to, text: e instanceof AiError ? e.message : `Something went wrong: ${(e as Error).message}` })
-      return false
-    } finally {
-      setLive(null)
-    }
+  const send = (question: string, to: string | null) => {
+    if (live) { toast('Wait for this answer to finish first.'); return Promise.resolve(false) }
+    return sendAsk(question, to)
   }
 
   const ask = async () => {
     const question = q.trim()
     if (!question) return toast('Type a situation, a question or a word first.')
-    if (await send(question, null)) setQ('')
+    if (await send(question, null)) setDraft('')
   }
 
   const clear = () => {
     if (!confirm('Clear your questions here? Phrases you saved stay in My words.')) return
-    setList([]); saveAsked([])
+    clearAsked()
   }
 
   const errorCard = (to: string | null) => error?.to === to && <div className="card border-error" role="alert"><p>{error.text}</p></div>
@@ -77,7 +54,7 @@ export default function Ask() {
       </div>
       {!connected ? <AiSetup /> : (
         <form className="card ask-form" onSubmit={e => { e.preventDefault(); ask() }}>
-          <textarea className="textarea w-full ask-input" rows={2} value={q} onChange={e => setQ(e.target.value)} placeholder="A situation, question or word"
+          <textarea className="textarea w-full ask-input" rows={2} value={q} onChange={e => setDraft(e.target.value)} placeholder="A situation, question or word"
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }} />
           <button className="btn btn-primary btn-block btn-big" disabled={!!live}>
             {live?.to === null ? <><span className="loading loading-spinner loading-sm" /> Answering…</> : 'Help me say it'}

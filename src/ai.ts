@@ -25,7 +25,7 @@ export function useAi() {
 }
 
 // ---------- errors in plain English ----------
-export type AiErrorKind = 'key' | 'quota' | 'busy' | 'offline' | 'blocked' | 'other'
+export type AiErrorKind = 'key' | 'quota' | 'busy' | 'offline' | 'slow' | 'blocked' | 'other'
 export class AiError extends Error {
   kind: AiErrorKind
   constructor(kind: AiErrorKind, message: string) { super(message); this.kind = kind }
@@ -40,8 +40,10 @@ async function request(path: string, key: string, init: RequestInit = {}) {
   let res: Response
   try {
     res = await fetch(`${API}/${path}`, { ...init, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key, ...init.headers } })
-  } catch {
-    throw new AiError('offline', navigator.onLine === false ? 'No connection. This needs the internet.' : "Couldn't reach Google. Check your connection and try again.")
+  } catch (e) {
+    // The browser's own reason ("Load failed", "Failed to fetch") helps tell a dropped connection from a blocked one.
+    const why = e instanceof Error && e.name !== 'AbortError' && e.message ? ` (${e.message})` : ''
+    throw new AiError('offline', navigator.onLine === false ? 'No connection. This needs the internet.' : `Couldn't reach Google. Check your connection and try again.${why}`)
   }
   if (res.ok) return res
   const body = await res.json().catch(() => null) as { error?: { message?: string; status?: string } } | null
@@ -187,46 +189,102 @@ export const EUROPEAN_RULES = `Write ONLY European Portuguese as spoken in Portu
 - Avoid "você" with strangers (use the verb alone or "o senhor / a senhora") and avoid "a gente".`
 
 // ---------- live text ----------
+type TextOpts = { system: string; turns: Turn[]; temperature?: number; signal?: AbortSignal; onText: (text: string) => void }
+
+/** No new text for this long and the answer counts as stuck. */
+export const STALL_MS = 25_000
+
 /**
  * Stream a plain-text answer: `onText` gets the whole text so far, as it arrives.
- * Resolves with the full text. `signal` cancels it (e.g. when you leave the screen).
+ * Resolves with the full text. `signal` cancels it (e.g. when you clear the question).
+ * A live answer can stall or drop on a weak connection (often on iPhone); then it asks once more
+ * for the whole answer in one go, which is what the rest of the app does and works more reliably.
  */
-export async function streamText(opts: { system: string; turns: Turn[]; temperature?: number; signal?: AbortSignal; onText: (text: string) => void }): Promise<string> {
+export async function streamText(opts: TextOpts): Promise<string> {
   const key = aiKey()
   if (!key) throw new AiError('key', 'Connect your Gemini API key first.')
-  // Only the request is retried on another model; once text arrives, it's this one.
-  const res = await withModels(key, model => {
-    const generationConfig: Record<string, unknown> = { temperature: opts.temperature ?? 0.4 }
-    quickThinking(model, generationConfig)
-    return request(`${model}:streamGenerateContent?alt=sse`, key, {
-      method: 'POST',
-      signal: opts.signal,
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: opts.system }] },
-        contents: opts.turns.map(t => ({ role: t.role, parts: [{ text: t.text }] })),
-        generationConfig,
-      }),
-    })
-  })
-  if (!res.body) throw new AiError('other', 'This browser cannot show answers live.')
-  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
-  let text = '', buffer = '', reason = ''
-  for (;;) {
-    const { value, done } = await reader.read()
-    if (done) break
-    buffer += value
-    // Server-sent events: one "data: {json}" per chunk, separated by blank lines.
-    const events = buffer.split(/\r?\n\r?\n/)
-    buffer = events.pop() ?? ''
-    for (const ev of events) {
-      const data = ev.split(/\r?\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('')
-      if (!data) continue
-      const c = (JSON.parse(data) as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[] }).candidates?.[0]
-      text += c?.content?.parts?.map(p => p.text ?? '').join('') ?? ''
-      reason = c?.finishReason ?? reason
-      opts.onText(text)
-    }
+  try {
+    return await streamOnce(key, opts)
+  } catch (e) {
+    if (opts.signal?.aborted || !(e instanceof AiError) || (e.kind !== 'offline' && e.kind !== 'slow')) throw e
+    const text = await withModels(key, model => wholeText(key, model, opts))
+    opts.onText(text)
+    return text
   }
-  if (!text) throw new AiError('blocked', reason === 'SAFETY' ? 'Gemini refused to answer that. Try saying it differently.' : 'Gemini sent an empty answer. Try again.')
-  return text
+}
+
+/** Calls `run` with a signal that aborts when `outer` does, or after `ms` with no `tick()`. Throws 'slow' then. */
+async function withWatchdog<T>(outer: AbortSignal | undefined, ms: number, run: (signal: AbortSignal, tick: () => void) => Promise<T>): Promise<T> {
+  const ctl = new AbortController()
+  const cancel = () => ctl.abort()
+  outer?.addEventListener('abort', cancel)
+  let stalled = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const tick = () => { clearTimeout(timer); timer = setTimeout(() => { stalled = true; ctl.abort() }, ms) }
+  tick()
+  try {
+    return await run(ctl.signal, tick)
+  } catch (e) {
+    if (stalled) throw new AiError('slow', 'Gemini is taking too long to answer. Try again in a moment.')
+    if (outer?.aborted || e instanceof AiError) throw e
+    // The stream broke halfway (the connection dropped).
+    throw new AiError('offline', `Couldn't reach Google. Check your connection and try again.${e instanceof Error && e.message ? ` (${e.message})` : ''}`)
+  } finally {
+    clearTimeout(timer)
+    outer?.removeEventListener('abort', cancel)
+  }
+}
+
+const textBody = (model: string, opts: TextOpts) => {
+  const generationConfig: Record<string, unknown> = { temperature: opts.temperature ?? 0.4 }
+  quickThinking(model, generationConfig)
+  return JSON.stringify({
+    systemInstruction: { parts: [{ text: opts.system }] },
+    contents: opts.turns.map(t => ({ role: t.role, parts: [{ text: t.text }] })),
+    generationConfig,
+  })
+}
+
+type Candidate = { content?: { parts?: { text?: string }[] }; finishReason?: string }
+const emptyAnswer = (reason?: string) =>
+  new AiError('blocked', reason === 'SAFETY' ? 'Gemini refused to answer that. Try saying it differently.' : 'Gemini sent an empty answer. Try again.')
+
+function streamOnce(key: string, opts: TextOpts): Promise<string> {
+  return withWatchdog(opts.signal, STALL_MS, async (signal, tick) => {
+    // Only the request is retried on another model; once text arrives, it's this one.
+    const res = await withModels(key, model => request(`${model}:streamGenerateContent?alt=sse`, key, { method: 'POST', signal, body: textBody(model, opts) }))
+    if (!res.body) throw new AiError('offline', 'This browser cannot show answers live.')
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
+    let text = '', buffer = '', reason = ''
+    for (;;) {
+      const { value, done } = await reader.read()
+      if (done) break
+      tick()
+      buffer += value
+      // Server-sent events: one "data: {json}" per chunk, separated by blank lines.
+      const events = buffer.split(/\r?\n\r?\n/)
+      buffer = events.pop() ?? ''
+      for (const ev of events) {
+        const data = ev.split(/\r?\n/).filter(l => l.startsWith('data:')).map(l => l.slice(5).trim()).join('')
+        if (!data) continue
+        const c = (JSON.parse(data) as { candidates?: Candidate[] }).candidates?.[0]
+        text += c?.content?.parts?.map(p => p.text ?? '').join('') ?? ''
+        reason = c?.finishReason ?? reason
+        opts.onText(text)
+      }
+    }
+    if (!text) throw emptyAnswer(reason)
+    return text
+  })
+}
+
+/** The whole answer in one response, with its own time limit. */
+function wholeText(key: string, model: string, opts: TextOpts): Promise<string> {
+  return withWatchdog(opts.signal, 2 * STALL_MS, async signal => {
+    const data = await call(`${model}:generateContent`, key, { method: 'POST', signal, body: textBody(model, opts) }) as { candidates?: Candidate[] }
+    const c = data.candidates?.[0]
+    const text = c?.content?.parts?.map(p => p.text ?? '').join('') ?? ''
+    if (!text) throw emptyAnswer(c?.finishReason)
+    return text
+  })
 }
