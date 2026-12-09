@@ -244,7 +244,7 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
           // Typed answers show the correct one in the answer box instead.
           // Gap texts and tables mark each gap in place instead.
           !ok && !isTyped(current) && !inPlace(current) && <>Correct answer: <b lang="pt-PT">{answer.result.expected}</b>{same && <> = {t.en}</>}</>,
-          !ok && current.why && <span className="why">💡 {current.why}</span>,
+          !ok && current.why && <>💡 {current.why}</>,
           !ok && answer.result.note,
           t && !pairOnScreen(current) && !(same && !ok && !isTyped(current)) && <><b lang="pt-PT">{t.pt}</b> = {t.en}</>,
           tips?.note,
