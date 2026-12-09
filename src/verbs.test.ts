@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { focusDrill, gapSentence, isWeakVerb, masteryFrom, verbById, verbDrill, verbOf, verbQuestions, verbs, verbWeight } from './verbs'
+import { focusDrill, formsIn, gapSentence, isWeakVerb, masteryFrom, tableDrill, tenseAudio, tenses, verbById, verbDrill, verbOf, verbQuestions, verbs, verbWeight } from './verbs'
 import { rng } from './test'
 
 describe('verb content', () => {
@@ -89,5 +89,19 @@ describe('drills', () => {
     expect(d.every(x => verbOf(x.id) === 'estar')).toBe(true)
     expect(d.at(-1)!.type).toBe('verb-table')
     expect(d.length).toBe(2 + 5 + 2 + 1)
+  })
+})
+
+describe('tenses', () => {
+  it('every verb has its present and pretérito perfeito forms', () => {
+    for (const v of verbs) for (const t of tenses) expect(formsIn(v, t.id)).toHaveLength(5)
+  })
+  it('past forms have their own clips and table drill', () => {
+    const falar = verbs.find(v => v.id === 'falar')!
+    expect(formsIn(falar, 'perfeito')![3]).toBe('falámos')
+    expect(tenseAudio(falar, 'perfeito', 0)).toBe('vb-falar-p0')
+    expect(tenseAudio(falar, 'presente', 0)).toBe('vb-falar-f0')
+    expect(tableDrill(falar, 'perfeito')).toMatchObject({ id: 'vb-falar-perfeitotable', type: 'verb-table', tense: 'past', answers: formsIn(falar, 'perfeito') })
+    expect(verbOf('vb-falar-perfeitotable')).toBe('falar')
   })
 })

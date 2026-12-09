@@ -30,6 +30,7 @@ function loadVerbSets() {
 function verbAudioItems(set) {
   return (set.verbs ?? []).flatMap(v => [
     ...(v.forms ?? []).map((f, i) => ({ id: `vb-${v.id}-f${i}`, text: `${PRONOUNS[i]} ${f}`, voice: 'raquel' })),
+    ...(v.tenses?.perfeito ?? []).map((f, i) => ({ id: `vb-${v.id}-p${i}`, text: `${PRONOUNS[i]} ${f}`, voice: 'raquel' })),
     ...(v.examples ?? []).map(x => ({ id: x.id, text: x.pt, voice: 'raquel' })),
   ])
 }
@@ -46,9 +47,14 @@ function validateVerbs(set, errors, seenIds) {
     if (seenIds.has(v.id)) err(v.id, 'duplicate verb id')
     seenIds.set(v.id, set.id)
     for (const k of ['inf', 'en', 'kind']) if (typeof v[k] !== 'string' || !v[k].trim()) err(v.id, `missing ${k}`)
-    if (!Number.isInteger(v.unit) || v.unit < 0 || v.unit > 13) err(v.id, 'needs "unit": the A1 unit (0–13) that teaches it')
+    if (!Number.isInteger(v.unit) || v.unit < 0 || v.unit > 14) err(v.id, 'needs "unit": the A1 unit (0–14) that teaches it')
     if (!Array.isArray(v.forms) || v.forms.length !== 5) err(v.id, 'needs exactly 5 forms')
     for (const f of v.forms ?? []) for (const p of bpProblems(f)) err(v.id, p)
+    for (const [t, fs] of Object.entries(v.tenses ?? {})) {
+      if (t !== 'perfeito') err(v.id, `unknown tense "${t}"`)
+      if (!Array.isArray(fs) || fs.length !== 5) err(v.id, `${t} needs exactly 5 forms`)
+      for (const f of fs ?? []) for (const p of bpProblems(f)) err(v.id, p)
+    }
     if (!v.examples?.length) err(v.id, 'needs at least one example')
     for (const x of v.examples ?? []) {
       if (seenIds.has(x.id)) err(x.id, 'duplicate id')

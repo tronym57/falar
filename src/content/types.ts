@@ -47,7 +47,7 @@ export type Exercise = ({ part?: Part; why?: string } & (
   | { id: string; type: 'sentence-builder'; en: string; tiles: string[]; answer: string }
   | { id: string; type: 'translate'; en: string; answers: string[] }
   | { id: string; type: 'conjugation'; verb: string; person: string; answers: string[] }
-  | { id: string; type: 'verb-table'; verb: string; persons: string[]; answers: string[] }
+  | { id: string; type: 'verb-table'; verb: string; persons: string[]; answers: string[]; tense?: string }
   // A short text with several gaps to type, each followed by a hint in brackets: "A Ana ___ (ser) de Lisboa."
   // `answers`: the accepted answers for each gap, in order. `en`: the whole text in English, shown after.
   | { id: string; type: 'gap-text'; title: string; text: string; answers: string[][]; en: string }
@@ -82,7 +82,8 @@ export type Unit = {
 /** A verb set, e.g. content/verbs/a1-present.json. */
 export type VerbExample = { id: string; pt: string; en: string; person: number }
 /** `unit`: the unit that teaches the verb (finishing its Key phrases opens it in the trainer). */
-export type Verb = { id: string; inf: string; en: string; kind: string; unit: number; forms: string[]; note?: string; examples: VerbExample[] }
+/** forms = present tense; tenses holds the others (the pretérito perfeito so far). */
+export type Verb = { id: string; inf: string; en: string; kind: string; unit: number; forms: string[]; tenses?: { perfeito?: string[] }; note?: string; examples: VerbExample[] }
 export type VerbSet = { id: string; level: string; tense: string; title: string; persons: string[]; verbs: Verb[] }
 
 /** A reading text, content/reading/a1-*.json. Every word has a meaning in its glossary or the shared one. */

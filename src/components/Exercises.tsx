@@ -418,7 +418,7 @@ function VerbTable({ ex, locked, onAnswer }: Props<'verb-table'>) {
 
   return (
     <>
-      <p className="ex-label">Fill in the table:<span className="ex-prompt">{ex.verb} (present)</span></p>
+      <p className="ex-label">Fill in the table:<span className="ex-prompt">{ex.verb} ({ex.tense ?? 'present'})</span></p>
       <div className="verb-table">
         {ex.persons.map((p, i) => (
           <label key={p} className={'verb-row' + (results ? (results[i] ? ' right' : ' wrong') : '')}>

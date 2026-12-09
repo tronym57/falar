@@ -7,9 +7,9 @@ import { AudioRow, SlowToggle } from '../components/AudioRow'
 import { audio, useAudio } from '../audio'
 import Practice from './Practice'
 import { newRound } from '../rounds'
-import { focusDrill, formAudio, isWeakVerb, masteryFrom, verbById, verbDrill, verbs, verbSet, type Mastery } from '../verbs'
+import { focusDrill, formsIn, isWeakVerb, masteryFrom, tableDrill, tenseAudio, tenses, verbById, verbDrill, verbs, verbSet, type Mastery, type TenseId } from '../verbs'
 import { useToast } from '../toast'
-import { openAnyway, useDone, verbLearned } from '../learned'
+import { useDone, verbLearned } from '../learned'
 
 type Filter = 'all' | 'irregular' | 'regular' | 'weak'
 
@@ -61,7 +61,7 @@ export default function VerbTrainer() {
     <main className="screen">
       <Link className="btn btn-ghost btn-sm -ml-3 text-primary" to="/practice">‹ Practice</Link>
       <h1>Verbs</h1>
-      <p className="muted" style={{ marginBottom: 12 }}>{verbs.length} common verbs in the {verbSet.title.toLowerCase()}. Drills use the verbs from units you've done (each opens with its unit's Key phrases); weak verbs come up more often.</p>
+      <p className="muted" style={{ marginBottom: 12 }}>{verbs.length} common verbs, present and past. Tap any verb to see its forms. Drills use the verbs you've learned (each one counts once you finish its unit's Key phrases); weak verbs come up more often.</p>
 
       <div className="filters">
         {chips.map(([k, label]) => (
@@ -74,17 +74,19 @@ export default function VerbTrainer() {
       </button>
 
       {shown.length === 0 && <div className="card"><p className="muted">{filter === 'weak' ? 'No weak verbs. Practise more to see which ones need work.' : 'Nothing here.'}</p></div>}
-      {shown.map(v => {
-        const body = <>
-          <span className="chev">›</span>
-          <h2>{v.inf} <span className="muted" style={{ fontWeight: 400 }}>{v.en}</span></h2>
-          <p className="muted small" style={{ margin: '2px 0 6px' }}>{v.forms.slice(0, 3).join(' · ')} …</p>
-          <div className="flex gap-2"><span className="badge badge-sm badge-ghost">{v.kind}</span>{learned(v) ? <MasteryBadge m={mastery?.[v.id]} /> : <span className="badge badge-sm badge-soft">🔒 Unit {v.unit}</span>}</div>
-        </>
-        return learned(v)
-          ? <Link key={v.id} to={`/verbs/${v.id}`} className="card tap verb-card">{body}</Link>
-          : <button key={v.id} className="card tap verb-card soft-locked" onClick={() => openAnyway(navigate, `You learn “${v.inf}” in Unit ${v.unit}. It joins your drills when you finish that unit's Key phrases.`, `/verbs/${v.id}`)}>{body}</button>
-      })}
+      {[{ title: 'Learned', list: open }, { title: 'Coming up', list: shown.filter(v => !learned(v)).sort((a, b) => a.unit - b.unit) }].map(g => g.list.length > 0 && (
+        <section key={g.title} className="sect">
+          <h3>{g.title} <span className="muted" style={{ fontWeight: 400 }}>{g.list.length}</span></h3>
+          {g.list.map(v => (
+            <Link key={v.id} to={`/verbs/${v.id}`} className="card tap verb-card">
+              <span className="chev">›</span>
+              <h2>{v.inf} <span className="muted" style={{ fontWeight: 400 }}>{v.en}</span></h2>
+              <p className="muted small" style={{ margin: '2px 0 6px' }}>{v.forms.slice(0, 3).join(' · ')} …</p>
+              <div className="flex gap-2"><span className="badge badge-sm badge-ghost">{v.kind}</span>{learned(v) ? <MasteryBadge m={mastery?.[v.id]} /> : <span className="badge badge-sm badge-soft">Unit {v.unit}</span>}</div>
+            </Link>
+          ))}
+        </section>
+      ))}
     </main>
   )
 }
@@ -96,6 +98,7 @@ export function VerbScreen() {
   const toast = useToast()
   const mastery = useMastery()
   const { playing } = useAudio()
+  const [tense, setTense] = useState<TenseId>('presente')
   const v = verbById[id ?? '']
   if (!v) return <Navigate to="/practice/verbs" replace />
 
@@ -103,8 +106,11 @@ export function VerbScreen() {
     try { await startDrill(`verb-${v.id}`, items, navigate) }
     catch (e) { toast(`Couldn't start the drill: ${(e as Error).message}`, 'error') }
   }
-  const allForms = v.forms.map((_, i) => formAudio(v, i))
+  const forms = formsIn(v, tense) ?? v.forms
+  const info = tenses.find(t => t.id === tense)!
+  const allForms = forms.map((_, i) => tenseAudio(v, tense, i))
   const playingTable = allForms.includes(playing ?? '')
+  const table = tableDrill(v, tense)
 
   return (
     <main className="screen">
@@ -117,15 +123,22 @@ export function VerbScreen() {
       <div className="flex gap-2" style={{ margin: '8px 0 14px' }}><span className="badge badge-ghost">{v.kind}</span><MasteryBadge m={mastery?.[v.id]} /></div>
 
       <section className="sect">
+        <div className="filters" role="tablist">
+        {tenses.filter(t => formsIn(v, t.id)).map(t => (
+          <button key={t.id} role="tab" aria-selected={tense === t.id} className={'btn btn-sm rounded-full ' + (tense === t.id ? 'btn-primary' : 'btn-soft')} onClick={() => { audio.stop(); setTense(t.id) }}>{t.name}</button>
+        ))}
+        </div>
         <div className="step-head" style={{ marginBottom: 4 }}>
-          <h3 style={{ margin: 0 }}>Present tense</h3>
+          <h3 style={{ margin: 0 }}>{info.name}</h3>
           <button className="btn btn-sm btn-tonal" onClick={() => (playingTable ? audio.stop() : audio.playAll(allForms))}>
             {playingTable ? '■ Stop' : '▶ Play all'}
           </button>
         </div>
-        {v.forms.map((f, i) => (
-          <AudioRow key={i} id={formAudio(v, i)} pt={f} en={verbSet.persons[i]} />
+        <p className="muted small" style={{ margin: '0 0 8px' }}><b>{info.level}</b> · {info.about}</p>
+        {forms.map((f, i) => (
+          <AudioRow key={`${tense}-${i}`} id={allForms[i]} pt={f} en={verbSet.persons[i]} />
         ))}
+        {tense === 'perfeito' && v.kind === 'regular -ar' && <p className="muted small" style={{ marginTop: 8 }}>🇵🇹 nós: {forms[3]} (past) vs {v.forms[3]} (present). The accent is Portuguese spelling; Brazil writes both without it.</p>}
       </section>
 
       {v.note && <div className="card tip"><h3>💡 Good to know</h3><p>{v.note}</p></div>}
@@ -135,8 +148,8 @@ export function VerbScreen() {
         {v.examples.map(x => <AudioRow key={x.id} id={x.id} pt={x.pt} en={x.en} />)}
       </section>
 
-      <button className="btn btn-primary btn-block btn-big" onClick={() => drill(focusDrill(v))}>Drill {v.inf}<small>Forms, sentences and the full table</small></button>
-      <button className="btn btn-tonal btn-block btn-big" onClick={() => drill([focusDrill(v).at(-1)!])}>Just fill in the table</button>
+      <button className="btn btn-primary btn-block btn-big" onClick={() => drill(focusDrill(v))}>Drill {v.inf}<small>Present tense: forms, sentences and the full table</small></button>
+      {table && <button className="btn btn-tonal btn-block btn-big" onClick={() => drill([table])}>Fill in the {info.en} table<small>{info.name}</small></button>}
     </main>
   )
 }

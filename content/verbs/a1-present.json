@@ -38,7 +38,16 @@
           "en": "Ana is very nice.",
           "person": 2
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "fui",
+          "foste",
+          "foi",
+          "fomos",
+          "foram"
+        ]
+      }
     },
     {
       "id": "estar",
@@ -67,7 +76,16 @@
           "en": "The sea is calm today.",
           "person": 2
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "estive",
+          "estiveste",
+          "esteve",
+          "estivemos",
+          "estiveram"
+        ]
+      }
     },
     {
       "id": "ter",
@@ -96,7 +114,16 @@
           "en": "We have a dog.",
           "person": 3
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "tive",
+          "tiveste",
+          "teve",
+          "tivemos",
+          "tiveram"
+        ]
+      }
     },
     {
       "id": "ir",
@@ -125,7 +152,16 @@
           "en": "Shall we go to Baleal?",
           "person": 3
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "fui",
+          "foste",
+          "foi",
+          "fomos",
+          "foram"
+        ]
+      }
     },
     {
       "id": "fazer",
@@ -154,7 +190,16 @@
           "en": "I surf in the morning.",
           "person": 0
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "fiz",
+          "fizeste",
+          "fez",
+          "fizemos",
+          "fizeram"
+        ]
+      }
     },
     {
       "id": "querer",
@@ -183,7 +228,16 @@
           "en": "They want to go to the beach.",
           "person": 4
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "quis",
+          "quiseste",
+          "quis",
+          "quisemos",
+          "quiseram"
+        ]
+      }
     },
     {
       "id": "poder",
@@ -212,7 +266,16 @@
           "en": "Can you repeat, please?",
           "person": 2
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "pude",
+          "pudeste",
+          "pôde",
+          "pudemos",
+          "puderam"
+        ]
+      }
     },
     {
       "id": "falar",
@@ -241,7 +304,16 @@
           "en": "We speak a little Portuguese.",
           "person": 3
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "falei",
+          "falaste",
+          "falou",
+          "falámos",
+          "falaram"
+        ]
+      }
     },
     {
       "id": "trabalhar",
@@ -270,7 +342,16 @@
           "en": "We work from home.",
           "person": 3
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "trabalhei",
+          "trabalhaste",
+          "trabalhou",
+          "trabalhámos",
+          "trabalharam"
+        ]
+      }
     },
     {
       "id": "morar",
@@ -299,7 +380,16 @@
           "en": "Where do you live?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "morei",
+          "moraste",
+          "morou",
+          "morámos",
+          "moraram"
+        ]
+      }
     },
     {
       "id": "gostar",
@@ -328,7 +418,16 @@
           "en": "Do you like surfing?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "gostei",
+          "gostaste",
+          "gostou",
+          "gostámos",
+          "gostaram"
+        ]
+      }
     },
     {
       "id": "precisar",
@@ -357,7 +456,16 @@
           "en": "Do you need help?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "precisei",
+          "precisaste",
+          "precisou",
+          "precisámos",
+          "precisaram"
+        ]
+      }
     },
     {
       "id": "chamarse",
@@ -386,7 +494,16 @@
           "en": "His name is João.",
           "person": 2
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "chamei-me",
+          "chamaste-te",
+          "chamou-se",
+          "chamámo-nos",
+          "chamaram-se"
+        ]
+      }
     },
     {
       "id": "comer",
@@ -415,7 +532,16 @@
           "en": "What do you eat for breakfast?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "comi",
+          "comeste",
+          "comeu",
+          "comemos",
+          "comeram"
+        ]
+      }
     },
     {
       "id": "perceber",
@@ -444,7 +570,16 @@
           "en": "Do you understand Portuguese?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "percebi",
+          "percebeste",
+          "percebeu",
+          "percebemos",
+          "perceberam"
+        ]
+      }
     },
     {
       "id": "viver",
@@ -473,7 +608,16 @@
           "en": "Do you live alone?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "vivi",
+          "viveste",
+          "viveu",
+          "vivemos",
+          "viveram"
+        ]
+      }
     },
     {
       "id": "dizer",
@@ -502,7 +646,16 @@
           "en": "She says yes.",
           "person": 2
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "disse",
+          "disseste",
+          "disse",
+          "dissemos",
+          "disseram"
+        ]
+      }
     },
     {
       "id": "ver",
@@ -531,7 +684,16 @@
           "en": "We see the sea from the window.",
           "person": 3
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "vi",
+          "viste",
+          "viu",
+          "vimos",
+          "viram"
+        ]
+      }
     },
     {
       "id": "saber",
@@ -560,7 +722,16 @@
           "en": "Do you know where the pharmacy is?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "soube",
+          "soubeste",
+          "soube",
+          "soubemos",
+          "souberam"
+        ]
+      }
     },
     {
       "id": "vir",
@@ -589,7 +760,16 @@
           "en": "Are you coming to the beach?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "vim",
+          "vieste",
+          "veio",
+          "viemos",
+          "vieram"
+        ]
+      }
     },
     {
       "id": "dar",
@@ -618,7 +798,16 @@
           "en": "They're throwing a party today.",
           "person": 4
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "dei",
+          "deste",
+          "deu",
+          "demos",
+          "deram"
+        ]
+      }
     },
     {
       "id": "sair",
@@ -647,7 +836,16 @@
           "en": "What time do you leave?",
           "person": 1
         }
-      ]
+      ],
+      "tenses": {
+        "perfeito": [
+          "saí",
+          "saíste",
+          "saiu",
+          "saímos",
+          "saíram"
+        ]
+      }
     }
   ]
 }
