@@ -72,6 +72,12 @@ function compare(input: string, answer: string): Verdict {
   return { kind: typos ? 'typo' : accents ? 'accents' : 'exact', added }
 }
 
+/** A noun given without its article ("nome" for "o nome") counts, but the note shows the article to learn with it. */
+function withArticle(a: string, answers: string[]) {
+  const full = answers.find(x => x !== a && new RegExp(`^(o|a|os|as|um|uma) ${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i').test(x))
+  return full ? { expected: full, note: `Right. Learn it with the article: ${full}` } : {}
+}
+
 /**
  * Compare an answer against the accepted answers.
  * Exact (ignoring case/punctuation) → correct. Only accents differ → correct, with a note.
@@ -85,7 +91,7 @@ export function check(input: string, answers: string[], { strict = false } = {})
   const expected = answers[0]
   if (!got) return { ok: false, expected }
 
-  for (const a of answers) if (normalize(a) === got) return { ok: true, expected: a }
+  for (const a of answers) if (normalize(a) === got) return { ok: true, expected: a, ...withArticle(a, answers) }
   if (strict) return { ok: false, expected }
 
   const verdicts = answers.map(a => ({ a, v: compare(input, a) }))
@@ -95,7 +101,9 @@ export function check(input: string, answers: string[], { strict = false } = {})
   if (v.kind !== 'wrong') {
     const pronoun = v.added && `Right. “${capital(v.added)}” is fine; people in Portugal often leave it out: ${a}`
     const note = v.kind === 'accents' ? `Watch the accents: ${a}` : v.kind === 'typo' ? `Small typo. Correct spelling: ${a}` : undefined
-    return { ok: true, expected: a, ...((note || pronoun) && { note: [pronoun, note].filter(Boolean).join(' ') }) }
+    const art = withArticle(a, answers)
+    const all = [pronoun, note, art.note && `Learn it with the article: ${art.expected}`].filter(Boolean).join(' ')
+    return { ok: true, expected: art.expected ?? a, ...(all && { note: all }) }
   }
   // Wrong: show the closest accepted answer, and explain a swapped word if that's what it was.
   const closest = verdicts.filter(x => x.v.kind === 'wrong').sort((x, y) => (x.v as { diffs: number }).diffs - (y.v as { diffs: number }).diffs)[0]

@@ -1,7 +1,7 @@
 // Speech recognition (Safari/Chrome's webkitSpeechRecognition, pt-PT).
 // iOS often never marks a result as final, so we keep the latest text heard and stop
 // ourselves after 2.5 s of silence, or after 7 s if nothing is heard at all (spike finding).
-import { audio } from './audio'
+import { audio, audioMode } from './audio'
 
 type Alt = { transcript: string }
 type Result = ArrayLike<Alt> & { isFinal: boolean }
@@ -48,6 +48,7 @@ export function listen({ onInterim, onEnd }: { onInterim?: (text: string) => voi
   const SR = ctor()
   if (!SR) { onEnd({ text: '', alts: [], error: 'unsupported' }); return () => {} }
   audio.stop() // don't let the app's own audio be "heard"
+  audioMode('play-and-record')
   const r = new SR()
   r.lang = 'pt-PT'
   r.interimResults = true
@@ -76,9 +77,10 @@ export function listen({ onInterim, onEnd }: { onInterim?: (text: string) => voi
   r.onerror = e => { error = e.error }
   r.onend = () => {
     clearTimeout(silence)
+    audioMode('playback')
     if (!text && (error === 'not-allowed' || error === 'service-not-allowed')) blocked = true
     onEnd({ text, alts: alts.length ? alts : text ? [text] : [], error: text ? undefined : error, startMs })
   }
-  try { r.start() } catch (e) { clearTimeout(silence); onEnd({ text: '', alts: [], error: (e as Error).message }) }
+  try { r.start() } catch (e) { clearTimeout(silence); audioMode('playback'); onEnd({ text: '', alts: [], error: (e as Error).message }) }
   return () => r.stop()
 }

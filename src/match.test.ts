@@ -72,3 +72,15 @@ describe('check', () => {
     expect(check('Pode repetir', ['Pode repetir mais devagar']).ok).toBe(false)
   })
 })
+
+describe('a noun without its article', () => {
+  it('counts, but shows the article', () => {
+    const r = check('nome', ['o nome', 'nome'])
+    expect(r.ok).toBe(true)
+    expect(r.expected).toBe('o nome')
+    expect(r.note).toMatch(/article: o nome/)
+  })
+  it('with the article: no note', () => {
+    expect(check('o nome', ['o nome', 'nome']).note).toBeUndefined()
+  })
+})

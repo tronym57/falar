@@ -52,13 +52,21 @@ el.addEventListener('ended', () => {
 el.addEventListener('error', () => { if (playing) fail(playing) })
 
 /**
+ * iOS audio mode: 'playback' plays with the silent switch on but can't use the mic;
+ * switch to 'play-and-record' while recording or listening, then back.
+ */
+export function audioMode(type: 'playback' | 'play-and-record') {
+  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+  if (session) try { session.type = type } catch { /* older Safari */ }
+}
+
+/**
  * iOS: let sound play with the ring/silent switch on (it otherwise mutes the chime and the phone's voice),
  * and unlock the shared player on the first tap, so clips that start by themselves (a listening question
  * appearing, the phrase after an answer) aren't blocked for want of a tap.
  */
 export function unlockAudio() {
-  const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
-  if (session) try { session.type = 'playback' } catch { /* older Safari */ }
+  audioMode('playback')
   const wake = () => {
     if (playing) return
     el.src = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAgICAgICAgA=='

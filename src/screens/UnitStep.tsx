@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { a1Content } from '../content'
 import { unitSteps } from '../units'
-import { audio, useAudio } from '../audio'
+import { audio, audioMode, useAudio } from '../audio'
 import { AudioRow, SlowToggle } from '../components/AudioRow'
 import type { Dialogue, Unit } from '../content/types'
 import { LESSON_LENGTH, lessonQuestions, speakingQuestions } from '../test'
@@ -191,6 +191,7 @@ function Shadowing({ d }: { d: Dialogue }) {
     if (recording) return stop()
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return toast("Recording isn't available in this browser.")
     audio.stop()
+    audioMode('play-and-record')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       const r = new MediaRecorder(stream)
@@ -198,6 +199,7 @@ function Shadowing({ d }: { d: Dialogue }) {
       r.ondataavailable = e => chunks.push(e.data)
       r.onstop = () => {
         stream.getTracks().forEach(t => t.stop())
+        audioMode('playback')
         rec.current = null
         setRecording(null)
         const url = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }))
@@ -209,6 +211,7 @@ function Shadowing({ d }: { d: Dialogue }) {
       rec.current = { r, stream, timer: window.setTimeout(stop, 10_000) }
       setRecording(id)
     } catch (e) {
+      audioMode('playback')
       const name = (e as Error).name
       toast(name === 'NotAllowedError' ? 'The microphone is blocked. Allow it when your iPhone asks.' : `Couldn't record: ${(e as Error).message}`, 'error')
     }
