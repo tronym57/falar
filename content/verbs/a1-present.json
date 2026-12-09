@@ -101,7 +101,7 @@
     {
       "id": "ir",
       "inf": "ir",
-      "unit": 8,
+      "unit": 9,
       "en": "to go",
       "kind": "irregular",
       "forms": [
@@ -244,6 +244,35 @@
       ]
     },
     {
+      "id": "trabalhar",
+      "inf": "trabalhar",
+      "unit": 4,
+      "en": "to work",
+      "kind": "regular -ar",
+      "forms": [
+        "trabalho",
+        "trabalhas",
+        "trabalha",
+        "trabalhamos",
+        "trabalham"
+      ],
+      "note": "Trabalhar em = to work at/in: trabalho num hotel.",
+      "examples": [
+        {
+          "id": "vb-trabalhar-x1",
+          "pt": "Onde trabalhas?",
+          "en": "Where do you work?",
+          "person": 1
+        },
+        {
+          "id": "vb-trabalhar-x2",
+          "pt": "Trabalhamos a partir de casa.",
+          "en": "We work from home.",
+          "person": 3
+        }
+      ]
+    },
+    {
       "id": "morar",
       "inf": "morar",
       "unit": 1,
@@ -275,7 +304,7 @@
     {
       "id": "gostar",
       "inf": "gostar",
-      "unit": 6,
+      "unit": 7,
       "en": "to like",
       "kind": "regular -ar",
       "forms": [
@@ -304,7 +333,7 @@
     {
       "id": "precisar",
       "inf": "precisar",
-      "unit": 4,
+      "unit": 5,
       "en": "to need",
       "kind": "regular -ar",
       "forms": [
@@ -420,7 +449,7 @@
     {
       "id": "viver",
       "inf": "viver",
-      "unit": 7,
+      "unit": 4,
       "en": "to live",
       "kind": "regular -er",
       "forms": [
@@ -478,7 +507,7 @@
     {
       "id": "ver",
       "inf": "ver",
-      "unit": 11,
+      "unit": 12,
       "en": "to see",
       "kind": "irregular",
       "forms": [
@@ -507,7 +536,7 @@
     {
       "id": "saber",
       "inf": "saber",
-      "unit": 5,
+      "unit": 6,
       "en": "to know (facts, how to)",
       "kind": "irregular",
       "forms": [
@@ -536,7 +565,7 @@
     {
       "id": "vir",
       "inf": "vir",
-      "unit": 5,
+      "unit": 6,
       "en": "to come",
       "kind": "irregular",
       "forms": [
@@ -565,7 +594,7 @@
     {
       "id": "dar",
       "inf": "dar",
-      "unit": 5,
+      "unit": 6,
       "en": "to give",
       "kind": "irregular",
       "forms": [
@@ -594,7 +623,7 @@
     {
       "id": "sair",
       "inf": "sair",
-      "unit": 7,
+      "unit": 8,
       "en": "to go out, to leave",
       "kind": "irregular",
       "forms": [

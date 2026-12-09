@@ -51,7 +51,7 @@
       ]
     },
     {
-      "id": "tem", "unit": 4,
+      "id": "tem", "unit": 5,
       "why": "Ter: one person tem, several people têm. In Portugal you hear the nasal sound twice in têm.",
       "words": [
         { "pt": "tem", "en": "has (he, she, você)", "sound": "one nasal sound: “taing”", "examples": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "id": "a", "unit": 5,
+      "id": "a", "unit": 6,
       "why": "À is a + a joined (to the). It sounds open; the article a is a short “uh”.",
       "words": [
         { "pt": "à", "en": "to the / at the (feminine)", "sound": "open “ah”", "examples": [
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "id": "da", "unit": 6,
+      "id": "da", "unit": 7,
       "why": "Dá is a verb (dar) and stressed; da is de + a (of the) and unstressed.",
       "words": [
         { "pt": "dá", "en": "gives (dar)", "sound": "stressed, open “dah”", "examples": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "id": "nos", "unit": 7,
+      "id": "nos", "unit": 8,
       "why": "Nós (we) has an open, stressed o. Nos (us) is unstressed, so the o becomes “oo”.",
       "words": [
         { "pt": "nós", "en": "we", "sound": "open “nosh”", "examples": [
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "id": "por", "unit": 7,
+      "id": "por", "unit": 8,
       "why": "Pôr (to put) keeps the accent so you can tell it from por (for, by). Pôr has a full o; por reduces it to “oo”.",
       "words": [
         { "pt": "pôr", "en": "to put", "sound": "closed, full “pohr”", "examples": [

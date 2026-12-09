@@ -1,0 +1,1985 @@
+{
+  "id": "a1-u4",
+  "n": 4,
+  "title": "About me: family & work",
+  "scene": "A neighbour’s barbecue in Peniche",
+  "dialogues": [
+    {
+      "title": "No churrasco do vizinho",
+      "en": "At your neighbour Rui’s barbecue, his sister starts a conversation.",
+      "speakers": {
+        "I": {
+          "name": "Inês",
+          "voice": "raquel"
+        },
+        "Y": {
+          "name": "You",
+          "voice": "duarte",
+          "me": true
+        }
+      },
+      "lines": [
+        {
+          "id": "u4-d1-01",
+          "speaker": "I",
+          "pt": "Olá! Eu sou a Inês, a irmã do Rui.",
+          "en": "Hi! I’m Inês, Rui’s sister."
+        },
+        {
+          "id": "u4-d1-02",
+          "speaker": "Y",
+          "pt": "Muito prazer. Eu sou o Patrick.",
+          "en": "Nice to meet you. I’m Patrick."
+        },
+        {
+          "id": "u4-d1-03",
+          "speaker": "I",
+          "pt": "O que fazes, Patrick?",
+          "en": "What do you do, Patrick?"
+        },
+        {
+          "id": "u4-d1-04",
+          "speaker": "Y",
+          "pt": "Trabalho com computadores, a partir de casa.",
+          "en": "I work with computers, from home."
+        },
+        {
+          "id": "u4-d1-05",
+          "speaker": "I",
+          "pt": "Que bom! E vives aqui em Peniche?",
+          "en": "How nice! And do you live here in Peniche?"
+        },
+        {
+          "id": "u4-d1-06",
+          "speaker": "Y",
+          "pt": "Vivo, sim. E tu, onde é que trabalhas?",
+          "en": "I do. And you, where do you work?"
+        },
+        {
+          "id": "u4-d1-07",
+          "speaker": "I",
+          "pt": "Sou enfermeira. Trabalho no hospital das Caldas.",
+          "en": "I’m a nurse. I work at the hospital in Caldas."
+        },
+        {
+          "id": "u4-d1-08",
+          "speaker": "Y",
+          "pt": "Tens filhos?",
+          "en": "Do you have children?"
+        },
+        {
+          "id": "u4-d1-09",
+          "speaker": "I",
+          "pt": "Tenho uma filha. Tem seis anos.",
+          "en": "I have a daughter. She’s six."
+        },
+        {
+          "id": "u4-d1-10",
+          "speaker": "Y",
+          "pt": "Como se chama a tua filha?",
+          "en": "What’s your daughter’s name?"
+        },
+        {
+          "id": "u4-d1-11",
+          "speaker": "I",
+          "pt": "Chama-se Beatriz. Olha, é aquela ali, com o meu pai.",
+          "en": "Her name is Beatriz. Look, that’s her over there, with my dad."
+        },
+        {
+          "id": "u4-d1-12",
+          "speaker": "Y",
+          "pt": "Que gira!",
+          "en": "She’s so cute!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "u4-d1-q1",
+          "q": "What does Patrick do?",
+          "options": [
+            "Works with computers from home",
+            "He’s a nurse",
+            "Works in a restaurant",
+            "He’s a student"
+          ],
+          "answer": 0,
+          "lines": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "u4-d1-q2",
+          "q": "Where does Inês work?",
+          "options": [
+            "At the hospital in Caldas",
+            "At home",
+            "At a school in Peniche",
+            "In a café"
+          ],
+          "answer": 0,
+          "lines": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "u4-d1-q3",
+          "q": "How old is her daughter?",
+          "options": [
+            "Six",
+            "Sixteen",
+            "Two",
+            "Ten"
+          ],
+          "answer": 0,
+          "lines": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Uma fotografia da família",
+      "en": "You show your friend Ana a photo of your family.",
+      "speakers": {
+        "A": {
+          "name": "Ana",
+          "voice": "raquel"
+        },
+        "Y": {
+          "name": "You",
+          "voice": "duarte",
+          "me": true
+        }
+      },
+      "lines": [
+        {
+          "id": "u4-d2-01",
+          "speaker": "A",
+          "pt": "Quem é este?",
+          "en": "Who’s this?"
+        },
+        {
+          "id": "u4-d2-02",
+          "speaker": "Y",
+          "pt": "É o meu pai. Chama-se Peter.",
+          "en": "It’s my dad. His name is Peter."
+        },
+        {
+          "id": "u4-d2-03",
+          "speaker": "A",
+          "pt": "E esta senhora? É a tua mãe?",
+          "en": "And this lady? Is she your mum?"
+        },
+        {
+          "id": "u4-d2-04",
+          "speaker": "Y",
+          "pt": "É. Os meus pais vivem na Alemanha.",
+          "en": "Yes. My parents live in Germany."
+        },
+        {
+          "id": "u4-d2-05",
+          "speaker": "A",
+          "pt": "Tens irmãos?",
+          "en": "Do you have brothers and sisters?"
+        },
+        {
+          "id": "u4-d2-06",
+          "speaker": "Y",
+          "pt": "Tenho um irmão e uma irmã. A minha irmã é professora.",
+          "en": "I have a brother and a sister. My sister is a teacher."
+        },
+        {
+          "id": "u4-d2-07",
+          "speaker": "A",
+          "pt": "E o teu irmão? O que faz?",
+          "en": "And your brother? What does he do?"
+        },
+        {
+          "id": "u4-d2-08",
+          "speaker": "Y",
+          "pt": "É médico. É casado e tem dois filhos.",
+          "en": "He’s a doctor. He’s married and has two children."
+        },
+        {
+          "id": "u4-d2-09",
+          "speaker": "A",
+          "pt": "Então és tio!",
+          "en": "So you’re an uncle!"
+        },
+        {
+          "id": "u4-d2-10",
+          "speaker": "Y",
+          "pt": "Sou! Os meus sobrinhos são muito simpáticos.",
+          "en": "I am! My nephews are really nice."
+        }
+      ],
+      "questions": [
+        {
+          "id": "u4-d2-q1",
+          "q": "Where do the parents live?",
+          "options": [
+            "In Germany",
+            "In Peniche",
+            "In Lisbon",
+            "In England"
+          ],
+          "answer": 0,
+          "lines": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "u4-d2-q2",
+          "q": "How many brothers and sisters?",
+          "options": [
+            "One brother and one sister",
+            "Two brothers",
+            "Two sisters",
+            "None"
+          ],
+          "answer": 0,
+          "lines": [
+            4,
+            5
+          ]
+        },
+        {
+          "id": "u4-d2-q3",
+          "q": "What does the brother do?",
+          "options": [
+            "He’s a doctor",
+            "He’s a teacher",
+            "He’s a nurse",
+            "He works from home"
+          ],
+          "answer": 0,
+          "lines": [
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "u4-p01",
+      "pt": "O que fazes?",
+      "en": "What do you do?",
+      "to": "friend",
+      "note": "Polite: O que faz?",
+      "when": "Asking someone about their job."
+    },
+    {
+      "id": "u4-p02",
+      "pt": "Qual é a tua profissão?",
+      "en": "What’s your job?",
+      "to": "friend",
+      "when": "A more direct way to ask about work."
+    },
+    {
+      "id": "u4-p03",
+      "pt": "Trabalho a partir de casa.",
+      "en": "I work from home.",
+      "when": "Explaining why you’re at the beach café on a Tuesday."
+    },
+    {
+      "id": "u4-p04",
+      "pt": "Sou enfermeira.",
+      "en": "I’m a nurse.",
+      "note": "No um / uma before a job: Sou médico, Sou professora.",
+      "when": "Saying what you do."
+    },
+    {
+      "id": "u4-p05",
+      "pt": "Trabalho num restaurante.",
+      "en": "I work in a restaurant.",
+      "note": "num = em + um; numa = em + uma.",
+      "when": "Saying where you work."
+    },
+    {
+      "id": "u4-p06",
+      "pt": "Sou estudante.",
+      "en": "I’m a student.",
+      "when": "Saying what you do."
+    },
+    {
+      "id": "u4-p07",
+      "pt": "Onde é que trabalhas?",
+      "en": "Where do you work?",
+      "to": "friend",
+      "note": "é que is optional: Onde trabalhas? is also fine.",
+      "when": "Asking about someone’s work."
+    },
+    {
+      "id": "u4-p08",
+      "pt": "Tens irmãos?",
+      "en": "Do you have brothers and sisters?",
+      "to": "friend",
+      "note": "irmãos = brothers, or brothers and sisters.",
+      "when": "Getting to know someone."
+    },
+    {
+      "id": "u4-p09",
+      "pt": "Tenho um irmão e uma irmã.",
+      "en": "I have a brother and a sister.",
+      "when": "Talking about your family."
+    },
+    {
+      "id": "u4-p10",
+      "pt": "Sou filho único.",
+      "en": "I’m an only child.",
+      "note": "A woman says: Sou filha única.",
+      "when": "Answering “Tens irmãos?”."
+    },
+    {
+      "id": "u4-p11",
+      "pt": "Tens filhos?",
+      "en": "Do you have children?",
+      "to": "friend",
+      "when": "Getting to know someone."
+    },
+    {
+      "id": "u4-p12",
+      "pt": "Tenho uma filha.",
+      "en": "I have a daughter.",
+      "note": "A son: um filho.",
+      "when": "Talking about your family."
+    },
+    {
+      "id": "u4-p13",
+      "pt": "Sou casado.",
+      "en": "I’m married.",
+      "note": "A woman says: Sou casada.",
+      "when": "Talking about yourself."
+    },
+    {
+      "id": "u4-p14",
+      "pt": "Sou solteiro.",
+      "en": "I’m single.",
+      "note": "A woman says: Sou solteira.",
+      "when": "Talking about yourself."
+    },
+    {
+      "id": "u4-p15",
+      "pt": "Tenho namorada.",
+      "en": "I have a girlfriend.",
+      "note": "A boyfriend: namorado.",
+      "when": "Talking about yourself."
+    },
+    {
+      "id": "u4-p16",
+      "pt": "Os meus pais vivem na Alemanha.",
+      "en": "My parents live in Germany.",
+      "when": "Saying where your family is."
+    },
+    {
+      "id": "u4-p17",
+      "pt": "Quem é este?",
+      "en": "Who’s this?",
+      "note": "For a woman: Quem é esta?",
+      "when": "Looking at someone’s photos."
+    },
+    {
+      "id": "u4-p18",
+      "pt": "É o meu pai.",
+      "en": "It’s my dad.",
+      "when": "Showing a photo."
+    },
+    {
+      "id": "u4-p19",
+      "pt": "Como se chama a tua mãe?",
+      "en": "What’s your mum’s name?",
+      "to": "friend",
+      "when": "Asking about someone’s family."
+    },
+    {
+      "id": "u4-p20",
+      "pt": "Que giro!",
+      "en": "How cute! / How cool!",
+      "note": "About a girl or a feminine noun: Que gira!",
+      "when": "Reacting to a photo or good news."
+    }
+  ],
+  "vocab": [
+    {
+      "id": "u4-v01",
+      "pt": "a família",
+      "en": "family"
+    },
+    {
+      "id": "u4-v02",
+      "pt": "o pai",
+      "en": "father, dad"
+    },
+    {
+      "id": "u4-v03",
+      "pt": "a mãe",
+      "en": "mother, mum"
+    },
+    {
+      "id": "u4-v04",
+      "pt": "os pais",
+      "en": "parents"
+    },
+    {
+      "id": "u4-v05",
+      "pt": "o irmão",
+      "en": "brother"
+    },
+    {
+      "id": "u4-v06",
+      "pt": "a irmã",
+      "en": "sister"
+    },
+    {
+      "id": "u4-v07",
+      "pt": "o filho",
+      "en": "son"
+    },
+    {
+      "id": "u4-v08",
+      "pt": "a filha",
+      "en": "daughter"
+    },
+    {
+      "id": "u4-v09",
+      "pt": "o marido",
+      "en": "husband"
+    },
+    {
+      "id": "u4-v10",
+      "pt": "a mulher",
+      "en": "wife; woman"
+    },
+    {
+      "id": "u4-v11",
+      "pt": "o namorado / a namorada",
+      "en": "boyfriend / girlfriend"
+    },
+    {
+      "id": "u4-v12",
+      "pt": "o avô / a avó",
+      "en": "grandfather / grandmother"
+    },
+    {
+      "id": "u4-v13",
+      "pt": "o tio / a tia",
+      "en": "uncle / aunt"
+    },
+    {
+      "id": "u4-v14",
+      "pt": "o sobrinho / a sobrinha",
+      "en": "nephew / niece"
+    },
+    {
+      "id": "u4-v15",
+      "pt": "o trabalho",
+      "en": "work, job"
+    },
+    {
+      "id": "u4-v16",
+      "pt": "a profissão",
+      "en": "job, profession"
+    },
+    {
+      "id": "u4-v17",
+      "pt": "o escritório",
+      "en": "office"
+    },
+    {
+      "id": "u4-v18",
+      "pt": "o professor / a professora",
+      "en": "teacher"
+    },
+    {
+      "id": "u4-v19",
+      "pt": "o médico / a médica",
+      "en": "doctor"
+    },
+    {
+      "id": "u4-v20",
+      "pt": "o enfermeiro / a enfermeira",
+      "en": "nurse"
+    },
+    {
+      "id": "u4-v21",
+      "pt": "casado / casada",
+      "en": "married"
+    },
+    {
+      "id": "u4-v22",
+      "pt": "solteiro / solteira",
+      "en": "single"
+    },
+    {
+      "id": "u4-v23",
+      "pt": "simpático / simpática",
+      "en": "nice, friendly"
+    },
+    {
+      "id": "u4-v24",
+      "pt": "trabalhar",
+      "en": "to work"
+    },
+    {
+      "id": "u4-v25",
+      "pt": "viver",
+      "en": "to live"
+    },
+    {
+      "id": "u4-v26",
+      "pt": "estudar",
+      "en": "to study"
+    }
+  ],
+  "grammar": {
+    "topics": [
+      {
+        "id": "u4-t1",
+        "title": "Trabalho, vives, abrimos: regular verbs",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "Three groups, one pattern",
+            "text": "Most verbs end in -ar, -er or -ir. Take the ending off and add the ending for the person: trabalh-ar → trabalho, trabalhas, trabalha, trabalhamos, trabalham. Learn one table and you can use hundreds of verbs."
+          },
+          {
+            "type": "table",
+            "caption": "trabalhar (to work), present",
+            "head": [
+              "Person",
+              "trabalhar"
+            ],
+            "rows": [
+              [
+                "eu (I)",
+                "trabalho"
+              ],
+              [
+                "tu (you, friend)",
+                "trabalhas"
+              ],
+              [
+                "ele, ela, você (he, she, you polite)",
+                "trabalha"
+              ],
+              [
+                "nós (we)",
+                "trabalhamos"
+              ],
+              [
+                "eles, elas, vocês (they, you all)",
+                "trabalham"
+              ]
+            ]
+          },
+          {
+            "type": "rule",
+            "title": "-er and -ir",
+            "text": "-er and -ir verbs swap the a for e: vivo, vives, vive, vivem. Only nós is different: vivemos (-er), abrimos (-ir)."
+          },
+          {
+            "type": "table",
+            "caption": "-er and -ir side by side",
+            "head": [
+              "",
+              "viver (to live)",
+              "abrir (to open)"
+            ],
+            "rows": [
+              [
+                "eu",
+                "vivo",
+                "abro"
+              ],
+              [
+                "tu",
+                "vives",
+                "abres"
+              ],
+              [
+                "ele, ela, você",
+                "vive",
+                "abre"
+              ],
+              [
+                "nós",
+                "vivemos",
+                "abrimos"
+              ],
+              [
+                "eles, elas, vocês",
+                "vivem",
+                "abrem"
+              ]
+            ]
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u4-g01",
+                "pt": "Trabalho a partir de casa.",
+                "en": "I work from home."
+              },
+              {
+                "id": "u4-g02",
+                "pt": "Onde vives?",
+                "en": "Where do you live?"
+              },
+              {
+                "id": "u4-g03",
+                "pt": "A Inês trabalha no hospital.",
+                "en": "Inês works at the hospital."
+              },
+              {
+                "id": "u4-g04",
+                "pt": "Os meus pais vivem na Alemanha.",
+                "en": "My parents live in Germany."
+              },
+              {
+                "id": "u4-g05",
+                "pt": "Bebemos um café?",
+                "en": "Shall we have a coffee?"
+              },
+              {
+                "id": "u4-g06",
+                "pt": "A farmácia abre às nove.",
+                "en": "The pharmacy opens at nine."
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "You can usually leave out eu, tu and nós: the ending already says who. Trabalho em Lisboa sounds more natural than Eu trabalho em Lisboa."
+          },
+          {
+            "type": "ep-note",
+            "text": "In Portugal tu is normal with friends, family and people your age, so you’ll hear vives, trabalhas, fazes all the time. Brazil mostly uses você with the ele form instead."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u4-gx01",
+            "type": "gap-fill",
+            "pt": "Eu ___ em Lisboa.",
+            "en": "I work in Lisbon.",
+            "answers": [
+              "trabalho"
+            ],
+            "options": [
+              "trabalho",
+              "trabalha",
+              "trabalhas"
+            ],
+            "part": "grammar",
+            "why": "eu: the ending is -o. Trabalho."
+          },
+          {
+            "id": "u4-gx02",
+            "type": "gap-fill",
+            "pt": "Tu ___ em Peniche?",
+            "en": "Do you live in Peniche?",
+            "answers": [
+              "vives"
+            ],
+            "options": [
+              "vive",
+              "vives",
+              "vivem"
+            ],
+            "part": "grammar",
+            "why": "tu: -er verbs end in -es. Vives."
+          },
+          {
+            "id": "u4-gx03",
+            "type": "gap-fill",
+            "pt": "A Inês ___ no hospital.",
+            "en": "Inês works at the hospital.",
+            "answers": [
+              "trabalha"
+            ],
+            "options": [
+              "trabalho",
+              "trabalha",
+              "trabalham"
+            ],
+            "part": "grammar",
+            "why": "ela: -ar verbs end in -a. Trabalha."
+          },
+          {
+            "id": "u4-gx04",
+            "type": "gap-fill",
+            "pt": "Nós ___ a loja às nove.",
+            "en": "We open the shop at nine.",
+            "answers": [
+              "abrimos"
+            ],
+            "options": [
+              "abrimos",
+              "abremos",
+              "abrem"
+            ],
+            "part": "grammar",
+            "why": "-ir verbs: nós ends in -imos. Abrimos."
+          },
+          {
+            "id": "u4-gx05",
+            "type": "gap-fill",
+            "pt": "Os meus pais ___ na Alemanha.",
+            "en": "My parents live in Germany.",
+            "answers": [
+              "vivem"
+            ],
+            "options": [
+              "vive",
+              "vivem",
+              "vivemos"
+            ],
+            "part": "grammar",
+            "why": "They (eles): -er verbs end in -em. Vivem."
+          },
+          {
+            "id": "u4-gx06",
+            "type": "gap-fill",
+            "pt": "Vocês ___ português?",
+            "en": "Do you (all) study Portuguese?",
+            "answers": [
+              "estudam"
+            ],
+            "options": [
+              "estuda",
+              "estudam",
+              "estudamos"
+            ],
+            "part": "grammar",
+            "why": "vocês takes the eles form: estudam."
+          },
+          {
+            "id": "u4-gx07",
+            "type": "gap-fill",
+            "pt": "O meu irmão ___ para um jornal.",
+            "en": "My brother writes for a newspaper.",
+            "answers": [
+              "escreve"
+            ],
+            "options": [
+              "escreve",
+              "escrevo",
+              "escreves"
+            ],
+            "part": "grammar",
+            "why": "ele: -er verbs end in -e. Escreve."
+          },
+          {
+            "id": "u4-gx08",
+            "type": "gap-fill",
+            "pt": "Eu ___ café de manhã.",
+            "en": "I drink coffee in the morning.",
+            "answers": [
+              "bebo"
+            ],
+            "options": [
+              "bebo",
+              "bebe",
+              "bebes"
+            ],
+            "part": "grammar",
+            "why": "eu always ends in -o: bebo."
+          },
+          {
+            "id": "u4-gx09",
+            "type": "choose",
+            "prompt": "nós + an -ir verb ends in…",
+            "options": [
+              "-imos",
+              "-emos",
+              "-amos"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "-ir verbs: abrimos, partimos. -er verbs: vivemos."
+          },
+          {
+            "id": "u4-gx10",
+            "type": "choose",
+            "prompt": "Ask a friend if they speak German:",
+            "options": [
+              "Falas alemão?",
+              "Fala alemão?",
+              "Falam alemão?"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "tu: -ar verbs end in -as. Falas."
+          },
+          {
+            "id": "u4-gx11",
+            "type": "choose",
+            "prompt": "We live…",
+            "options": [
+              "vivemos",
+              "vivimos",
+              "vivamos"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "viver is an -er verb: nós vivemos."
+          },
+          {
+            "id": "u4-gx12",
+            "type": "choose",
+            "prompt": "They open at ten:",
+            "options": [
+              "Abrem às dez.",
+              "Abrimos às dez.",
+              "Abre às dez."
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "eles: -ir verbs end in -em. Abrem."
+          },
+          {
+            "id": "u4-gx13",
+            "type": "translate",
+            "en": "I work from home.",
+            "answers": [
+              "Trabalho a partir de casa",
+              "Trabalho em casa",
+              "Eu trabalho a partir de casa"
+            ],
+            "part": "grammar",
+            "why": "trabalhar, eu: trabalho."
+          },
+          {
+            "id": "u4-gx14",
+            "type": "translate",
+            "en": "Where do you live? (friend)",
+            "answers": [
+              "Onde vives",
+              "Onde é que vives",
+              "Onde moras",
+              "Onde é que moras"
+            ],
+            "part": "grammar",
+            "why": "viver, tu: vives."
+          },
+          {
+            "id": "u4-gx15",
+            "type": "translate",
+            "en": "We speak a little Portuguese.",
+            "answers": [
+              "Falamos um bocadinho de português",
+              "Falamos um pouco de português"
+            ],
+            "part": "grammar",
+            "why": "falar, nós: falamos."
+          },
+          {
+            "id": "u4-gt01",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "A minha semana",
+            "text": "Eu ___ (trabalhar) a partir de casa. A minha mulher ___ (escrever) para um jornal. Nós ___ (viver) perto da praia e os nossos filhos ___ (aprender) português na escola.",
+            "answers": [
+              [
+                "trabalho"
+              ],
+              [
+                "escreve"
+              ],
+              [
+                "vivemos"
+              ],
+              [
+                "aprendem"
+              ]
+            ],
+            "en": "I work from home. My wife writes for a newspaper. We live near the beach and our children learn Portuguese at school.",
+            "why": "eu -o, ela -e, nós -emos (an -er verb), eles -em."
+          },
+          {
+            "id": "u4-gt02",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "No café",
+            "text": "— Onde ___ (trabalhar)? — ___ (trabalhar) num hotel. E tu? — Eu ___ (estudar) na universidade.",
+            "answers": [
+              [
+                "trabalhas"
+              ],
+              [
+                "Trabalho"
+              ],
+              [
+                "estudo"
+              ]
+            ],
+            "en": "Where do you work? — I work in a hotel. And you? — I study at university.",
+            "why": "tu -as, eu -o. Both verbs are -ar."
+          }
+        ]
+      },
+      {
+        "id": "u4-t2",
+        "title": "O meu, a minha: saying whose",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "It matches the thing, not the owner",
+            "text": "The possessive agrees with what you own: o meu pai, a minha mãe, os meus irmãos, as minhas irmãs. A man and a woman both say a minha casa."
+          },
+          {
+            "type": "table",
+            "caption": "Possessives",
+            "head": [
+              "",
+              "one",
+              "more than one"
+            ],
+            "rows": [
+              [
+                "my",
+                "o meu / a minha",
+                "os meus / as minhas"
+              ],
+              [
+                "your (tu)",
+                "o teu / a tua",
+                "os teus / as tuas"
+              ],
+              [
+                "your (você)",
+                "o seu / a sua",
+                "os seus / as suas"
+              ],
+              [
+                "our",
+                "o nosso / a nossa",
+                "os nossos / as nossas"
+              ],
+              [
+                "your (vocês)",
+                "o vosso / a vossa",
+                "os vossos / as vossas"
+              ]
+            ]
+          },
+          {
+            "type": "rule",
+            "title": "His, her, their",
+            "text": "For his, her and their, put dele, dela, deles after the noun: o carro dele (his car), a casa dela (her house), os filhos deles (their children). Dele is de + ele."
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u4-g07",
+                "pt": "O meu pai chama-se Peter.",
+                "en": "My dad’s name is Peter."
+              },
+              {
+                "id": "u4-g08",
+                "pt": "A tua irmã é muito simpática.",
+                "en": "Your sister is really nice."
+              },
+              {
+                "id": "u4-g09",
+                "pt": "As minhas sobrinhas vivem no Porto.",
+                "en": "My nieces live in Porto."
+              },
+              {
+                "id": "u4-g10",
+                "pt": "A nossa casa é perto da praia.",
+                "en": "Our house is near the beach."
+              },
+              {
+                "id": "u4-g11",
+                "pt": "A casa dela é ali.",
+                "en": "Her house is over there."
+              },
+              {
+                "id": "u4-g12",
+                "pt": "É o carro dele.",
+                "en": "It’s his car."
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Seu can mean your, his or her, so it’s often unclear. With friends use o teu; for his and her use dele and dela."
+          },
+          {
+            "type": "ep-note",
+            "text": "In Portugal the article comes first: a minha mãe, o teu irmão. Brazil often leaves it out. Keep the o / a and you sound Portuguese."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u4-gx16",
+            "type": "gap-fill",
+            "pt": "Esta é ___ mãe.",
+            "en": "This is my mother.",
+            "answers": [
+              "a minha"
+            ],
+            "options": [
+              "a minha",
+              "o meu",
+              "minha"
+            ],
+            "part": "grammar",
+            "why": "Mãe is feminine, and Portugal keeps the article: a minha."
+          },
+          {
+            "id": "u4-gx17",
+            "type": "gap-fill",
+            "pt": "___ irmãos vivem em Lisboa.",
+            "en": "My brothers live in Lisbon.",
+            "answers": [
+              "Os meus"
+            ],
+            "options": [
+              "Os meus",
+              "O meu",
+              "As minhas"
+            ],
+            "part": "grammar",
+            "why": "Irmãos is masculine plural: os meus."
+          },
+          {
+            "id": "u4-gx18",
+            "type": "gap-fill",
+            "pt": "Como se chama ___ pai?",
+            "en": "What’s your dad’s name? (friend)",
+            "answers": [
+              "o teu"
+            ],
+            "options": [
+              "o teu",
+              "a tua",
+              "os teus"
+            ],
+            "part": "grammar",
+            "why": "Pai is masculine, one person, and you’re talking to a friend: o teu."
+          },
+          {
+            "id": "u4-gx19",
+            "type": "gap-fill",
+            "pt": "___ casa é pequena.",
+            "en": "Our house is small.",
+            "answers": [
+              "A nossa"
+            ],
+            "options": [
+              "A nossa",
+              "O nosso",
+              "Nossa"
+            ],
+            "part": "grammar",
+            "why": "Casa is feminine: a nossa."
+          },
+          {
+            "id": "u4-gx20",
+            "type": "gap-fill",
+            "pt": "O carro ___ é azul.",
+            "en": "Her car is blue.",
+            "answers": [
+              "dela"
+            ],
+            "options": [
+              "dela",
+              "dele",
+              "meu"
+            ],
+            "part": "grammar",
+            "why": "Her = dela (de + ela), after the noun."
+          },
+          {
+            "id": "u4-gx21",
+            "type": "gap-fill",
+            "pt": "Os filhos ___ são simpáticos.",
+            "en": "His children are nice.",
+            "answers": [
+              "dele"
+            ],
+            "options": [
+              "dele",
+              "dela",
+              "deles"
+            ],
+            "part": "grammar",
+            "why": "His = dele (de + ele)."
+          },
+          {
+            "id": "u4-gx22",
+            "type": "choose",
+            "prompt": "A woman talking about her brother:",
+            "options": [
+              "o meu irmão",
+              "a minha irmão",
+              "minha irmão"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "It matches the brother, not the speaker: o meu irmão."
+          },
+          {
+            "id": "u4-gx23",
+            "type": "choose",
+            "prompt": "Your sisters (friend):",
+            "options": [
+              "as tuas irmãs",
+              "os teus irmãs",
+              "tuas irmãs"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "Irmãs is feminine plural: as tuas."
+          },
+          {
+            "id": "u4-gx24",
+            "type": "choose",
+            "prompt": "Which sounds Portuguese?",
+            "options": [
+              "A minha filha tem seis anos.",
+              "Minha filha tem seis anos."
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "Portugal keeps the article before the possessive."
+          },
+          {
+            "id": "u4-gx25",
+            "type": "translate",
+            "en": "My father lives in Germany.",
+            "answers": [
+              "O meu pai vive na Alemanha",
+              "O meu pai mora na Alemanha"
+            ],
+            "part": "grammar",
+            "why": "o meu pai, with the article."
+          },
+          {
+            "id": "u4-gx26",
+            "type": "translate",
+            "en": "This is my sister. (introducing her)",
+            "answers": [
+              "Esta é a minha irmã"
+            ],
+            "part": "grammar",
+            "why": "Esta for a woman, a minha for irmã."
+          },
+          {
+            "id": "u4-gx27",
+            "type": "translate",
+            "en": "Her name is Ana.",
+            "answers": [
+              "Ela chama-se Ana",
+              "Chama-se Ana",
+              "O nome dela é Ana"
+            ],
+            "part": "grammar",
+            "why": "Chama-se Ana, or with dela: o nome dela."
+          },
+          {
+            "id": "u4-gt03",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "A minha família",
+            "text": "Vivo com ___ (my) mulher e ___ (my) filhos. ___ (our) casa é perto da praia. A mãe ___ (her) também vive em Peniche.",
+            "answers": [
+              [
+                "a minha"
+              ],
+              [
+                "os meus"
+              ],
+              [
+                "A nossa"
+              ],
+              [
+                "dela"
+              ]
+            ],
+            "en": "I live with my wife and my children. Our house is near the beach. Her mother also lives in Peniche.",
+            "why": "The possessive matches the thing: a minha mulher, os meus filhos, a nossa casa. Her = dela, after the noun."
+          }
+        ]
+      },
+      {
+        "id": "u4-t3",
+        "title": "Quem, onde, o que: asking questions",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "The question word comes first",
+            "text": "Start with the question word: Onde vives? Quem é este? In Portugal people often add é que after it: Onde é que vives? Both are right."
+          },
+          {
+            "type": "table",
+            "caption": "Question words",
+            "head": [
+              "Word",
+              "Asks about",
+              "Example"
+            ],
+            "rows": [
+              [
+                "quem",
+                "who",
+                "Quem é este?"
+              ],
+              [
+                "o que",
+                "what",
+                "O que fazes?"
+              ],
+              [
+                "qual",
+                "which, what (+ é)",
+                "Qual é a tua profissão?"
+              ],
+              [
+                "onde",
+                "where",
+                "Onde trabalhas?"
+              ],
+              [
+                "de onde",
+                "where from",
+                "De onde és?"
+              ],
+              [
+                "quando",
+                "when",
+                "Quando trabalhas?"
+              ],
+              [
+                "como",
+                "how",
+                "Como se chama a tua mãe?"
+              ],
+              [
+                "quantos / quantas",
+                "how many",
+                "Quantos irmãos tens?"
+              ],
+              [
+                "porque / porquê",
+                "why",
+                "Porque é que vives aqui?"
+              ]
+            ]
+          },
+          {
+            "type": "rule",
+            "title": "Porque or porquê?",
+            "text": "At the start of a question: porque (é que). On its own or at the end: porquê? Porque also means because."
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u4-g13",
+                "pt": "Quem é aquela senhora?",
+                "en": "Who’s that lady?"
+              },
+              {
+                "id": "u4-g14",
+                "pt": "O que é que fazes?",
+                "en": "What do you do?"
+              },
+              {
+                "id": "u4-g15",
+                "pt": "Qual é o teu apelido?",
+                "en": "What’s your surname?"
+              },
+              {
+                "id": "u4-g16",
+                "pt": "Quantos filhos tens?",
+                "en": "How many children do you have?"
+              },
+              {
+                "id": "u4-g17",
+                "pt": "Porque é que vives em Portugal?",
+                "en": "Why do you live in Portugal?"
+              },
+              {
+                "id": "u4-g18",
+                "pt": "Vives aqui? Porquê?",
+                "en": "You live here? Why?"
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Before é + a noun, use qual, not o que: Qual é o teu nome? Qual é a tua morada? Quantos changes with the noun: quantos irmãos, quantas irmãs."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u4-gx28",
+            "type": "gap-fill",
+            "pt": "___ é este? — É o meu pai.",
+            "en": "Who’s this? — It’s my dad.",
+            "answers": [
+              "Quem"
+            ],
+            "options": [
+              "Quem",
+              "O que",
+              "Qual"
+            ],
+            "part": "grammar",
+            "why": "Asking about a person: quem."
+          },
+          {
+            "id": "u4-gx29",
+            "type": "gap-fill",
+            "pt": "___ fazes? — Sou professora.",
+            "en": "What do you do? — I’m a teacher.",
+            "answers": [
+              "O que"
+            ],
+            "options": [
+              "O que",
+              "Qual",
+              "Quem"
+            ],
+            "part": "grammar",
+            "why": "What + a verb: o que."
+          },
+          {
+            "id": "u4-gx30",
+            "type": "gap-fill",
+            "pt": "___ é a tua profissão?",
+            "en": "What’s your job?",
+            "answers": [
+              "Qual"
+            ],
+            "options": [
+              "Qual",
+              "O que",
+              "Quem"
+            ],
+            "part": "grammar",
+            "why": "Before é + a noun: qual."
+          },
+          {
+            "id": "u4-gx31",
+            "type": "gap-fill",
+            "pt": "___ irmãos tens?",
+            "en": "How many brothers and sisters do you have?",
+            "answers": [
+              "Quantos"
+            ],
+            "options": [
+              "Quantos",
+              "Quantas",
+              "Quanto"
+            ],
+            "part": "grammar",
+            "why": "Irmãos is masculine plural: quantos."
+          },
+          {
+            "id": "u4-gx32",
+            "type": "gap-fill",
+            "pt": "___ filhas tens?",
+            "en": "How many daughters do you have?",
+            "answers": [
+              "Quantas"
+            ],
+            "options": [
+              "Quantos",
+              "Quantas",
+              "Quanta"
+            ],
+            "part": "grammar",
+            "why": "Filhas is feminine plural: quantas."
+          },
+          {
+            "id": "u4-gx33",
+            "type": "gap-fill",
+            "pt": "___ é que trabalhas? — Num hotel.",
+            "en": "Where do you work? — In a hotel.",
+            "answers": [
+              "Onde"
+            ],
+            "options": [
+              "Onde",
+              "Quando",
+              "Como"
+            ],
+            "part": "grammar",
+            "why": "The answer is a place: onde."
+          },
+          {
+            "id": "u4-gx34",
+            "type": "gap-fill",
+            "pt": "Vives em Portugal? ___?",
+            "en": "You live in Portugal? Why?",
+            "answers": [
+              "Porquê"
+            ],
+            "options": [
+              "Porquê",
+              "Porque"
+            ],
+            "part": "grammar",
+            "why": "On its own or at the end: porquê, with the accent."
+          },
+          {
+            "id": "u4-gx35",
+            "type": "choose",
+            "prompt": "Ask a friend where they live, the Portuguese way:",
+            "options": [
+              "Onde é que vives?",
+              "Vives é que onde?",
+              "É que onde vives?"
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "Question word first, then é que, then the verb."
+          },
+          {
+            "id": "u4-gx36",
+            "type": "choose",
+            "prompt": "A good answer to “Onde trabalhas?”:",
+            "options": [
+              "Num escritório.",
+              "Sou médico.",
+              "Tenho trinta anos."
+            ],
+            "answer": 0,
+            "part": "grammar",
+            "why": "Onde asks for a place."
+          },
+          {
+            "id": "u4-gx37",
+            "type": "translate",
+            "en": "What do you do? (friend)",
+            "answers": [
+              "O que fazes",
+              "O que é que fazes",
+              "Qual é a tua profissão"
+            ],
+            "part": "grammar",
+            "why": "O que + fazes."
+          },
+          {
+            "id": "u4-gx38",
+            "type": "translate",
+            "en": "How many brothers and sisters do you have? (friend)",
+            "answers": [
+              "Quantos irmãos tens",
+              "Quantos irmãos é que tens"
+            ],
+            "part": "grammar",
+            "why": "Irmãos is masculine plural: quantos."
+          },
+          {
+            "id": "u4-gx39",
+            "type": "translate",
+            "en": "What’s your surname? (friend)",
+            "answers": [
+              "Qual é o teu apelido"
+            ],
+            "part": "grammar",
+            "why": "Before é + a noun: qual."
+          },
+          {
+            "id": "u4-gt04",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Na praia",
+            "text": "— ___ (who) é aquele rapaz? — É o meu irmão. — ___ (where) é que ele vive? — Em Lisboa. — E ___ (what) faz? — É médico.",
+            "answers": [
+              [
+                "Quem"
+              ],
+              [
+                "Onde"
+              ],
+              [
+                "o que"
+              ]
+            ],
+            "en": "Who’s that guy? — He’s my brother. — Where does he live? — In Lisbon. — And what does he do? — He’s a doctor.",
+            "why": "Quem for people, onde for places, o que for what someone does."
+          }
+        ]
+      }
+    ]
+  },
+  "exercises": [
+    {
+      "id": "u4-x01",
+      "type": "listen-choose",
+      "pt": "Tenho dois irmãos.",
+      "options": [
+        "I have two brothers and sisters.",
+        "I have two children.",
+        "I have two sisters.",
+        "I’m two years old."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x02",
+      "type": "listen-choose",
+      "pt": "Sou enfermeira.",
+      "options": [
+        "I’m a nurse.",
+        "I’m a teacher.",
+        "I’m married.",
+        "I’m a student."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x03",
+      "type": "listen-choose",
+      "pt": "Os meus pais vivem na Alemanha.",
+      "options": [
+        "My parents live in Germany.",
+        "My parents are German.",
+        "My parents work in Germany.",
+        "My brothers live in Germany."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x04",
+      "type": "listen-choose",
+      "pt": "Trabalho a partir de casa.",
+      "options": [
+        "I work from home.",
+        "I work near home.",
+        "I go home after work.",
+        "I live at work."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x05",
+      "type": "choose",
+      "prompt": "a irmã is…",
+      "options": [
+        "sister",
+        "aunt",
+        "daughter"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x06",
+      "type": "choose",
+      "prompt": "o avô is…",
+      "options": [
+        "grandfather",
+        "uncle",
+        "grandmother"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x07",
+      "type": "choose",
+      "prompt": "Your mother’s brother is your…",
+      "options": [
+        "tio",
+        "avô",
+        "filho"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x08",
+      "type": "choose",
+      "prompt": "A woman says she’s married:",
+      "options": [
+        "Sou casada.",
+        "Sou casado.",
+        "Sou casadas."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-x09",
+      "type": "gap-fill",
+      "pt": "Tens ___?",
+      "en": "Do you have children?",
+      "answers": [
+        "filhos"
+      ],
+      "options": [
+        "filhos",
+        "pais",
+        "avós"
+      ]
+    },
+    {
+      "id": "u4-x10",
+      "type": "gap-fill",
+      "pt": "Sou ___ único.",
+      "en": "I’m an only child. (man)",
+      "answers": [
+        "filho"
+      ],
+      "options": [
+        "filho",
+        "irmão",
+        "pai"
+      ]
+    },
+    {
+      "id": "u4-x11",
+      "type": "gap-fill",
+      "pt": "Trabalho ___ restaurante.",
+      "en": "I work in a restaurant.",
+      "answers": [
+        "num"
+      ],
+      "options": [
+        "num",
+        "numa",
+        "nas"
+      ]
+    },
+    {
+      "id": "u4-x12",
+      "type": "gap-fill",
+      "pt": "O meu irmão é ___.",
+      "en": "My brother is a doctor.",
+      "answers": [
+        "médico"
+      ],
+      "options": [
+        "médico",
+        "médica",
+        "médicos"
+      ]
+    },
+    {
+      "id": "u4-x13",
+      "type": "sentence-builder",
+      "en": "I have a brother and a sister.",
+      "tiles": [
+        "Tenho",
+        "um",
+        "irmão",
+        "e",
+        "uma",
+        "irmã",
+        "tens",
+        "uns"
+      ],
+      "answer": "Tenho um irmão e uma irmã"
+    },
+    {
+      "id": "u4-x14",
+      "type": "sentence-builder",
+      "en": "What’s your mum’s name? (friend)",
+      "tiles": [
+        "Como",
+        "se",
+        "chama",
+        "a",
+        "tua",
+        "mãe",
+        "o",
+        "teu"
+      ],
+      "answer": "Como se chama a tua mãe"
+    },
+    {
+      "id": "u4-x15",
+      "type": "sentence-builder",
+      "en": "My parents live in Germany.",
+      "tiles": [
+        "Os",
+        "meus",
+        "pais",
+        "vivem",
+        "na",
+        "Alemanha",
+        "vive",
+        "minhas"
+      ],
+      "answer": "Os meus pais vivem na Alemanha"
+    },
+    {
+      "id": "u4-x16",
+      "type": "translate",
+      "en": "I’m married. (man)",
+      "answers": [
+        "Sou casado"
+      ]
+    },
+    {
+      "id": "u4-x17",
+      "type": "translate",
+      "en": "Do you have children? (friend)",
+      "answers": [
+        "Tens filhos"
+      ]
+    },
+    {
+      "id": "u4-x18",
+      "type": "translate",
+      "en": "I’m a student.",
+      "answers": [
+        "Sou estudante"
+      ]
+    },
+    {
+      "id": "u4-x19",
+      "type": "translate",
+      "en": "Who’s this? (a man in a photo)",
+      "answers": [
+        "Quem é este",
+        "Quem é"
+      ]
+    },
+    {
+      "id": "u4-x20",
+      "type": "translate",
+      "en": "I work in an office.",
+      "answers": [
+        "Trabalho num escritório"
+      ]
+    }
+  ],
+  "speaking": [
+    {
+      "id": "u4-s01",
+      "prompt": "Say you work from home.",
+      "answers": [
+        "Trabalho a partir de casa",
+        "Trabalho em casa"
+      ],
+      "pt": "Trabalho a partir de casa."
+    },
+    {
+      "id": "u4-s02",
+      "prompt": "Ask a friend what they do.",
+      "answers": [
+        "O que fazes",
+        "O que é que fazes",
+        "Qual é a tua profissão"
+      ],
+      "pt": "O que fazes?"
+    },
+    {
+      "id": "u4-s03",
+      "prompt": "Say you have a brother and a sister.",
+      "answers": [
+        "Tenho um irmão e uma irmã"
+      ],
+      "pt": "Tenho um irmão e uma irmã."
+    },
+    {
+      "id": "u4-s04",
+      "prompt": "Say your parents live in Germany.",
+      "answers": [
+        "Os meus pais vivem na Alemanha",
+        "Os meus pais moram na Alemanha"
+      ],
+      "pt": "Os meus pais vivem na Alemanha."
+    },
+    {
+      "id": "u4-s05",
+      "prompt": "Ask a friend if they have children.",
+      "answers": [
+        "Tens filhos"
+      ],
+      "pt": "Tens filhos?"
+    },
+    {
+      "id": "u4-s06",
+      "prompt": "Introduce your sister.",
+      "answers": [
+        "Esta é a minha irmã"
+      ],
+      "pt": "Esta é a minha irmã."
+    }
+  ],
+  "check": [
+    {
+      "id": "u4-c01",
+      "type": "listen-choose",
+      "pt": "Qual é a tua profissão?",
+      "options": [
+        "What’s your job?",
+        "Where do you work?",
+        "What’s your name?",
+        "Where are you from?"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c02",
+      "type": "listen-choose",
+      "pt": "A minha irmã é professora.",
+      "options": [
+        "My sister is a teacher.",
+        "My mother is a teacher.",
+        "My sister is a student.",
+        "My sister has a teacher."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c03",
+      "type": "listen-choose",
+      "pt": "Tenho uma filha.",
+      "options": [
+        "I have a daughter.",
+        "I have a son.",
+        "I have a sister.",
+        "I’m a daughter."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c04",
+      "type": "gap-fill",
+      "pt": "Onde ___ os teus pais?",
+      "en": "Where do your parents live?",
+      "answers": [
+        "vivem"
+      ],
+      "options": [
+        "vive",
+        "vivem",
+        "vives"
+      ]
+    },
+    {
+      "id": "u4-c05",
+      "type": "gap-fill",
+      "pt": "Eu ___ num hospital.",
+      "en": "I work in a hospital.",
+      "answers": [
+        "trabalho"
+      ],
+      "options": [
+        "trabalho",
+        "trabalha",
+        "trabalhas"
+      ]
+    },
+    {
+      "id": "u4-c06",
+      "type": "gap-fill",
+      "pt": "Esta é ___ mulher.",
+      "en": "This is my wife.",
+      "answers": [
+        "a minha"
+      ],
+      "options": [
+        "a minha",
+        "o meu",
+        "minha"
+      ]
+    },
+    {
+      "id": "u4-c07",
+      "type": "gap-fill",
+      "pt": "___ é aquele senhor?",
+      "en": "Who’s that man?",
+      "answers": [
+        "Quem"
+      ],
+      "options": [
+        "Quem",
+        "Qual",
+        "Onde"
+      ]
+    },
+    {
+      "id": "u4-c08",
+      "type": "gap-fill",
+      "pt": "___ irmãs tens?",
+      "en": "How many sisters do you have?",
+      "answers": [
+        "Quantas"
+      ],
+      "options": [
+        "Quantos",
+        "Quantas"
+      ]
+    },
+    {
+      "id": "u4-c09",
+      "type": "choose",
+      "prompt": "o sobrinho is…",
+      "options": [
+        "nephew",
+        "cousin",
+        "grandson"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c10",
+      "type": "choose",
+      "prompt": "His car:",
+      "options": [
+        "o carro dele",
+        "o carro dela",
+        "o dele carro"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c11",
+      "type": "choose",
+      "prompt": "A woman says she’s single:",
+      "options": [
+        "Sou solteira.",
+        "Sou solteiro.",
+        "Sou solteiras."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "u4-c12",
+      "type": "sentence-builder",
+      "en": "We live near the beach.",
+      "tiles": [
+        "Vivemos",
+        "perto",
+        "da",
+        "praia",
+        "vivem",
+        "do"
+      ],
+      "answer": "Vivemos perto da praia"
+    },
+    {
+      "id": "u4-c13",
+      "type": "translate",
+      "en": "What do you do? (friend)",
+      "answers": [
+        "O que fazes",
+        "O que é que fazes",
+        "Qual é a tua profissão"
+      ]
+    },
+    {
+      "id": "u4-c14",
+      "type": "translate",
+      "en": "My brother is a doctor.",
+      "answers": [
+        "O meu irmão é médico"
+      ]
+    }
+  ]
+}

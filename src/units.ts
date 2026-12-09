@@ -4,19 +4,20 @@ export const a1Units = [
   { n: 1, title: 'Meeting people', scene: 'Beach car park in Baleal' },
   { n: 2, title: 'Café / pastelaria', scene: 'Ordering at the counter in Peniche' },
   { n: 3, title: 'Numbers & money', scene: 'Paying at the mercado' },
-  { n: 4, title: 'Supermarket & mercado', scene: '' },
-  { n: 5, title: 'Delivery driver & doorbell', scene: '' },
-  { n: 6, title: 'Restaurant', scene: '' },
-  { n: 7, title: 'Time & daily routine', scene: '' },
-  { n: 8, title: 'Getting around', scene: '' },
-  { n: 9, title: 'Surf lineup & beach', scene: '' },
-  { n: 10, title: 'Shops & clothes', scene: '' },
-  { n: 11, title: 'Free time & plans', scene: '' },
-  { n: 12, title: 'Health & pharmacy', scene: '' },
-  { n: 13, title: 'A1 checkpoint', scene: '' },
+  { n: 4, title: 'About me: family & work', scene: 'A neighbour’s barbecue in Peniche' },
+  { n: 5, title: 'Supermarket & mercado', scene: '' },
+  { n: 6, title: 'Delivery, home & address', scene: '' },
+  { n: 7, title: 'Restaurant & meals', scene: '' },
+  { n: 8, title: 'Time & daily routine', scene: '' },
+  { n: 9, title: 'Getting around & travel', scene: '' },
+  { n: 10, title: 'Surf, beach & weather', scene: '' },
+  { n: 11, title: 'Shops & clothes', scene: '' },
+  { n: 12, title: 'Free time & plans', scene: '' },
+  { n: 13, title: 'Health, pharmacy & emergencies', scene: '' },
+  { n: 14, title: 'A1 checkpoint', scene: '' },
 ]
 
-export const v1UnitCount = 4
+export const v1UnitCount = 5
 
 // The fixed step sequence every unit follows. `ready` = the screen for it exists.
 export const unitSteps = [

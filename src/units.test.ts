@@ -7,9 +7,9 @@ import type { StepProgress } from './db'
 
 const units = Object.values(a1Content).sort((a, b) => a.n - b.n)
 
-describe('units 0–3', () => {
-  it('all four units are loaded', () => {
-    expect(units.map(u => u.n)).toEqual([0, 1, 2, 3])
+describe('units 0–4', () => {
+  it('all five units are loaded', () => {
+    expect(units.map(u => u.n)).toEqual([0, 1, 2, 3, 4])
   })
 
   for (const u of units) {

@@ -24,7 +24,7 @@ Status: ✅ taught (unit) · 🟡 partly (only as phrases, or only some forms) �
 | Plurals: -s, -ões/-ães, consonant (países, rapazes, jornais, azuis) | 🟡 | U3 has pão, limão, flor. Missing -l → -is, -z → -zes → U11 | App. 3 |
 | Adjectives: gender, number, "muito" + adj. | 🟡 | Nationalities U1, caro/barato U3; no topic → U4 (describing people), U11 | 51–52 |
 | Articles: definite/indefinite; with first names (o Pedro), countries (a Alemanha), before possessives (o meu) | 🟡 | U2 gender; uses not taught → U4 | 36 |
-| Present tense, regular -ar / -er / -ir | ❌ | **Core A1 gap.** Only single verbs (morar, falar). → U4, practised again in U8 | 5, 6, 8 |
+| Present tense, regular -ar / -er / -ir | ✅ | U4 "Trabalho, vives, abrimos". Practised again in U8 | 5, 6, 8 |
 | Present, 1st-person vowel change (visto, prefiro, consigo, durmo) | ❌ | → U8 | 9 |
 | Irregular present: ser, estar | ✅ | U1 | 1–3 |
 | querer | ✅ | U2 | — |
@@ -41,8 +41,8 @@ Status: ✅ taught (unit) · 🟡 partly (only as phrases, or only some forms) �
 | saber vs conhecer, conseguir | ❌ | → U10 | 31 |
 | Reflexive verbs (levantar-se, sentir-se, lembrar-se) and pronoun position | 🟡 | chamar-se U1 → U8 | 15 |
 | Demonstratives este/esse/aquele, isto/isso/aquilo, with aqui/aí/ali | ❌ | → U5 (pointing at things in the market), again U11 | 37–38 |
-| Possessives meu/teu/seu/nosso/vosso, with the article (o meu irmão) | ❌ | → U4 | 39 |
-| Question words: quem, o que, qual, quanto, onde, como, quando, porque | 🟡 | Used in phrases; no topic → U4 | 40 |
+| Possessives meu/teu/seu/nosso/vosso, with the article (o meu irmão); dele/dela | ✅ | U4 "O meu, a minha" | 39 |
+| Question words: quem, o que, qual, quanto, onde, como, quando, porque | ✅ | U4 "Quem, onde, o que" (incl. é que, porque/porquê) | 40 |
 | Numbers up to 100 | ✅ | U3 | — |
 | Numbers above 100 (quinhentos, mil) | ✅ | U3 "Above 100" | — |
 | Ordinals (primeiro, segundo, 3.º andar) | ❌ | → U6 | — |
@@ -61,7 +61,7 @@ Status: ✅ taught (unit) · 🟡 partly (only as phrases, or only some forms) �
 | Ask someone to repeat, slow down, explain a word | ✅ | U0 (incl. o que quer dizer isto?, como se escreve?). Spelling out loud → U6 |
 | Introduce yourself (name, nationality, where you live) | ✅ | U1 |
 | Introduce someone (este é o meu amigo…), react (muito prazer) | ✅ | U1 phrases. Practised more in U4 |
-| Say your age, job, family, marital status | 🟡 | Age U3; job, family, status → U4 |
+| Say your age, job, family, marital status | ✅ | Age U3; job, family, status U4 |
 | Wishes and congratulations (parabéns, boa viagem, bom fim de semana, boas festas) | 🟡 | tenha um bom dia only → U12 |
 | Ask for and give location (onde fica…?, à direita, ali) | 🟡 | onde é a casa de banho? → U6, U9 |
 | Ask for and tell the time and date (que horas são?, que dia é hoje?) | ❌ | → U8 |
@@ -85,9 +85,9 @@ Status: ✅ taught (unit) · 🟡 partly (only as phrases, or only some forms) �
 | Name, nationality, origin | ✅ | U1 |
 | Address, phone, email, alphabet, postcode | 🟡 | Phone number U3 → U6 |
 | Age, date and place of birth | 🟡 | Age U3; birthdays and dates → U8 |
-| Family, marital status | ❌ | → U4 |
-| Jobs, work, studies | ❌ | → U4 |
-| Describing people (looks, character) | ❌ | → U4 |
+| Family, marital status | ✅ | U4 |
+| Jobs, work, studies | ✅ | U4 (a few jobs; more as they come up) |
+| Describing people (looks, character) | 🟡 | simpático, giro in U4. Looks (alto, louro, olhos azuis) → U11 with colours |
 | Documents (cartão de cidadão, passaporte, carta de condução) | ❌ | → U6 |
 | Home: rooms, furniture, household items, utilities | ❌ | → U6 |
 | Town: places, shops, services | 🟡 | Supermarket, pastelaria → U5, U9 |

@@ -60,9 +60,15 @@ async def main():
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
 
     todo = [i for i in items if manifest.get(i["id"]) != digest(i) or not (AUDIO_DIR / f"{i['id']}.mp3").exists()]
+    failed = []
     for n, item in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {item['id']} ({item['voice']}): {item['text']}")
-        await synth(item, AUDIO_DIR / f"{item['id']}.mp3")
+        try:
+            await synth(item, AUDIO_DIR / f"{item['id']}.mp3")
+        except RuntimeError as e:  # skip it and carry on; the next run picks it up
+            print(e)
+            failed.append(item["id"])
+            continue
         manifest[item["id"]] = digest(item)
         MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True))
 
@@ -72,7 +78,9 @@ async def main():
         (AUDIO_DIR / f"{k}.mp3").unlink(missing_ok=True)
         del manifest[k]
     MANIFEST.write_text(json.dumps(manifest, indent=1, sort_keys=True))
-    print(f"Done: {len(todo)} generated, {len(items) - len(todo)} unchanged, {len(removed)} removed.")
+    print(f"Done: {len(todo) - len(failed)} generated, {len(items) - len(todo)} unchanged, {len(removed)} removed.")
+    if failed:
+        sys.exit(f"{len(failed)} clip(s) got no audio, run again: {', '.join(failed)}")
 
 
 asyncio.run(main())

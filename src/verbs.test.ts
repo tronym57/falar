@@ -3,8 +3,8 @@ import { focusDrill, gapSentence, isWeakVerb, masteryFrom, verbById, verbDrill, 
 import { rng } from './test'
 
 describe('verb content', () => {
-  it('has 21 verbs with 5 forms each', () => {
-    expect(verbs).toHaveLength(21)
+  it('has 22 verbs with 5 forms each', () => {
+    expect(verbs).toHaveLength(22)
     for (const v of verbs) expect(v.forms).toHaveLength(5)
   })
 
