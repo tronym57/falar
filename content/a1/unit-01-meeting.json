@@ -584,9 +584,29 @@
                 "en": "Inês is from Lisbon."
               },
               {
+                "id": "u1-g09",
+                "pt": "É alemão?",
+                "en": "Are you German? (polite, to a man)"
+              },
+              {
                 "id": "u1-g04",
                 "pt": "Somos amigos.",
                 "en": "We're friends."
+              },
+              {
+                "id": "u1-g10",
+                "pt": "Eles são de Peniche.",
+                "en": "They’re from Peniche."
+              },
+              {
+                "id": "u1-g11",
+                "pt": "A Ana e a Rita são amigas.",
+                "en": "Ana and Rita (elas) are friends."
+              },
+              {
+                "id": "u1-g12",
+                "pt": "Vocês são daqui?",
+                "en": "Are you (all) from here?"
               }
             ]
           },
@@ -596,7 +616,7 @@
           },
           {
             "type": "ep-note",
-            "text": "You'll often hear the pronoun dropped: Sou alemão, not Eu sou alemão. The verb ending already says who it is."
+            "text": "In Portugal people usually leave out eu, tu and nós: Sou alemão, Somos amigos. The verb ending already says who it is. Eu sou alemão isn’t wrong, it just stresses the I (I’m German, unlike you). Brazilians say the pronoun much more often."
           }
         ],
         "exercises": [
@@ -613,7 +633,8 @@
               "é"
             ],
             "part": "grammar",
-            "id": "u1-gx01"
+            "id": "u1-gx01",
+            "why": "Eu goes with sou: eu sou."
           },
           {
             "type": "gap-fill",
@@ -628,7 +649,8 @@
               "é"
             ],
             "part": "grammar",
-            "id": "u1-gx02"
+            "id": "u1-gx02",
+            "why": "Tu goes with és: tu és."
           },
           {
             "type": "gap-fill",
@@ -643,7 +665,8 @@
               "são"
             ],
             "part": "grammar",
-            "id": "u1-gx03"
+            "id": "u1-gx03",
+            "why": "One other person (ele, ela, a Inês) goes with é."
           },
           {
             "type": "gap-fill",
@@ -658,7 +681,8 @@
               "sou"
             ],
             "part": "grammar",
-            "id": "u1-gx04"
+            "id": "u1-gx04",
+            "why": "Nós goes with somos."
           },
           {
             "type": "choose",
@@ -670,7 +694,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u1-gx05"
+            "id": "u1-gx05",
+            "why": "Countries take an article: a Alemanha. De + a joins into da: sou da Alemanha."
           },
           {
             "type": "gap-fill",
@@ -685,7 +710,8 @@
               "somos"
             ],
             "part": "grammar",
-            "id": "u1-gx10"
+            "id": "u1-gx10",
+            "why": "Vocês (you all) goes with são, like eles."
           },
           {
             "type": "gap-fill",
@@ -700,7 +726,8 @@
               "são"
             ],
             "part": "grammar",
-            "id": "u1-gx11"
+            "id": "u1-gx11",
+            "why": "Eles and elas go with são."
           },
           {
             "type": "gap-fill",
@@ -715,7 +742,8 @@
               "és"
             ],
             "part": "grammar",
-            "id": "u1-gx12"
+            "id": "u1-gx12",
+            "why": "O Pedro is one other person (ele): é."
           },
           {
             "type": "gap-fill",
@@ -730,7 +758,8 @@
               "Sou"
             ],
             "part": "grammar",
-            "id": "u1-gx13"
+            "id": "u1-gx13",
+            "why": "You’re talking about yourself: sou. In Portugal eu is usually left out."
           },
           {
             "type": "gap-fill",
@@ -745,7 +774,8 @@
               "és"
             ],
             "part": "grammar",
-            "id": "u1-gx14"
+            "id": "u1-gx14",
+            "why": "Tu goes with és."
           },
           {
             "type": "gap-fill",
@@ -760,7 +790,8 @@
               "sou"
             ],
             "part": "grammar",
-            "id": "u1-gx15"
+            "id": "u1-gx15",
+            "why": "Nós goes with somos."
           },
           {
             "type": "gap-fill",
@@ -775,7 +806,8 @@
               "dos"
             ],
             "part": "grammar",
-            "id": "u1-gx16"
+            "id": "u1-gx16",
+            "why": "Os Estados Unidos is masculine plural: de + os = dos."
           },
           {
             "type": "gap-fill",
@@ -790,7 +822,8 @@
               "de"
             ],
             "part": "grammar",
-            "id": "u1-gx17"
+            "id": "u1-gx17",
+            "why": "O Reino Unido is masculine: de + o = do."
           },
           {
             "type": "choose",
@@ -802,7 +835,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u1-gx18"
+            "id": "u1-gx18",
+            "why": "We = nós, so somos."
           },
           {
             "type": "choose",
@@ -814,7 +848,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u1-gx19"
+            "id": "u1-gx19",
+            "why": "A woman says portuguesa, a man português. Portugal is the country."
           },
           {
             "type": "choose",
@@ -826,7 +861,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u1-gx20"
+            "id": "u1-gx20",
+            "why": "Inês and Ana are elas, so são."
           },
           {
             "type": "choose",
@@ -838,7 +874,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u1-gx21"
+            "id": "u1-gx21",
+            "why": "To a friend you use tu: és. Daqui = de + aqui."
           },
           {
             "type": "translate",
@@ -848,7 +885,8 @@
               "Nós somos de Lisboa"
             ],
             "part": "grammar",
-            "id": "u1-gx22"
+            "id": "u1-gx22",
+            "why": "Nós somos. Cities take no article: de Lisboa."
           },
           {
             "type": "translate",
@@ -858,7 +896,8 @@
               "É portuguesa"
             ],
             "part": "grammar",
-            "id": "u1-gx23"
+            "id": "u1-gx23",
+            "why": "Ela goes with é, and a woman is portuguesa."
           },
           {
             "type": "sentence-builder",
@@ -872,7 +911,57 @@
             ],
             "answer": "Eles são amigos",
             "part": "grammar",
-            "id": "u1-gx24"
+            "id": "u1-gx24",
+            "why": "Eles goes with são."
+          },
+          {
+            "id": "u1-gt01",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Na praia",
+            "text": "Olá! Eu ___ (ser) o Patrick e ___ (ser) da Alemanha. A Inês ___ (ser) de Lisboa. Nós ___ (ser) amigos. E tu, de onde ___ (ser)?",
+            "answers": [
+              [
+                "sou"
+              ],
+              [
+                "sou"
+              ],
+              [
+                "é"
+              ],
+              [
+                "somos"
+              ],
+              [
+                "és"
+              ]
+            ],
+            "en": "Hi! I’m Patrick and I’m from Germany. Inês is from Lisbon. We’re friends. And you, where are you from?",
+            "why": "One form for each person: eu sou, ela é, nós somos, tu és."
+          },
+          {
+            "id": "u1-gt02",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Os vizinhos",
+            "text": "Os vizinhos ___ (ser) ingleses. Ele ___ (ser) de Londres e ela ___ (ser) de Manchester. E vocês, ___ (ser) daqui?",
+            "answers": [
+              [
+                "são"
+              ],
+              [
+                "é"
+              ],
+              [
+                "é"
+              ],
+              [
+                "são"
+              ]
+            ],
+            "en": "The neighbours are English. He’s from London and she’s from Manchester. And you (all), are you from here?",
+            "why": "Os vizinhos and vocês take são; ele and ela take é."
           }
         ]
       },
@@ -924,19 +1013,29 @@
                 "en": "My name is Patrick."
               },
               {
-                "id": "u1-g06",
-                "pt": "Ela chama-se Inês.",
-                "en": "Her name is Inês."
-              },
-              {
                 "id": "u1-g07",
                 "pt": "Como te chamas?",
                 "en": "What's your name? (to a friend)"
               },
               {
+                "id": "u1-g06",
+                "pt": "Ela chama-se Inês.",
+                "en": "Her name is Inês."
+              },
+              {
                 "id": "u1-g08",
                 "pt": "Como se chama?",
                 "en": "What's your name? (polite)"
+              },
+              {
+                "id": "u1-g13",
+                "pt": "Chamamo-nos Ana e Rui.",
+                "en": "Our names are Ana and Rui."
+              },
+              {
+                "id": "u1-g14",
+                "pt": "Eles chamam-se Pedro e Inês.",
+                "en": "They’re called Pedro and Inês."
               }
             ]
           },
@@ -959,7 +1058,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u1-gx06"
+            "id": "u1-gx06",
+            "why": "In Portugal the pronoun goes after the verb, with a hyphen: chamo-me. Me chamo is Brazilian."
           },
           {
             "type": "gap-fill",
@@ -974,7 +1074,8 @@
               "chamo-me"
             ],
             "part": "grammar",
-            "id": "u1-gx07"
+            "id": "u1-gx07",
+            "why": "Ela: chama + se, after the verb with a hyphen."
           },
           {
             "type": "gap-fill",
@@ -989,7 +1090,8 @@
               "me"
             ],
             "part": "grammar",
-            "id": "u1-gx08"
+            "id": "u1-gx08",
+            "why": "To a friend (tu): te. Como pulls it in front of the verb."
           },
           {
             "type": "sentence-builder",
@@ -1003,7 +1105,8 @@
             ],
             "answer": "Como se chama",
             "part": "grammar",
-            "id": "u1-gx09"
+            "id": "u1-gx09",
+            "why": "Polite: se with chama. The question word como puts se in front."
           },
           {
             "type": "gap-fill",
@@ -1018,7 +1121,8 @@
               "Chamo-me"
             ],
             "part": "grammar",
-            "id": "u1-gx25"
+            "id": "u1-gx25",
+            "why": "About yourself: chamo-me, with the pronoun after the verb."
           },
           {
             "type": "gap-fill",
@@ -1033,7 +1137,8 @@
               "chama-se"
             ],
             "part": "grammar",
-            "id": "u1-gx26"
+            "id": "u1-gx26",
+            "why": "O vizinho is ele: chama-se."
           },
           {
             "type": "gap-fill",
@@ -1048,7 +1153,8 @@
               "chamo"
             ],
             "part": "grammar",
-            "id": "u1-gx27"
+            "id": "u1-gx27",
+            "why": "Se goes with the polite form, chama."
           },
           {
             "type": "gap-fill",
@@ -1063,7 +1169,8 @@
               "chamas"
             ],
             "part": "grammar",
-            "id": "u1-gx28"
+            "id": "u1-gx28",
+            "why": "Te goes with the tu form, chamas."
           },
           {
             "type": "gap-fill",
@@ -1078,7 +1185,8 @@
               "chamas-te"
             ],
             "part": "grammar",
-            "id": "u1-gx29"
+            "id": "u1-gx29",
+            "why": "Tu: chamas-te. No question word or não, so the pronoun stays after the verb."
           },
           {
             "type": "gap-fill",
@@ -1092,7 +1200,8 @@
               "chamo-me"
             ],
             "part": "grammar",
-            "id": "u1-gx30"
+            "id": "u1-gx30",
+            "why": "Não pulls the pronoun in front of the verb: não me chamo."
           },
           {
             "type": "gap-fill",
@@ -1107,7 +1216,8 @@
               "chamamo-nos"
             ],
             "part": "grammar",
-            "id": "u1-gx31"
+            "id": "u1-gx31",
+            "why": "Nós: chamamos + nos, and the -s drops: chamamo-nos."
           },
           {
             "type": "gap-fill",
@@ -1122,7 +1232,8 @@
               "se chamam"
             ],
             "part": "grammar",
-            "id": "u1-gx32"
+            "id": "u1-gx32",
+            "why": "Eles: chamam-se, pronoun after the verb."
           },
           {
             "type": "choose",
@@ -1134,7 +1245,8 @@
             ],
             "answer": 2,
             "part": "grammar",
-            "id": "u1-gx33"
+            "id": "u1-gx33",
+            "why": "Question words (como, onde, quem) and não pull the pronoun in front of the verb."
           },
           {
             "type": "choose",
@@ -1145,7 +1257,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u1-gx34"
+            "id": "u1-gx34",
+            "why": "In Portugal the pronoun goes after the verb: chama-se. Se chama first is Brazilian."
           },
           {
             "type": "sentence-builder",
@@ -1158,7 +1271,8 @@
             ],
             "answer": "Chamo-me Ana",
             "part": "grammar",
-            "id": "u1-gx35"
+            "id": "u1-gx35",
+            "why": "Chamo-me: the pronoun goes after the verb."
           },
           {
             "type": "translate",
@@ -1168,7 +1282,8 @@
               "Chama-se Inês"
             ],
             "part": "grammar",
-            "id": "u1-gx36"
+            "id": "u1-gx36",
+            "why": "Ela chama-se: pronoun after the verb, with a hyphen."
           },
           {
             "type": "translate",
@@ -1177,7 +1292,412 @@
               "Como te chamas"
             ],
             "part": "grammar",
-            "id": "u1-gx37"
+            "id": "u1-gx37",
+            "why": "Como pulls te in front of the verb: como te chamas."
+          },
+          {
+            "id": "u1-gt03",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Apresentações",
+            "text": "— Olá! Como ___ (chamar-se)? — ___ (chamar-se) Patrick. E tu? — Eu ___ (chamar-se) Ana. E os teus amigos? — ___ (chamar-se) Rui e Inês.",
+            "answers": [
+              [
+                "te chamas"
+              ],
+              [
+                "Chamo-me"
+              ],
+              [
+                "chamo-me"
+              ],
+              [
+                "Chamam-se"
+              ]
+            ],
+            "en": "Hi! What’s your name? — I’m Patrick. And you? — I’m Ana. And your friends? — They’re Rui and Inês.",
+            "why": "Como pulls the pronoun in front (como te chamas). Otherwise it goes after the verb: chamo-me, chamam-se."
+          }
+        ]
+      },
+      {
+        "id": "u1-t3",
+        "title": "Ser or estar: two ways to say “to be”",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "What you are, or how and where you are now",
+            "text": "Ser is for what someone or something is: name, nationality, where you’re from, your job, what you’re like. Estar is for how or where things are right now: how you feel, where you are, what you’re doing."
+          },
+          {
+            "type": "table",
+            "caption": "estar, present",
+            "head": [
+              "Person",
+              "estar"
+            ],
+            "rows": [
+              [
+                "eu (I)",
+                "estou"
+              ],
+              [
+                "tu (you, friend)",
+                "estás"
+              ],
+              [
+                "ele, ela, você (he, she, you polite)",
+                "está"
+              ],
+              [
+                "nós (we)",
+                "estamos"
+              ],
+              [
+                "eles, elas, vocês (they, you all)",
+                "estão"
+              ]
+            ]
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u1-g15",
+                "pt": "Estou bem, obrigado.",
+                "en": "I’m fine, thanks."
+              },
+              {
+                "id": "u1-g16",
+                "pt": "Como estás?",
+                "en": "How are you? (to a friend)"
+              },
+              {
+                "id": "u1-g17",
+                "pt": "A Inês está em Lisboa.",
+                "en": "Inês is in Lisbon (right now)."
+              },
+              {
+                "id": "u1-g18",
+                "pt": "Está cansado?",
+                "en": "Are you tired? (polite, to a man)"
+              },
+              {
+                "id": "u1-g19",
+                "pt": "Estamos na praia.",
+                "en": "We’re at the beach."
+              },
+              {
+                "id": "u1-g20",
+                "pt": "Eles estão em casa.",
+                "en": "They’re at home."
+              },
+              {
+                "id": "u1-g21",
+                "pt": "Sou de Lisboa, mas estou em Peniche.",
+                "en": "I’m from Lisbon, but I’m in Peniche."
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Same person, both verbs: Sou de Lisboa (where I’m from, always true), mas estou em Peniche (where I am now). Sou simpático = I’m a nice person. Estou cansado = I’m tired right now."
+          },
+          {
+            "type": "ep-note",
+            "text": "For something happening right now, Portugal uses estar a + the verb: Estou a aprender português. Brazil says “estou aprendendo”, which sounds Brazilian in Portugal."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u1-gx38",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Eu ___ bem, obrigado.",
+            "en": "I’m fine, thanks.",
+            "answers": [
+              "estou"
+            ],
+            "options": [
+              "sou",
+              "estou"
+            ],
+            "why": "How you are right now: estar. Eu estou."
+          },
+          {
+            "id": "u1-gx39",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Eu ___ alemão.",
+            "en": "I’m German.",
+            "answers": [
+              "sou"
+            ],
+            "options": [
+              "sou",
+              "estou"
+            ],
+            "why": "Nationality is what you are: ser. Eu sou."
+          },
+          {
+            "id": "u1-gx40",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Como ___?",
+            "en": "How are you? (to a friend)",
+            "answers": [
+              "estás"
+            ],
+            "options": [
+              "és",
+              "estás",
+              "está"
+            ],
+            "why": "How someone is now: estar. To a friend (tu): estás."
+          },
+          {
+            "id": "u1-gx41",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "A Inês ___ em Lisboa.",
+            "en": "Inês is in Lisbon (right now).",
+            "answers": [
+              "está"
+            ],
+            "options": [
+              "é",
+              "está"
+            ],
+            "why": "Where someone is right now: estar. Ela está."
+          },
+          {
+            "id": "u1-gx42",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "A Inês ___ de Lisboa.",
+            "en": "Inês is from Lisbon.",
+            "answers": [
+              "é"
+            ],
+            "options": [
+              "é",
+              "está"
+            ],
+            "why": "Where someone is from: ser. Ela é de Lisboa."
+          },
+          {
+            "id": "u1-gx43",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Nós ___ na praia.",
+            "en": "We’re at the beach.",
+            "answers": [
+              "estamos"
+            ],
+            "options": [
+              "somos",
+              "estamos",
+              "estão"
+            ],
+            "why": "Where you are now: estar. Nós estamos."
+          },
+          {
+            "id": "u1-gx44",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Eles ___ cansados.",
+            "en": "They’re tired.",
+            "answers": [
+              "estão"
+            ],
+            "options": [
+              "são",
+              "estão",
+              "estamos"
+            ],
+            "why": "Tired is how they feel now: estar. Eles estão."
+          },
+          {
+            "id": "u1-gx45",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Vocês ___ amigos?",
+            "en": "Are you (all) friends?",
+            "answers": [
+              "são"
+            ],
+            "options": [
+              "são",
+              "estão"
+            ],
+            "why": "Being friends is what you are: ser. Vocês são."
+          },
+          {
+            "id": "u1-gx46",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "Which means “I’m in Peniche (right now)”?",
+            "options": [
+              "Estou em Peniche.",
+              "Sou em Peniche.",
+              "Estou de Peniche."
+            ],
+            "answer": 0,
+            "why": "Where you are now: estar + em. Sou de Peniche would mean you’re from there."
+          },
+          {
+            "id": "u1-gx47",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "Which means “I’m from Peniche”?",
+            "options": [
+              "Sou de Peniche.",
+              "Estou de Peniche.",
+              "Sou em Peniche."
+            ],
+            "answer": 0,
+            "why": "Where you’re from: ser + de."
+          },
+          {
+            "id": "u1-gx48",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "“I’m learning Portuguese”, the way people say it in Portugal:",
+            "options": [
+              "Estou a aprender português.",
+              "Estou aprendendo português.",
+              "Sou a aprender português."
+            ],
+            "answer": 0,
+            "why": "Portugal says estar a + the verb for what’s happening now. Estou aprendendo is Brazilian."
+          },
+          {
+            "id": "u1-gx49",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "Ask a friend how they are:",
+            "options": [
+              "Como estás?",
+              "Como és?",
+              "Como está?"
+            ],
+            "answer": 0,
+            "why": "How someone is now: estar, and to a friend: estás. Como és? asks what someone is like."
+          },
+          {
+            "id": "u1-gx50",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Tu ___ bem?",
+            "en": "Are you OK? (to a friend)",
+            "answers": [
+              "estás"
+            ],
+            "why": "How you are: estar. Tu estás."
+          },
+          {
+            "id": "u1-gx51",
+            "type": "translate",
+            "part": "grammar",
+            "en": "I’m fine.",
+            "answers": [
+              "Estou bem",
+              "Eu estou bem"
+            ],
+            "why": "How you feel now: estar. Eu estou."
+          },
+          {
+            "id": "u1-gx52",
+            "type": "translate",
+            "part": "grammar",
+            "en": "We’re from Germany.",
+            "answers": [
+              "Somos da Alemanha",
+              "Nós somos da Alemanha"
+            ],
+            "why": "Where you’re from: ser. De + a Alemanha = da Alemanha."
+          },
+          {
+            "id": "u1-gx53",
+            "type": "translate",
+            "part": "grammar",
+            "en": "She’s at the beach.",
+            "answers": [
+              "Ela está na praia",
+              "Está na praia"
+            ],
+            "why": "Where someone is now: estar. Em + a praia = na praia."
+          },
+          {
+            "id": "u1-gx54",
+            "type": "sentence-builder",
+            "part": "grammar",
+            "en": "I’m from Lisbon, but I’m in Peniche.",
+            "tiles": [
+              "Sou",
+              "de",
+              "Lisboa",
+              "mas",
+              "estou",
+              "em",
+              "Peniche",
+              "é",
+              "está"
+            ],
+            "answer": "Sou de Lisboa mas estou em Peniche",
+            "why": "Ser for where you’re from, estar for where you are now."
+          },
+          {
+            "id": "u1-gt04",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Uma mensagem",
+            "text": "Olá! ___ (estar) em Peniche esta semana. ___ (ser) da Alemanha, mas a minha amiga Inês ___ (ser) daqui. Hoje nós ___ (estar) na praia. E tu, como ___ (estar)?",
+            "answers": [
+              [
+                "Estou"
+              ],
+              [
+                "Sou"
+              ],
+              [
+                "é"
+              ],
+              [
+                "estamos"
+              ],
+              [
+                "estás"
+              ]
+            ],
+            "en": "Hi! I’m in Peniche this week. I’m from Germany, but my friend Inês is from here. Today we’re at the beach. And you, how are you?",
+            "why": "Where you are and how you are: estar. Where you’re from: ser."
+          },
+          {
+            "id": "u1-gt05",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "O Rui",
+            "text": "O Rui ___ (ser) português, mas agora ___ (estar) em Londres. ___ (estar) a aprender inglês. Os pais dele ___ (estar) em Lisboa e ___ (ser) muito simpáticos.",
+            "answers": [
+              [
+                "é"
+              ],
+              [
+                "está"
+              ],
+              [
+                "Está"
+              ],
+              [
+                "estão"
+              ],
+              [
+                "são"
+              ]
+            ],
+            "en": "Rui is Portuguese, but right now he’s in London. He’s learning English. His parents are in Lisbon, and they’re very nice.",
+            "why": "Ser for what someone is (Portuguese, nice); estar for where they are and what they’re doing now."
           }
         ]
       }

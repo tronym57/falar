@@ -38,7 +38,8 @@ export type Grammar = { topics: GrammarTopic[] }
 export type Part = 'vocab' | 'listening' | 'grammar' | 'sentences' | 'verbs' | 'reading' | 'speaking'
 
 /** Answers are compared loosely: case, punctuation and accents are ignored. */
-export type Exercise = ({ part?: Part } & (
+/** `why`: one line on the rule behind the answer, shown when it's wrong. */
+export type Exercise = ({ part?: Part; why?: string } & (
   // `audio`: id of the clip to play (defaults to the exercise id).
   | { id: string; type: 'listen-choose'; pt: string; options: string[]; answer: number; audio?: string }
   | { id: string; type: 'choose'; prompt: string; options: string[]; answer: number }
@@ -47,6 +48,9 @@ export type Exercise = ({ part?: Part } & (
   | { id: string; type: 'translate'; en: string; answers: string[] }
   | { id: string; type: 'conjugation'; verb: string; person: string; answers: string[] }
   | { id: string; type: 'verb-table'; verb: string; persons: string[]; answers: string[] }
+  // A short text with several gaps to type, each followed by a hint in brackets: "A Ana ___ (ser) de Lisboa."
+  // `answers`: the accepted answers for each gap, in order. `en`: the whole text in English, shown after.
+  | { id: string; type: 'gap-text'; title: string; text: string; answers: string[][]; en: string }
   // Listening, generated from the recorded lines (not written in unit files):
   | { id: string; type: 'dictation'; audio: string; answers: string[] } // hear it, type it
   | { id: string; type: 'listen-pick'; audio: string; options: string[]; answer: number } // hear it, pick the Portuguese

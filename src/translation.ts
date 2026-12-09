@@ -27,7 +27,7 @@ export function translationOf(ex: Exercise): Pair | null {
     case 'speak': return byId[ex.audio] ?? byPt[key(ex.pt)] ?? null
     case 'translate': return { pt: ex.answers[0], en: ex.en }
     case 'sentence-builder': return { pt: ex.answer, en: ex.en }
-    case 'gap-fill': return { pt: ex.pt.replace(/_{2,}/, ex.answers[0]), en: ex.en }
+    case 'gap-fill': return ex.id.startsWith('form-pick-') ? null : { pt: ex.pt.replace(/_{2,}/, ex.answers[0]), en: ex.en }
     default: return null
   }
 }

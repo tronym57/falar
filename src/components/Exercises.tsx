@@ -45,6 +45,8 @@ export function ExerciseView({ ex, locked, onAnswer }: { ex: Exercise; locked: b
       return <Typed ex={ex} locked={locked} onAnswer={onAnswer} prompt={<>Conjugate <b>{ex.verb}</b>:<span className="ex-prompt">{ex.person} …</span></>} answers={ex.answers} />
     case 'verb-table':
       return <VerbTable ex={ex} locked={locked} onAnswer={onAnswer} />
+    case 'gap-text':
+      return <GapText ex={ex} locked={locked} onAnswer={onAnswer} />
     case 'dictation':
       return <ListenTyped ex={ex} locked={locked} onAnswer={onAnswer} />
     case 'listen-gap':
@@ -60,7 +62,7 @@ export function ExerciseView({ ex, locked, onAnswer }: { ex: Exercise; locked: b
 
 /** Questions you answer by typing: their field gets focus as they open, so the keyboard is up. */
 export const needsKeyboard = (ex: Exercise) =>
-  ex.type === 'translate' || ex.type === 'conjugation' || ex.type === 'verb-table' || ex.type === 'dictation' || ex.type === 'listen-gap'
+  ex.type === 'translate' || ex.type === 'conjugation' || ex.type === 'verb-table' || ex.type === 'dictation' || ex.type === 'listen-gap' || ex.type === 'gap-text'
   || (ex.type === 'gap-fill' && !ex.options)
 
 // ---------- multiple choice (text or listening) ----------
@@ -439,6 +441,82 @@ function VerbTable({ ex, locked, onAnswer }: Props<'verb-table'>) {
           </label>
         ))}
       </div>
+      {!locked && (
+        <>
+          <div className="accents">
+            {ACCENTS.map(a => <button key={a} className="btn btn-sm tile" onPointerDown={e => e.preventDefault()} onClick={() => insert(a)}>{a}</button>)}
+          </div>
+          <button className="btn btn-primary btn-block btn-big check-btn" onClick={submit}>Check</button>
+        </>
+      )}
+    </>
+  )
+}
+
+// ---------- a short text with gaps: type each, check them all, see each one marked ----------
+function GapText({ ex, locked, onAnswer }: Props<'gap-text'>) {
+  const toast = useToast()
+  const parts = ex.text.split('___')
+  const [values, setValues] = useState(() => ex.answers.map(() => ''))
+  const [results, setResults] = useState<MatchResult[] | null>(null)
+  const refs = useRef<(HTMLInputElement | null)[]>([])
+  const focused = useRef(0)
+  useEffect(() => { refs.current[0]?.focus({ preventScroll: true }) }, [])
+
+  const insert = (ch: string) => {
+    const i = focused.current
+    const el = refs.current[i]
+    if (!el || locked) return
+    const s = el.selectionStart ?? values[i].length
+    const e = el.selectionEnd ?? values[i].length
+    setValues(v => v.map((x, j) => (j === i ? x.slice(0, s) + ch + x.slice(e) : x)))
+    requestAnimationFrame(() => { el.focus(); el.setSelectionRange(s + 1, s + 1) })
+  }
+  const submit = () => {
+    if (locked) return
+    if (values.some(v => !v.trim())) return toast('Fill in every gap first.')
+    // Exact: in grammar the small differences (é / és, chama / chamas) are the point.
+    const r = values.map((v, i) => check(v, ex.answers[i], { strict: true }))
+    setResults(r)
+    const right = r.filter(x => x.ok).length
+    onAnswer({
+      given: values.join(', '),
+      result: { ok: right === r.length, expected: ex.answers.map(a => a[0]).join(' · '), ...(right < r.length && { note: `${right} of ${r.length} gaps right. The ones to fix are marked in the text.` }) },
+    })
+  }
+  // Width to fit the answer, so the text doesn't jump about.
+  const size = (i: number) => Math.max(4, ...ex.answers[i].map(a => a.length)) + 1
+
+  return (
+    <>
+      <p className="ex-label">Fill the gaps:<span className="ex-prompt">{ex.title}</span></p>
+      <p className="gap-text" lang="pt-PT">
+        {parts.map((p, i) => (
+          <span key={i}>
+            {p}
+            {i < parts.length - 1 && (results
+              ? results[i].ok
+                ? <mark className="gt-right">{values[i]}</mark>
+                : <><mark className="gt-wrong">{values[i]}</mark> <mark className="gt-fix">{ex.answers[i][0]}</mark></>
+              : <input
+                ref={el => { refs.current[i] = el }}
+                className="gt-input"
+                size={size(i)}
+                value={values[i]}
+                aria-label={`Gap ${i + 1}`}
+                onFocus={() => { focused.current = i }}
+                onChange={e => setValues(v => v.map((x, j) => (j === i ? e.target.value : x)))}
+                onKeyDown={e => { if (e.key === 'Enter') (i < parts.length - 2 ? refs.current[i + 1]?.focus() : submit()) }}
+                readOnly={locked}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint={i < parts.length - 2 ? 'next' : 'done'}
+              />)}
+          </span>
+        ))}
+      </p>
+      {locked && <p className="gap-text-en muted">{ex.en}</p>}
       {!locked && (
         <>
           <div className="accents">

@@ -677,3 +677,30 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .se
 .ask-refine-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .ask-meaning { margin: 64px 4px 8px; text-align: center; }
 
+
+/* ---------- conjugation tables: Portuguese first, English glosses lighter, tap a row to hear it ---------- */
+.gloss { color: var(--muted); font-weight: 400; font-size: 0.88em; }
+.forms { display: flex; flex-direction: column; margin: 4px -8px 0; }
+.forms-row { display: grid; grid-template-columns: 1fr auto 36px; align-items: center; gap: 14px; width: 100%;
+  padding: 10px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; border-radius: 10px;
+  font: inherit; color: inherit; text-align: left; }
+.forms-row:last-child { border-bottom: 0; }
+.forms-row:active, .forms-row.playing { background: var(--tint); }
+.forms-person { font-weight: 400; line-height: 1.35; }
+.forms-form { font-weight: 700; font-size: 18px; }
+.forms-play { width: 32px; height: 32px; font-size: 13px; }
+.forms-row.playing .forms-play { background: var(--color-primary); color: var(--color-primary-content); }
+.forms-hint { margin: 8px 0 0; }
+.step-tag { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--tonal-fg); margin: 0 0 10px; }
+.why { color: inherit; }
+
+/* ---------- gap texts ---------- */
+.gap-text { font-size: 19px; line-height: 2.1; margin: 8px 0 16px; }
+.gt-input { font: inherit; font-weight: 700; color: inherit; background: var(--surface-1); border: 0; border-bottom: 2px solid var(--color-primary);
+  border-radius: 8px 8px 2px 2px; padding: 0 6px; margin: 0 2px; text-align: center; max-width: 100%; }
+.gt-input:focus { outline: none; background: var(--tint); }
+.gap-text mark { font-weight: 700; border-radius: 6px; padding: 1px 6px; }
+.gt-right { background: var(--tint); color: var(--color-success); }
+.gt-wrong { background: transparent; color: var(--color-error); text-decoration: line-through; }
+.gt-fix { background: var(--tint); color: var(--color-success); }
+.gap-text-en { font-size: 15px; line-height: 1.5; margin: 0 0 12px; }

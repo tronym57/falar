@@ -195,7 +195,8 @@ function GrammarCard({ ex, unit, onGrade }: { ex: Exercise; unit: number; onGrad
         <div className={'feedback ' + (ok ? (isSlip(shown, answer) ? 'ok slip' : 'ok') : 'bad')} role="status">
           <b>{ok ? (isSlip(shown, answer) ? 'Right, but check the spelling' : 'Correct! ✓') : 'Not quite'}</b>
           {okNote(shown, answer) && <p>{okNote(shown, answer)}</p>}
-          {!ok && !isTyped(shown) && <p>Correct answer: <b>{answer.result.expected}</b></p>}
+          {!ok && !isTyped(shown) && shown.type !== 'gap-text' && <p>Correct answer: <b>{answer.result.expected}</b></p>}
+          {!ok && shown.why && <p className="why">💡 {shown.why}</p>}
           {!ok && answer.result.note && <p className="why">{answer.result.note}</p>}
           {t && !pairOnScreen(shown) && <p className="meaning"><b lang="pt-PT">{t.pt}</b> = {t.en}</p>}
           <p className="small">{ok ? 'It comes back later, with a longer gap each time you get it right.' : 'It comes back again soon.'}</p>

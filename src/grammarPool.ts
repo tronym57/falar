@@ -2,7 +2,8 @@
 // (articles from every noun you've met, numbers), so a round can be new every time.
 import type { Exercise, GrammarTopic, Unit } from './content/types'
 import { a1Content } from './content'
-import { newRound } from './rounds'
+import { freshen, historyFor, newRound } from './rounds'
+import { formSteps } from './grammarForms'
 import { shuffle, rng } from './test'
 
 export const TOPIC_ROUND = 8 // questions per grammar topic practice
@@ -78,7 +79,21 @@ const GENERATED: Record<string, (unit: Unit) => Exercise[]> = {
 /** Every question a topic can ask: the written ones plus any generated ones. */
 export const topicPool = (unit: Unit, t: GrammarTopic): Exercise[] => [...t.exercises, ...(GENERATED[t.id]?.(unit) ?? [])]
 export const topicRoundSize = (unit: Unit, t: GrammarTopic) => Math.min(TOPIC_ROUND, topicPool(unit, t).length)
-export const topicRound = (unit: Unit, t: GrammarTopic) => newRound(topicPool(unit, t), TOPIC_ROUND)
+/**
+ * A topic's practice: mixed questions, with one gap text (if the topic has any) at the end.
+ * Topics with a conjugation table start with the forms: pick each one, then write the table;
+ * once the table was right last time, practice goes straight to the mixed questions.
+ */
+export async function topicRound(unit: Unit, t: GrammarTopic): Promise<Exercise[]> {
+  const pool = topicPool(unit, t)
+  const texts = pool.filter(x => x.type === 'gap-text')
+  const mixed = await newRound(pool.filter(x => x.type !== 'gap-text'), texts.length ? TOPIC_ROUND - 1 : TOPIC_ROUND)
+  const round = [...mixed, ...(texts.length ? await newRound(texts, 1) : [])]
+  const steps = formSteps(t)
+  if (!steps || (await historyFor([steps.write.id])).get(steps.write.id)?.recent[0]) return round
+  const rand = rng(Date.now())
+  return [...shuffle(steps.pick, rand).map(x => freshen(x, rand)), steps.write, ...round]
+}
 
 /** The Grammar step's practice: a few questions from every topic, mixed. */
 export const grammarLessonSize = (unit: Unit) => unit.grammar.topics.reduce((s, t) => s + Math.min(LESSON_PER_TOPIC, topicPool(unit, t).length), 0)

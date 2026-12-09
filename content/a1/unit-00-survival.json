@@ -539,7 +539,8 @@
               "Obrigado.",
               "Obrigada."
             ],
-            "answer": 1
+            "answer": 1,
+            "why": "It depends on who speaks: Ana is a woman, so obrigada."
           },
           {
             "id": "u0-gx02",
@@ -550,7 +551,8 @@
               "Obrigado.",
               "Obrigada."
             ],
-            "answer": 0
+            "answer": 0,
+            "why": "It depends on who speaks, not who you thank: Pedro is a man, so obrigado."
           },
           {
             "id": "u0-gx03",
@@ -564,7 +566,8 @@
             "options": [
               "obrigado",
               "obrigada"
-            ]
+            ],
+            "why": "A woman says obrigada."
           },
           {
             "type": "choose",
@@ -575,7 +578,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u0-gx08"
+            "id": "u0-gx08",
+            "why": "Maria is speaking, and she is a woman: obrigada."
           },
           {
             "type": "choose",
@@ -586,7 +590,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u0-gx09"
+            "id": "u0-gx09",
+            "why": "João is speaking, and he is a man: obrigado. Who he thanks doesn’t matter."
           },
           {
             "type": "choose",
@@ -597,7 +602,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u0-gx10"
+            "id": "u0-gx10",
+            "why": "You are a man, so obrigado, whoever helps you."
           },
           {
             "type": "choose",
@@ -609,7 +615,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u0-gx11"
+            "id": "u0-gx11",
+            "why": "Obrigado literally means “obliged”: it agrees with the person speaking."
           },
           {
             "type": "gap-fill",
@@ -623,7 +630,8 @@
               "obrigada"
             ],
             "part": "grammar",
-            "id": "u0-gx12"
+            "id": "u0-gx12",
+            "why": "A man says obrigado."
           },
           {
             "type": "gap-fill",
@@ -637,7 +645,8 @@
               "obrigado"
             ],
             "part": "grammar",
-            "id": "u0-gx13"
+            "id": "u0-gx13",
+            "why": "A woman says obrigada."
           },
           {
             "type": "gap-fill",
@@ -651,7 +660,8 @@
               "obrigado"
             ],
             "part": "grammar",
-            "id": "u0-gx14"
+            "id": "u0-gx14",
+            "why": "A man says obrigado."
           },
           {
             "type": "choose",
@@ -663,7 +673,8 @@
             ],
             "answer": 2,
             "part": "grammar",
-            "id": "u0-gx15"
+            "id": "u0-gx15",
+            "why": "De nada = you’re welcome, the usual answer to a thank you."
           },
           {
             "type": "translate",
@@ -672,7 +683,8 @@
               "Muito obrigado"
             ],
             "part": "grammar",
-            "id": "u0-gx16"
+            "id": "u0-gx16",
+            "why": "A man says obrigado: muito obrigado."
           },
           {
             "type": "translate",
@@ -681,7 +693,8 @@
               "Não, obrigada"
             ],
             "part": "grammar",
-            "id": "u0-gx17"
+            "id": "u0-gx17",
+            "why": "A woman says obrigada: não, obrigada."
           }
         ]
       },
@@ -779,7 +792,8 @@
               "Falas inglês?",
               "Fala inglês?"
             ],
-            "answer": 0
+            "answer": 0,
+            "why": "Same age, relaxed setting: tu, so the verb ends in -s: falas."
           },
           {
             "id": "u0-gx05",
@@ -793,7 +807,8 @@
             "options": [
               "Pode",
               "Podes"
-            ]
+            ],
+            "why": "To someone you don’t know, use the polite form without -s: pode."
           },
           {
             "id": "u0-gx06",
@@ -805,7 +820,8 @@
               "Pode repetir?",
               "O senhor pode repetir?"
             ],
-            "answer": 2
+            "answer": 2,
+            "why": "Adding o senhor / a senhora makes the polite form even more polite."
           },
           {
             "id": "u0-gx07",
@@ -816,7 +832,8 @@
               "Queres um café?",
               "Quer um café?"
             ],
-            "answer": 1
+            "answer": 1,
+            "why": "With older people, use the polite form: quer (no -s)."
           },
           {
             "type": "choose",
@@ -827,7 +844,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u0-gx18"
+            "id": "u0-gx18",
+            "why": "A cashier you don’t know: polite form, fala."
           },
           {
             "type": "choose",
@@ -838,7 +856,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u0-gx19"
+            "id": "u0-gx19",
+            "why": "A surf buddy is a friend: tu form, podes."
           },
           {
             "type": "gap-fill",
@@ -852,7 +871,8 @@
               "Podes"
             ],
             "part": "grammar",
-            "id": "u0-gx20"
+            "id": "u0-gx20",
+            "why": "To a friend: the tu form, with -s: podes."
           },
           {
             "type": "gap-fill",
@@ -866,7 +886,8 @@
               "Falas"
             ],
             "part": "grammar",
-            "id": "u0-gx21"
+            "id": "u0-gx21",
+            "why": "An older man: the polite form, fala."
           },
           {
             "type": "gap-fill",
@@ -880,7 +901,8 @@
               "falas"
             ],
             "part": "grammar",
-            "id": "u0-gx22"
+            "id": "u0-gx22",
+            "why": "O senhor takes the polite form: fala."
           },
           {
             "type": "gap-fill",
@@ -894,7 +916,8 @@
               "queres"
             ],
             "part": "grammar",
-            "id": "u0-gx23"
+            "id": "u0-gx23",
+            "why": "A senhora takes the polite form: quer."
           },
           {
             "type": "gap-fill",
@@ -908,7 +931,8 @@
               "Quer"
             ],
             "part": "grammar",
-            "id": "u0-gx24"
+            "id": "u0-gx24",
+            "why": "To a friend: the tu form, queres."
           },
           {
             "type": "choose",
@@ -920,7 +944,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u0-gx25"
+            "id": "u0-gx25",
+            "why": "A senhora for a woman, o senhor for a man."
           },
           {
             "type": "choose",
@@ -931,7 +956,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u0-gx26"
+            "id": "u0-gx26",
+            "why": "Children get tu: queres."
           },
           {
             "type": "choose",
@@ -943,7 +969,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u0-gx27"
+            "id": "u0-gx27",
+            "why": "The polite verb form on its own (pode) is safe. Você can sound distant or rude in Portugal."
           },
           {
             "type": "translate",
@@ -953,7 +980,8 @@
               "Tu podes repetir"
             ],
             "part": "grammar",
-            "id": "u0-gx28"
+            "id": "u0-gx28",
+            "why": "To a friend: podes, the tu form."
           },
           {
             "type": "translate",
@@ -963,7 +991,8 @@
               "Tu falas inglês"
             ],
             "part": "grammar",
-            "id": "u0-gx29"
+            "id": "u0-gx29",
+            "why": "To a friend: falas, the tu form."
           },
           {
             "type": "sentence-builder",
@@ -977,7 +1006,8 @@
             ],
             "answer": "Quer um saco",
             "part": "grammar",
-            "id": "u0-gx30"
+            "id": "u0-gx30",
+            "why": "Polite: quer, without -s. Saco is masculine: um saco."
           }
         ]
       }

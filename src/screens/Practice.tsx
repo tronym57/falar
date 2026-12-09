@@ -16,6 +16,7 @@ import { addGrammarMistake, cardFaces, markTricky } from '../review'
 import { useToast } from '../toast'
 import { newRound } from '../rounds'
 import { pairOnScreen, phraseTips, translationOf } from '../translation'
+import { stepLabel } from '../grammarForms'
 import { wordOf, wordQuestionKind } from '../tricky'
 import { allFirstTry, inParts, nextPart } from '../parts'
 
@@ -225,7 +226,7 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
 
       {/* The next question slides in from the right. */}
       <motion.div key={current.id + ':' + turn} data-exercise={current.id} data-session={sessionKey} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}>
-        {again && <p className="again-tag">🔁 Once more: you missed this one earlier</p>}
+        {again ? <p className="again-tag">🔁 Once more: you missed this one earlier</p> : stepLabel(current.id) && <p className="step-tag">{stepLabel(current.id)}</p>}
         <ExerciseView ex={current} locked={!!answer} onAnswer={onAnswer} />
         {answer && isTyped(current) && <AnswerDiff answer={answer} clip={clipOf(current)} />}
       </motion.div>
@@ -241,7 +242,9 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
         const points = [
           okNote(current, answer),
           // Typed answers show the correct one in the answer box instead.
-          !ok && !isTyped(current) && <>Correct answer: <b lang="pt-PT">{answer.result.expected}</b>{same && <> = {t.en}</>}</>,
+          // Gap texts and tables mark each gap in place instead.
+          !ok && !isTyped(current) && !inPlace(current) && <>Correct answer: <b lang="pt-PT">{answer.result.expected}</b>{same && <> = {t.en}</>}</>,
+          !ok && current.why && <span className="why">💡 {current.why}</span>,
           !ok && answer.result.note,
           t && !pairOnScreen(current) && !(same && !ok && !isTyped(current)) && <><b lang="pt-PT">{t.pt}</b> = {t.en}</>,
           tips?.note,
@@ -265,6 +268,9 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
     </main>
   )
 }
+
+/** Questions that show the right answer next to each of your entries. */
+const inPlace = (ex: Exercise) => ex.type === 'gap-text' || ex.type === 'verb-table'
 
 /** Hear the Portuguese with every answer: the clip of a listening question, or the recorded phrase or word asked about. */
 function clipOf(ex: Exercise) {

@@ -166,6 +166,9 @@ function loadUnits() {
 }
 
 const grammarExamples = u => (u.grammar?.topics ?? []).flatMap(t => (t.sections ?? []).filter(s => s.type === 'examples').flatMap(s => s.items ?? []))
+/** Conjugation tables (first column "Person"): each row is said aloud with its first pronoun, "eu sou". Same ids as src/grammarForms.ts. */
+const formRows = u => (u.grammar?.topics ?? []).flatMap(t => (t.sections ?? []).filter(s => s.type === 'table' && s.head?.[0] === 'Person')
+  .flatMap(s => (s.rows ?? []).map((r, i) => ({ id: `${t.id}-f${i}`, text: `${r[0].split(/[ ,(]/)[0]} ${r[1]}` }))))
 const allExercises = u => [...(u.exercises ?? []), ...(u.check ?? []), ...(u.grammar?.topics ?? []).flatMap(t => t.exercises ?? [])]
 const PARTS = ['vocab', 'listening', 'grammar', 'sentences', 'verbs']
 const SECTION_TYPES = ['rule', 'table', 'examples', 'tip', 'ep-note']
@@ -179,6 +182,7 @@ function audioItems(u) {
   for (const p of u.phrases ?? []) items.push({ id: p.id, text: p.pt, voice: 'raquel' })
   for (const v of u.vocab ?? []) items.push({ id: v.id, text: v.pt, voice: 'raquel' })
   for (const g of grammarExamples(u)) items.push({ id: g.id, text: g.pt, voice: 'raquel' })
+  for (const f of formRows(u)) items.push({ id: f.id, text: f.text, voice: 'raquel' })
   for (const x of allExercises(u)) {
     if (x.type === 'listen-choose' && !x.audio) items.push({ id: x.id, text: x.pt, voice: 'raquel' })
   }
@@ -258,6 +262,7 @@ function validate(u, errors, seenIds) {
   for (const x of allExercises(u)) {
     id(x.id, 'exercise')
     if (x.part && !PARTS.includes(x.part)) err(x.id, `unknown part "${x.part}"`)
+    if (x.why !== undefined) str(x.why, `${x.id} why`)
     switch (x.type) {
       case 'listen-choose':
       case 'choose':
@@ -284,6 +289,17 @@ function validate(u, errors, seenIds) {
         if (!x.answers?.length) err(x.id, 'needs answers')
         for (const a of x.answers ?? []) pt(a, x.id)
         break
+      case 'gap-text': {
+        str(x.title, `${x.id} title`); str(x.en, `${x.id} en`)
+        const gaps = (x.text ?? '').split('___').length - 1
+        if (gaps < 2) err(x.id, 'gap-text needs at least 2 "___" gaps')
+        if (x.answers?.length !== gaps) err(x.id, `has ${gaps} gaps but ${x.answers?.length ?? 0} answer lists`)
+        for (const a of x.answers ?? []) if (!a?.length) err(x.id, 'a gap has no answers')
+        // Checked as it reads with the first answer in each gap (the hints in brackets left out).
+        let i = 0
+        pt((x.text ?? '').replace(/___\s*\([^)]*\)/g, () => x.answers?.[i++]?.[0] ?? ''), x.id)
+        break
+      }
       case 'conjugation':
         str(x.verb, `${x.id} verb`); str(x.person, `${x.id} person`)
         if (!x.answers?.length) err(x.id, 'needs answers')

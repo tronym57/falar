@@ -666,7 +666,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u3-gx01"
+            "id": "u3-gx01",
+            "why": "Portugal: dezasseis. Dezesseis is the Brazilian spelling."
           },
           {
             "type": "choose",
@@ -678,7 +679,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u3-gx02"
+            "id": "u3-gx02",
+            "why": "Portugal: dezanove. Dezenove is Brazilian."
           },
           {
             "type": "gap-fill",
@@ -692,7 +694,8 @@
               "duas"
             ],
             "part": "grammar",
-            "id": "u3-gx03"
+            "id": "u3-gx03",
+            "why": "Laranjas is feminine, so two is duas."
           },
           {
             "type": "gap-fill",
@@ -706,7 +709,8 @@
               "duas"
             ],
             "part": "grammar",
-            "id": "u3-gx04"
+            "id": "u3-gx04",
+            "why": "Euros is masculine, so two is dois."
           },
           {
             "type": "translate",
@@ -715,7 +719,8 @@
               "vinte e cinco"
             ],
             "part": "grammar",
-            "id": "u3-gx05"
+            "id": "u3-gx05",
+            "why": "Tens and units join with e: vinte e cinco."
           },
           {
             "type": "listen-choose",
@@ -728,7 +733,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u3-gx06"
+            "id": "u3-gx06",
+            "why": "Quarenta = 40, oito = 8."
           },
           {
             "type": "gap-fill",
@@ -742,7 +748,8 @@
               "uma"
             ],
             "part": "grammar",
-            "id": "u3-gx11"
+            "id": "u3-gx11",
+            "why": "Laranja is feminine: uma."
           },
           {
             "type": "gap-fill",
@@ -756,7 +763,8 @@
               "uma"
             ],
             "part": "grammar",
-            "id": "u3-gx12"
+            "id": "u3-gx12",
+            "why": "Euro is masculine: um."
           },
           {
             "type": "gap-fill",
@@ -770,7 +778,8 @@
               "Duas"
             ],
             "part": "grammar",
-            "id": "u3-gx13"
+            "id": "u3-gx13",
+            "why": "Moedas is feminine: duas."
           },
           {
             "type": "gap-fill",
@@ -784,7 +793,8 @@
               "vinte e duas"
             ],
             "part": "grammar",
-            "id": "u3-gx14"
+            "id": "u3-gx14",
+            "why": "Anos is masculine: vinte e dois."
           },
           {
             "type": "choose",
@@ -796,7 +806,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u3-gx15"
+            "id": "u3-gx15",
+            "why": "Only one and two have a feminine form, also at the end of bigger numbers: vinte e uma laranjas."
           }
         ]
       },
@@ -874,7 +885,8 @@
               "custam"
             ],
             "part": "grammar",
-            "id": "u3-gx07"
+            "id": "u3-gx07",
+            "why": "As laranjas is plural: custam."
           },
           {
             "type": "gap-fill",
@@ -888,7 +900,8 @@
               "custam"
             ],
             "part": "grammar",
-            "id": "u3-gx08"
+            "id": "u3-gx08",
+            "why": "O café is one thing: custa."
           },
           {
             "type": "gap-fill",
@@ -902,7 +915,8 @@
               "São"
             ],
             "part": "grammar",
-            "id": "u3-gx09"
+            "id": "u3-gx09",
+            "why": "Prices above one euro are plural: são três euros."
           },
           {
             "type": "choose",
@@ -914,7 +928,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u3-gx10"
+            "id": "u3-gx10",
+            "why": "Most -ão nouns make -ães, -ões or -ãos, and pão makes pães."
           },
           {
             "type": "gap-fill",
@@ -928,7 +943,8 @@
               "custa"
             ],
             "part": "grammar",
-            "id": "u3-gx16"
+            "id": "u3-gx16",
+            "why": "A melancia is one thing: custa."
           },
           {
             "type": "gap-fill",
@@ -942,7 +958,8 @@
               "custa"
             ],
             "part": "grammar",
-            "id": "u3-gx17"
+            "id": "u3-gx17",
+            "why": "As sardinhas is plural: custam."
           },
           {
             "type": "gap-fill",
@@ -956,7 +973,8 @@
               "custam"
             ],
             "part": "grammar",
-            "id": "u3-gx18"
+            "id": "u3-gx18",
+            "why": "O quilo is one thing: custa."
           },
           {
             "type": "gap-fill",
@@ -970,7 +988,8 @@
               "É"
             ],
             "part": "grammar",
-            "id": "u3-gx19"
+            "id": "u3-gx19",
+            "why": "One euro is singular: é um euro."
           },
           {
             "type": "gap-fill",
@@ -984,7 +1003,8 @@
               "São"
             ],
             "part": "grammar",
-            "id": "u3-gx20"
+            "id": "u3-gx20",
+            "why": "Twenty euros is plural: são."
           },
           {
             "type": "gap-fill",
@@ -998,7 +1018,8 @@
               "É"
             ],
             "part": "grammar",
-            "id": "u3-gx21"
+            "id": "u3-gx21",
+            "why": "More than one euro: são."
           },
           {
             "type": "choose",
@@ -1010,7 +1031,8 @@
             ],
             "answer": 2,
             "part": "grammar",
-            "id": "u3-gx22"
+            "id": "u3-gx22",
+            "why": "Nouns ending in a vowel add -s: as laranjas."
           },
           {
             "type": "choose",
@@ -1022,7 +1044,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u3-gx23"
+            "id": "u3-gx23",
+            "why": "Limão makes limões."
           },
           {
             "type": "choose",
@@ -1034,7 +1057,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u3-gx24"
+            "id": "u3-gx24",
+            "why": "Nouns ending in -r add -es: flores."
           },
           {
             "type": "choose",
@@ -1045,7 +1069,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u3-gx25"
+            "id": "u3-gx25",
+            "why": "As laranjas is plural, so the verb is plural: custam."
           },
           {
             "type": "translate",
@@ -1055,7 +1080,8 @@
               "Quanto é o pão"
             ],
             "part": "grammar",
-            "id": "u3-gx26"
+            "id": "u3-gx26",
+            "why": "O pão is one thing: custa."
           },
           {
             "type": "translate",
@@ -1064,7 +1090,31 @@
               "São três euros"
             ],
             "part": "grammar",
-            "id": "u3-gx27"
+            "id": "u3-gx27",
+            "why": "Three euros is plural: são três euros."
+          },
+          {
+            "id": "u3-gt01",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "No mercado",
+            "text": "— Quanto ___ (custar) as laranjas? — ___ (custar) dois euros o quilo. — E a melancia, quanto ___ (custar)? — ___ (ser) cinco euros.",
+            "answers": [
+              [
+                "custam"
+              ],
+              [
+                "Custam"
+              ],
+              [
+                "custa"
+              ],
+              [
+                "São"
+              ]
+            ],
+            "en": "How much are the oranges? — They’re two euros a kilo. — And the watermelon, how much is it? — It’s five euros.",
+            "why": "Plural things: custam. One thing: custa. Prices above one euro: são."
           }
         ]
       }

@@ -610,7 +610,8 @@
               "uma"
             ],
             "part": "grammar",
-            "id": "u2-gx01"
+            "id": "u2-gx01",
+            "why": "Galão is masculine: um galão."
           },
           {
             "type": "gap-fill",
@@ -624,7 +625,8 @@
               "uma"
             ],
             "part": "grammar",
-            "id": "u2-gx02"
+            "id": "u2-gx02",
+            "why": "Torrada ends in -a and is feminine: uma torrada."
           },
           {
             "type": "gap-fill",
@@ -638,7 +640,8 @@
               "A"
             ],
             "part": "grammar",
-            "id": "u2-gx03"
+            "id": "u2-gx03",
+            "why": "Água is feminine: a água."
           },
           {
             "type": "gap-fill",
@@ -652,7 +655,8 @@
               "A"
             ],
             "part": "grammar",
-            "id": "u2-gx04"
+            "id": "u2-gx04",
+            "why": "Pão is masculine: o pão."
           },
           {
             "type": "choose",
@@ -663,7 +667,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx05"
+            "id": "u2-gx05",
+            "why": "Café is masculine: um café."
           },
           {
             "type": "choose",
@@ -674,7 +679,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx10"
+            "id": "u2-gx10",
+            "why": "Água is feminine: a água."
           },
           {
             "type": "choose",
@@ -685,7 +691,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u2-gx11"
+            "id": "u2-gx11",
+            "why": "Most nouns ending in -a are feminine (a torrada, a água). Check new words, there are exceptions."
           },
           {
             "type": "gap-fill",
@@ -699,7 +706,8 @@
               "Uma"
             ],
             "part": "grammar",
-            "id": "u2-gx12"
+            "id": "u2-gx12",
+            "why": "Sandes is feminine: uma sandes."
           },
           {
             "type": "gap-fill",
@@ -714,7 +722,8 @@
               "O"
             ],
             "part": "grammar",
-            "id": "u2-gx13"
+            "id": "u2-gx13",
+            "why": "Cafés is masculine plural: os."
           },
           {
             "type": "gap-fill",
@@ -729,7 +738,8 @@
               "As"
             ],
             "part": "grammar",
-            "id": "u2-gx14"
+            "id": "u2-gx14",
+            "why": "Torradas is feminine plural: as."
           },
           {
             "type": "choose",
@@ -740,7 +750,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx15"
+            "id": "u2-gx15",
+            "why": "Leite is masculine: o leite."
           },
           {
             "type": "choose",
@@ -751,7 +762,31 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u2-gx16"
+            "id": "u2-gx16",
+            "why": "Sandes is feminine: a sandes."
+          },
+          {
+            "id": "u2-gt02",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "O pequeno-almoço",
+            "text": "Queria ___ (a / an) café e ___ (a / an) torrada, por favor. ___ (the) pão está ótimo e ___ (the) água está fresca.",
+            "answers": [
+              [
+                "um"
+              ],
+              [
+                "uma"
+              ],
+              [
+                "O"
+              ],
+              [
+                "a"
+              ]
+            ],
+            "en": "I’d like a coffee and a toast, please. The bread is great and the water is cold.",
+            "why": "Café and pão are masculine (um, o); torrada and água are feminine (uma, a)."
           }
         ]
       },
@@ -798,6 +833,11 @@
             "type": "examples",
             "items": [
               {
+                "id": "u2-g07",
+                "pt": "Quero um galão.",
+                "en": "I want a galão."
+              },
+              {
                 "id": "u2-g04",
                 "pt": "Queria um chá, por favor.",
                 "en": "I'd like a tea, please."
@@ -808,9 +848,24 @@
                 "en": "Do you want a coffee? (to a friend)"
               },
               {
+                "id": "u2-g08",
+                "pt": "Ela quer uma torrada.",
+                "en": "She wants toast."
+              },
+              {
+                "id": "u2-g09",
+                "pt": "Quer açúcar?",
+                "en": "Do you want sugar? (polite)"
+              },
+              {
                 "id": "u2-g06",
                 "pt": "Nós queremos dois galões.",
                 "en": "We want two galões."
+              },
+              {
+                "id": "u2-g10",
+                "pt": "Eles querem dois cafés.",
+                "en": "They want two coffees."
               }
             ]
           },
@@ -830,7 +885,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx06"
+            "id": "u2-gx06",
+            "why": "Queria (I’d like) is the polite way to order."
           },
           {
             "type": "gap-fill",
@@ -845,7 +901,8 @@
               "quer"
             ],
             "part": "grammar",
-            "id": "u2-gx07"
+            "id": "u2-gx07",
+            "why": "Tu goes with queres."
           },
           {
             "type": "gap-fill",
@@ -860,7 +917,8 @@
               "querem"
             ],
             "part": "grammar",
-            "id": "u2-gx08"
+            "id": "u2-gx08",
+            "why": "Eu goes with quero."
           },
           {
             "type": "gap-fill",
@@ -875,7 +933,8 @@
               "quer"
             ],
             "part": "grammar",
-            "id": "u2-gx09"
+            "id": "u2-gx09",
+            "why": "Nós goes with queremos."
           },
           {
             "type": "gap-fill",
@@ -890,7 +949,8 @@
               "querem"
             ],
             "part": "grammar",
-            "id": "u2-gx17"
+            "id": "u2-gx17",
+            "why": "Eles goes with querem."
           },
           {
             "type": "gap-fill",
@@ -905,7 +965,8 @@
               "quero"
             ],
             "part": "grammar",
-            "id": "u2-gx18"
+            "id": "u2-gx18",
+            "why": "O senhor takes the polite form: quer."
           },
           {
             "type": "gap-fill",
@@ -920,7 +981,8 @@
               "queremos"
             ],
             "part": "grammar",
-            "id": "u2-gx19"
+            "id": "u2-gx19",
+            "why": "Vocês goes with querem, like eles."
           },
           {
             "type": "gap-fill",
@@ -935,7 +997,8 @@
               "Queria"
             ],
             "part": "grammar",
-            "id": "u2-gx20"
+            "id": "u2-gx20",
+            "why": "Ordering politely: queria (I’d like)."
           },
           {
             "type": "gap-fill",
@@ -950,7 +1013,8 @@
               "quer"
             ],
             "part": "grammar",
-            "id": "u2-gx21"
+            "id": "u2-gx21",
+            "why": "A Ana is ela: quer."
           },
           {
             "type": "choose",
@@ -962,7 +1026,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx22"
+            "id": "u2-gx22",
+            "why": "Pode ser = sure, that’s fine. The usual yes to an offer."
           },
           {
             "type": "choose",
@@ -973,7 +1038,8 @@
             ],
             "answer": 1,
             "part": "grammar",
-            "id": "u2-gx23"
+            "id": "u2-gx23",
+            "why": "Queria (I’d like) is softer than quero (I want)."
           },
           {
             "type": "choose",
@@ -985,7 +1051,8 @@
             ],
             "answer": 0,
             "part": "grammar",
-            "id": "u2-gx24"
+            "id": "u2-gx24",
+            "why": "You answer about yourself: quero."
           },
           {
             "type": "sentence-builder",
@@ -1001,7 +1068,8 @@
             ],
             "answer": "Queria um chá por favor",
             "part": "grammar",
-            "id": "u2-gx25"
+            "id": "u2-gx25",
+            "why": "Polite ordering: queria. Chá is masculine: um chá."
           },
           {
             "type": "sentence-builder",
@@ -1015,7 +1083,8 @@
             ],
             "answer": "Queres um café",
             "part": "grammar",
-            "id": "u2-gx26"
+            "id": "u2-gx26",
+            "why": "To a friend: queres. Café is masculine: um café."
           },
           {
             "type": "translate",
@@ -1025,7 +1094,8 @@
               "Queria uma torrada, se faz favor"
             ],
             "part": "grammar",
-            "id": "u2-gx27"
+            "id": "u2-gx27",
+            "why": "Polite: queria. Torrada is feminine: uma torrada."
           },
           {
             "type": "translate",
@@ -1035,7 +1105,36 @@
               "Nós queremos dois cafés"
             ],
             "part": "grammar",
-            "id": "u2-gx28"
+            "id": "u2-gx28",
+            "why": "Nós queremos. Café is masculine: dois cafés."
+          },
+          {
+            "id": "u2-gt01",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "No café",
+            "text": "— Bom dia! O que ___ (querer)? — ___ (querer) um galão, por favor. E tu, Ana, o que ___ (querer)? — Eu ___ (querer) um chá. Os miúdos ___ (querer) sumo de laranja.",
+            "answers": [
+              [
+                "quer"
+              ],
+              [
+                "Queria",
+                "Quero"
+              ],
+              [
+                "queres"
+              ],
+              [
+                "quero",
+                "queria"
+              ],
+              [
+                "querem"
+              ]
+            ],
+            "en": "Good morning! What would you like? — I’d like a galão, please. And you, Ana, what do you want? — I want a tea. The kids want orange juice.",
+            "why": "The waiter is polite: quer. Eu quero (or queria to be polite), tu queres, eles querem."
           }
         ]
       }
