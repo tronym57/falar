@@ -1137,6 +1137,200 @@
             "why": "The waiter is polite: quer. Eu quero (or queria to be polite), tu queres, eles querem."
           }
         ]
+      },
+      {
+        "id": "u2-t3",
+        "title": "Tem? Tenho! Say yes with the verb",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "Answer with the verb",
+            "text": "To answer a yes/no question, Portuguese usually repeats the verb in your own form instead of saying just sim. Tem troco? Tenho. Queres um café? Quero. For no: não + the verb: Não tenho."
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u2-g11",
+                "pt": "Tem pastéis de nata? Temos.",
+                "en": "Do you have custard tarts? We do."
+              },
+              {
+                "id": "u2-g12",
+                "pt": "Queres um café? Quero, obrigado.",
+                "en": "Do you want a coffee? Yes, please."
+              },
+              {
+                "id": "u2-g13",
+                "pt": "É para levar? É.",
+                "en": "Is it to take away? It is."
+              },
+              {
+                "id": "u2-g14",
+                "pt": "Fala inglês? Falo um bocadinho.",
+                "en": "Do you speak English? A little."
+              },
+              {
+                "id": "u2-g15",
+                "pt": "Tem troco? Não tenho, desculpe.",
+                "en": "Do you have change? No, sorry."
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "Sim on its own can sound abrupt. Tenho, or Sim, tenho, sounds natural. The verb changes to your form: the question has tem or queres, you answer tenho or quero."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u2-gx29",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "“Tem troco?” You do. You say:",
+            "options": [
+              "Tenho.",
+              "Tem.",
+              "Temos troco tem."
+            ],
+            "answer": 0,
+            "why": "Answer with the verb in your own form: tenho (I have)."
+          },
+          {
+            "id": "u2-gx30",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "“Queres um café?” Yes, please:",
+            "options": [
+              "Quero, obrigado.",
+              "Queres, obrigado.",
+              "Quer, obrigado."
+            ],
+            "answer": 0,
+            "why": "Your form of querer: quero."
+          },
+          {
+            "id": "u2-gx31",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "“É para levar?” Yes:",
+            "options": [
+              "É.",
+              "Sou.",
+              "Está."
+            ],
+            "answer": 0,
+            "why": "Repeat the same verb: é."
+          },
+          {
+            "id": "u2-gx32",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "“Fala inglês?” A little:",
+            "options": [
+              "Falo um bocadinho.",
+              "Fala um bocadinho.",
+              "Falas um bocadinho."
+            ],
+            "answer": 0,
+            "why": "About yourself: falo."
+          },
+          {
+            "id": "u2-gx33",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Tem pastéis de nata? ___.",
+            "en": "Do you have custard tarts? We do.",
+            "answers": [
+              "Temos"
+            ],
+            "options": [
+              "Tem",
+              "Temos",
+              "Tenho"
+            ],
+            "why": "The shop answers for all of them (nós): temos."
+          },
+          {
+            "id": "u2-gx34",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Tem multibanco? Não, não ___.",
+            "en": "Do you take cards? No, we don’t.",
+            "answers": [
+              "temos"
+            ],
+            "options": [
+              "tem",
+              "temos"
+            ],
+            "why": "Não + the verb: não temos."
+          },
+          {
+            "id": "u2-gx35",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Estás bem? ___.",
+            "en": "Are you OK? I am.",
+            "answers": [
+              "Estou"
+            ],
+            "options": [
+              "Estou",
+              "Estás",
+              "Está"
+            ],
+            "why": "Your form of estar: estou."
+          },
+          {
+            "id": "u2-gx36",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "Queres açúcar? Não, não ___, obrigado.",
+            "en": "Do you want sugar? No, thanks.",
+            "answers": [
+              "quero"
+            ],
+            "options": [
+              "quero",
+              "queres"
+            ],
+            "why": "Não + your form: não quero."
+          },
+          {
+            "id": "u2-gx37",
+            "type": "translate",
+            "part": "grammar",
+            "en": "“Tem troco?” Answer: I do.",
+            "answers": [
+              "Tenho",
+              "Sim, tenho"
+            ],
+            "why": "Repeat the verb in your form: tenho."
+          },
+          {
+            "id": "u2-gt03",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Na pastelaria",
+            "text": "— Bom dia! Tem pão? — ___ (ter), sim. — É fresco? — ___ (ser)! — Aceita cartão? — Não, não ___ (aceitar), só dinheiro.",
+            "answers": [
+              [
+                "Temos",
+                "Tenho"
+              ],
+              [
+                "É"
+              ],
+              [
+                "aceito",
+                "aceitamos"
+              ]
+            ],
+            "en": "Good morning! Do you have bread? — We do. — Is it fresh? — It is! — Do you take cards? — No, I don’t, cash only.",
+            "why": "Answer with the verb in your own form: temos, é, não aceito."
+          }
+        ]
       }
     ]
   },

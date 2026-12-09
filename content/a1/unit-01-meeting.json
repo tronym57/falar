@@ -408,6 +408,27 @@
       "en": "Have a good day!",
       "to": "polite",
       "when": "Leaving a shop or saying goodbye to the cashier."
+    },
+    {
+      "id": "u1-p21",
+      "pt": "Este é o meu amigo Rui.",
+      "en": "This is my friend Rui.",
+      "note": "For a woman: Esta é a minha amiga Ana.",
+      "when": "Introducing a friend."
+    },
+    {
+      "id": "u1-p22",
+      "pt": "Esta é a Inês.",
+      "en": "This is Inês.",
+      "note": "Names take o / a in Portugal: o Rui, a Inês.",
+      "when": "Introducing someone by name."
+    },
+    {
+      "id": "u1-p23",
+      "pt": "Conheces o Rui?",
+      "en": "Do you know Rui?",
+      "to": "friend",
+      "when": "Checking whether two people have met."
     }
   ],
   "vocab": [

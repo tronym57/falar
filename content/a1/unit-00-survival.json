@@ -372,6 +372,19 @@
       "pt": "Igualmente.",
       "en": "Likewise. / You too.",
       "when": "Someone says “Bom fim de semana!” and you wish it back."
+    },
+    {
+      "id": "u0-p21",
+      "pt": "O que quer dizer isto?",
+      "en": "What does this mean?",
+      "note": "Also: O que significa…? (What does … mean?)",
+      "when": "Pointing at a word on a menu, a sign or a message."
+    },
+    {
+      "id": "u0-p22",
+      "pt": "Como se escreve?",
+      "en": "How do you spell it?",
+      "when": "Someone tells you a name or a street you need to write down."
     }
   ],
   "vocab": [

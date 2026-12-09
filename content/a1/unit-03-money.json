@@ -1117,6 +1117,221 @@
             "why": "Plural things: custam. One thing: custa. Prices above one euro: são."
           }
         ]
+      },
+      {
+        "id": "u3-t3",
+        "title": "Above 100: cem, cento, mil",
+        "sections": [
+          {
+            "type": "rule",
+            "title": "Cem or cento?",
+            "text": "Exactly 100 is cem. With more after it, it’s cento: cento e um, cento e vinte. 1000 is just mil, never um mil. E joins the parts: duzentos e cinquenta, mil e quinhentos."
+          },
+          {
+            "type": "table",
+            "caption": "The hundreds",
+            "head": [
+              "",
+              ""
+            ],
+            "rows": [
+              [
+                "100 cem",
+                "200 duzentos"
+              ],
+              [
+                "101 cento e um",
+                "300 trezentos"
+              ],
+              [
+                "150 cento e cinquenta",
+                "400 quatrocentos"
+              ],
+              [
+                "500 quinhentos",
+                "600 seiscentos"
+              ],
+              [
+                "700 setecentos",
+                "800 oitocentos"
+              ],
+              [
+                "900 novecentos",
+                "1000 mil"
+              ]
+            ]
+          },
+          {
+            "type": "examples",
+            "items": [
+              {
+                "id": "u3-g08",
+                "pt": "Custa cento e vinte euros.",
+                "en": "It costs €120."
+              },
+              {
+                "id": "u3-g09",
+                "pt": "São duzentos e cinquenta euros.",
+                "en": "It’s €250."
+              },
+              {
+                "id": "u3-g10",
+                "pt": "Quinhentos gramas de queijo, por favor.",
+                "en": "500 grams of cheese, please."
+              },
+              {
+                "id": "u3-g11",
+                "pt": "mil e quinhentos",
+                "en": "1,500"
+              },
+              {
+                "id": "u3-g12",
+                "pt": "dois mil e vinte e seis",
+                "en": "2026"
+              }
+            ]
+          },
+          {
+            "type": "tip",
+            "text": "From 200, the hundreds change with the noun like um / uma: duzentos euros, duzentas pessoas. Grama, the weight, is masculine: duzentos gramas."
+          }
+        ],
+        "exercises": [
+          {
+            "id": "u3-gx28",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "How do you say 100?",
+            "options": [
+              "cem",
+              "cento",
+              "um cem"
+            ],
+            "answer": 0,
+            "why": "Exactly 100 is cem. Cento only with more after it: cento e um."
+          },
+          {
+            "id": "u3-gx29",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "How do you say 120?",
+            "options": [
+              "cento e vinte",
+              "cem e vinte",
+              "cento vinte"
+            ],
+            "answer": 0,
+            "why": "Above 100: cento + e + the rest."
+          },
+          {
+            "id": "u3-gx30",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "How do you say 500?",
+            "options": [
+              "quinhentos",
+              "cincocentos",
+              "cinco cem"
+            ],
+            "answer": 0,
+            "why": "500 is irregular: quinhentos."
+          },
+          {
+            "id": "u3-gx31",
+            "type": "choose",
+            "part": "grammar",
+            "prompt": "How do you say 1000?",
+            "options": [
+              "mil",
+              "um mil",
+              "cem cem"
+            ],
+            "answer": 0,
+            "why": "Just mil, without um."
+          },
+          {
+            "id": "u3-gx32",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "São ___ euros.",
+            "en": "It’s €250.",
+            "answers": [
+              "duzentos e cinquenta"
+            ],
+            "options": [
+              "duzentos e cinquenta",
+              "dois cem e cinquenta",
+              "duzentas e cinquenta"
+            ],
+            "why": "Euros are masculine: duzentos. E comes before the last part."
+          },
+          {
+            "id": "u3-gx33",
+            "type": "gap-fill",
+            "part": "grammar",
+            "pt": "___ pessoas.",
+            "en": "Two hundred people.",
+            "answers": [
+              "Duzentas"
+            ],
+            "options": [
+              "Duzentos",
+              "Duzentas"
+            ],
+            "why": "Pessoa is feminine, so duzentas."
+          },
+          {
+            "id": "u3-gx34",
+            "type": "translate",
+            "part": "grammar",
+            "en": "€300 (write it as words)",
+            "answers": [
+              "trezentos euros"
+            ],
+            "why": "Trezentos: three hundreds."
+          },
+          {
+            "id": "u3-gx35",
+            "type": "translate",
+            "part": "grammar",
+            "en": "1,500 (write it as a word)",
+            "answers": [
+              "mil e quinhentos"
+            ],
+            "why": "Mil + e + quinhentos."
+          },
+          {
+            "id": "u3-gx36",
+            "type": "listen-choose",
+            "part": "grammar",
+            "pt": "cento e cinquenta",
+            "options": [
+              "150",
+              "115",
+              "500",
+              "105"
+            ],
+            "answer": 0,
+            "why": "Cento e cinquenta = 100 + 50."
+          },
+          {
+            "id": "u3-gt02",
+            "type": "gap-text",
+            "part": "grammar",
+            "title": "Na loja de surf",
+            "text": "— Quanto custa a prancha? — Custa ___ (350) euros. — E o fato? — ___ (120) euros.",
+            "answers": [
+              [
+                "trezentos e cinquenta"
+              ],
+              [
+                "Cento e vinte"
+              ]
+            ],
+            "en": "How much is the board? — It costs €350. — And the wetsuit? — €120.",
+            "why": "Above 100: cento e…; 300 is trezentos; e comes before the last part."
+          }
+        ]
       }
     ]
   },
