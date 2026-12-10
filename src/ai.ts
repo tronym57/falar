@@ -132,11 +132,12 @@ export type Turn = { role: 'user' | 'model'; text: string }
 
 /**
  * Flash models "think" before the first word by default, which can take many seconds.
- * 2.5 turns it off with a budget of 0; Gemini 3 and later take a level instead ("low" works on all of them).
+ * 2.5 turns it off with a budget of 0; Gemini 3 and later take a level instead.
  */
 export function quickThinking(model: string, config: Record<string, unknown>) {
   if (/gemini-2\.5-flash/.test(model)) config.thinkingConfig = { thinkingBudget: 0 }
-  else if (/gemini-([3-9]|\d{2,})/.test(model)) config.thinkingConfig = { thinkingLevel: 'low' }
+  // Flash models also take "minimal", the fastest; other models stop at "low".
+  else if (/gemini-([3-9]|\d{2,})/.test(model)) config.thinkingConfig = { thinkingLevel: /flash/.test(model) ? 'minimal' : 'low' }
 }
 
 /** One request; the reply must match `schema` (Gemini's OpenAPI subset). */
@@ -149,9 +150,11 @@ export async function generateJson<T>(opts: { system: string; turns: Turn[]; sch
 async function generateJsonWith<T>(key: string, model: string, opts: { system: string; turns: Turn[]; schema: object; temperature?: number }): Promise<T> {
   const generationConfig: Record<string, unknown> = { responseMimeType: 'application/json', responseSchema: opts.schema, temperature: opts.temperature ?? 0.7 }
   quickThinking(model, generationConfig)
-  {
+  // A time limit, so a stuck request ends in an error you can retry instead of dots forever.
+  return withWatchdog(undefined, 2 * STALL_MS, async signal => {
     const data = await call(`${model}:generateContent`, key, {
       method: 'POST',
+      signal,
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: opts.system }] },
         contents: opts.turns.map(t => ({ role: t.role, parts: [{ text: t.text }] })),
@@ -162,7 +165,7 @@ async function generateJsonWith<T>(key: string, model: string, opts: { system: s
     const text = c?.content?.parts?.map(p => p.text ?? '').join('') ?? ''
     if (!text) throw new AiError('blocked', c?.finishReason === 'SAFETY' ? 'Gemini refused to answer that. Try saying it differently.' : 'Gemini sent an empty answer. Try again.')
     try { return JSON.parse(text) as T } catch { throw new AiError('other', 'Gemini sent an answer the app could not read. Try again.') }
-  }
+  })
 }
 
 /**

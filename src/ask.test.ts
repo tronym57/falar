@@ -47,8 +47,9 @@ describe('quick thinking', () => {
   const cfg = (model: string) => { const c: Record<string, unknown> = {}; quickThinking(model, c); return c.thinkingConfig }
   it('turns thinking off on 2.5 Flash and down on Gemini 3 and later', () => {
     expect(cfg('models/gemini-2.5-flash')).toEqual({ thinkingBudget: 0 })
-    expect(cfg('models/gemini-3-flash')).toEqual({ thinkingLevel: 'low' })
-    expect(cfg('models/gemini-4.1-flash')).toEqual({ thinkingLevel: 'low' })
+    expect(cfg('models/gemini-3-flash')).toEqual({ thinkingLevel: 'minimal' })
+    expect(cfg('models/gemini-4.1-flash')).toEqual({ thinkingLevel: 'minimal' })
+    expect(cfg('models/gemini-3-pro')).toEqual({ thinkingLevel: 'low' })
     expect(cfg('models/gemini-2.0-flash')).toBeUndefined()
   })
 })

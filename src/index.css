@@ -294,12 +294,12 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .se
 .reveal { text-align: center; font-size: 22px; font-weight: 600; margin-bottom: 12px; }
 
 .options { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-.row-options { flex-direction: row; flex-wrap: wrap; }
+.row-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .option { font: inherit; font-size: 17px; text-align: left; padding: 15px 18px; min-height: 56px; border-radius: 14px;
   border: 1.5px solid var(--line); background: var(--surface-1); color: var(--text); width: 100%; box-shadow: var(--shadow-1);
   transition: transform 90ms ease; }
 .option:active { transform: scale(0.98); background: var(--surface-2); }
-.row-options .option { width: auto; flex: 1 1 auto; text-align: center; }
+.row-options .option { text-align: center; padding-inline: 10px; }
 .option.right { border-color: var(--color-success); background: color-mix(in oklab, var(--color-success) 12%, var(--surface-1)); }
 .option.wrong { border-color: var(--miss-line); background: var(--miss-bg); }
 
@@ -378,6 +378,7 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .se
 .bubble.typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite ease-in-out; }
 .bubble.typing span:nth-child(2) { animation-delay: .15s; }
 .bubble.typing span:nth-child(3) { animation-delay: .3s; }
+.talk-slow { font-size: 14px; margin: 4px 0 0; }
 @keyframes blink { 50% { opacity: .25; } }
 .talk-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 10px 16px calc(env(safe-area-inset-bottom) + 6px);
   background: var(--surface-1); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
@@ -421,6 +422,8 @@ h1 + .sect, .section-label + .sect, .step-head + .sect, .status-bar + .sect, .se
 .feedback > b:first-child { display: block; font-size: 22px; margin-bottom: 6px; }
 .feedback .btn { margin-top: 10px; }
 .feedback .meaning { margin-top: 4px; }
+.feedback .word-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.feedback .word-actions .btn { margin: 0; }
 .feedback .practise-more { border: 1px solid color-mix(in oklab, currentColor 25%, transparent); }
 .feedback.ok { background: color-mix(in oklab, var(--color-success) 13%, var(--surface-1)); border-color: var(--color-success); }
 .feedback.ok > b:first-child { color: var(--color-success); }

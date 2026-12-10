@@ -456,7 +456,10 @@ function VerbTable({ ex, locked, onAnswer }: Props<'verb-table'>) {
 // ---------- a short text with gaps: type each, check them all, see each one marked ----------
 function GapText({ ex, locked, onAnswer }: Props<'gap-text'>) {
   const toast = useToast()
-  const parts = ex.text.split('___')
+  // When every gap has the same hint, say it once above the text, not after each gap.
+  const hints = [...ex.text.matchAll(/___ \(([^)]*)\)/g)].map(m => m[1])
+  const shared = hints.length === ex.answers.length && hints.every(h => h === hints[0]) ? hints[0] : null
+  const parts = (shared ? ex.text.replaceAll(`___ (${shared})`, '___') : ex.text).split('___')
   const [values, setValues] = useState(() => ex.answers.map(() => ''))
   const [results, setResults] = useState<MatchResult[] | null>(null)
   const refs = useRef<(HTMLInputElement | null)[]>([])
@@ -489,7 +492,7 @@ function GapText({ ex, locked, onAnswer }: Props<'gap-text'>) {
 
   return (
     <>
-      <p className="ex-label">Fill the gaps:<span className="ex-prompt">{ex.title}</span></p>
+      <p className="ex-label">{shared ? <>Fill the gaps with <b>{shared}</b>:</> : 'Fill the gaps:'}<span className="ex-prompt">{ex.title}</span></p>
       <p className="gap-text" lang="pt-PT">
         {parts.map((p, i) => (
           <span key={i}>

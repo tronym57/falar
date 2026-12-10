@@ -19,6 +19,12 @@ describe('buildQueue', () => {
     expect(buildQueue(cards, now)).toEqual(['due-early', 'due-late', 'new-1'])
   })
 
+  it('leaves out words marked known', () => {
+    const cards = [card('new-1', { known: '2026-11-09T08:00:00Z' }), card('new-2'),
+      card('due', { known: '2026-11-09T08:00:00Z' }, { state: State.Review, due: new Date('2026-11-08T08:00:00Z') })]
+    expect(buildQueue(cards, now)).toEqual(['new-2'])
+  })
+
   it('caps new cards per day, counting ones already introduced today', () => {
     const fresh = Array.from({ length: 30 }, (_, i) => card(`n${String(i).padStart(2, '0')}`))
     expect(buildQueue(fresh, now, 15)).toHaveLength(15)

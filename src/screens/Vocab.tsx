@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type ReviewCard } from '../db'
 import { a1Content } from '../content'
 import { AudioRow, SlowToggle } from '../components/AudioRow'
-import { addCustomWord, cardFaces, deleteCustomWord, intervalLabel, isTricky, isWeak, reverseId, State, type CardFace } from '../review'
+import { addCustomWord, cardFaces, deleteCustomWord, intervalLabel, isTricky, isWeak, markKnown, reverseId, State, type CardFace } from '../review'
 import { useToast } from '../toast'
 import { rng, wordQuestions } from '../test'
 
@@ -20,6 +20,7 @@ const isDue = (c: ReviewCard, now: Date) => c.fsrs.state !== State.New && new Da
 function status(pair: ReviewCard[], unit: number, now: Date): { label: string; cls: string } {
   // No review cards yet: the word joins your daily review once you finish its unit lesson.
   if (!pair.length) return { label: `Learn in Unit ${unit}`, cls: '' }
+  if (pair.some(c => c.known)) return { label: 'Known ✓', cls: 'badge-ghost' }
   if (pair.every(c => c.fsrs.state === State.New)) return { label: 'New', cls: 'badge-info' }
   if (pair.some(isTricky)) return { label: 'Tricky', cls: 'badge-error' }
   if (pair.some(isWeak)) return { label: 'Weak', cls: 'badge-error' }
@@ -57,7 +58,8 @@ export default function Vocab() {
   const train = async () => {
     if (!shown.length) return toast('No words to train in this list. Change the filter or search.')
     // Only words you've learned (they're in your review); the rest open with their unit's lesson.
-    const learned = shown.filter(f => pairOf(f.id).length)
+    // Words you marked "I know this" stay out.
+    const learned = shown.filter(f => pairOf(f.id).length && !pairOf(f.id).some(c => c.known))
     if (!learned.length) return toast('None of these words is learned yet. They open when you finish their unit’s Key phrases or Vocabulary step.')
     const rand = rng(Date.now())
     const rank = (f: CardFace) => { const p = pairOf(f.id); return p.some(isWeak) ? 0 : p.some(c => isDue(c, now)) ? 1 : 2 }
@@ -83,7 +85,7 @@ export default function Vocab() {
       </div>
 
       <button className="btn btn-primary btn-block btn-big" style={{ marginBottom: 12 }} onClick={train}>
-        Train these words<small>{(() => { const n = shown.filter(f => pairOf(f.id).length).length; return n ? `${Math.min(n, TRAIN_LENGTH)} questions from words you've learned · weakest first` : 'No learned words in this list yet' })()}</small>
+        Train these words<small>{(() => { const n = shown.filter(f => pairOf(f.id).length && !pairOf(f.id).some(c => c.known)).length; return n ? `${Math.min(n, TRAIN_LENGTH)} questions from words you've learned · weakest first` : 'No learned words in this list yet' })()}</small>
       </button>
       {adding ? <AddWord onDone={() => setAdding(false)} /> : (
         <button className="btn btn-tonal btn-block btn-big" style={{ marginBottom: 32 }} onClick={() => setAdding(true)}>+ Add a word you heard</button>
@@ -94,9 +96,16 @@ export default function Vocab() {
         {shown.length === 0 && <p>{filter === 'mine' ? 'You haven’t added any words yet.' : 'Nothing matches.'}</p>}
         {shown.map(f => {
           const st = status(pairOf(f.id), f.unit, now)
+          const known = pairOf(f.id).some(c => c.known)
           return (
             <div key={f.id} className="vocab-item">
               <AudioRow id={f.id} pt={f.pt} en={f.en} tts={f.custom} aside={<span className={'badge badge-sm badge-soft ' + st.cls}>{st.label}</span>} />
+              {known && (
+                <button className="btn btn-xs btn-ghost px-0" onClick={async () => {
+                  try { await markKnown({ id: f.id, unit: f.unit }, false); toast(`"${f.pt}" is back in your review.`) }
+                  catch (e) { toast(`Couldn't change this: ${(e as Error).message}`, 'error') }
+                }}>Bring back to review</button>
+              )}
               {f.custom && (
                 <button className="btn btn-xs btn-ghost text-error px-0" onClick={async () => {
                   if (!confirm(`Delete "${f.pt}" from your words?`)) return

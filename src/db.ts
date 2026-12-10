@@ -49,6 +49,7 @@ export type ReviewCard = {
   introducedAt?: string // first time it was shown in a review
   ex?: import('./content/types').Exercise // grammar cards (gx:…): the question, as asked when you missed it
   tricky?: string // when you tapped "Practise this more": it comes up more until the review spaces it out
+  known?: string // when you tapped "I know this": it no longer comes up in reviews or the Vocabulary drill
 }
 
 export type ReviewLog = { id?: number; cardId: string; rating: number; at: string }

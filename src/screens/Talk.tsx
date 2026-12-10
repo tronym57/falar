@@ -150,6 +150,7 @@ export function TalkChat() {
           </div>
         ))}
         {busy && <div className="chat-line them"><div className="bubble typing" aria-label={`${scene.character} is typing`}><span /><span /><span /></div></div>}
+        {busy && <SlowNote />}
         <div ref={endRef} />
       </div>
 
@@ -208,4 +209,11 @@ function summary(c: Conversation) {
   const mine = c.messages.filter(m => m.who === 'me')
   const fixed = mine.filter(m => m.who === 'me' && m.correction).length
   return `You said ${mine.length} ${mine.length === 1 ? 'thing' : 'things'}${fixed ? `, ${fixed} with a correction to look at` : ', all without corrections'}.`
+}
+
+/** After a few seconds of dots, say that it's Gemini being slow, not the app stuck. */
+function SlowNote() {
+  const [slow, setSlow] = useState(false)
+  useEffect(() => { const t = setTimeout(() => setSlow(true), 8000); return () => clearTimeout(t) }, [])
+  return slow ? <p className="muted talk-slow">Still waiting for Gemini. It's slow right now; the answer is on its way.</p> : null
 }

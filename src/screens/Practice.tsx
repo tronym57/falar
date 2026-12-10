@@ -12,7 +12,7 @@ import { CHIME_MS, playChime } from '../chime'
 import { PASS_MARK, logAttempt, markStepDone, saveScore } from '../progress'
 import { unitSteps } from '../units'
 import { PARTS, partOf, rng, scoreByPart, wordQuestions } from '../test'
-import { addGrammarMistake, cardFaces, markTricky } from '../review'
+import { addGrammarMistake, cardFaces, markKnown, markTricky } from '../review'
 import { useToast } from '../toast'
 import { newRound } from '../rounds'
 import { pairOnScreen, phraseTips, translationOf } from '../translation'
@@ -169,6 +169,25 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
     }
   }
 
+  // "I know this": the word leaves the review and the Vocabulary drill, and its other questions leave this round.
+  const knowIt = async () => {
+    if (!word || more !== null) return
+    setMore('saving')
+    try {
+      await markKnown(word)
+      const about = (id: string) => { const x = byId[id] ?? items.find(y => y.id === id); return !!x && wordOf(x)?.id === word.id }
+      const [head, ...rest] = session.queue
+      const kept = rest.filter(id => !about(id))
+      const dropped = new Set(rest.filter(about)).size
+      const base = { ...session, queue: [head, ...kept], total: session.total - dropped }
+      toast("Got it. It won't come up again. You can bring it back from Vocabulary.")
+      await next(base)
+    } catch (e) {
+      setMore(null)
+      toast(`Couldn't save this: ${(e as Error).message}`, 'error')
+    }
+  }
+
   // On iPhone the keyboard only opens from a tap, so focus a hidden field now if the next question is typed.
   const keepKeyboard = (base: PracticeSession) => {
     const id = base.queue[1] ?? (answer && !answer.result.ok && requeue ? current.id : '')
@@ -258,9 +277,14 @@ export default function Practice({ sessionKey, items: fixed, nextRound, mode, un
             <button className={'btn btn-block btn-big ' + (ok ? 'btn-success' : 'btn-miss')} onClick={() => next()}>Continue</button>
             {/* Only after a right answer: a wrong one comes back anyway. */}
             {word && ok && (
-              <button className="btn btn-ghost btn-block btn-sm practise-more" disabled={more !== null} onClick={practiseMore}>
-                {more === null ? '🔁 Practise this more' : 'Adding…'}
-              </button>
+              <div className="word-actions">
+                <button className="btn btn-ghost btn-sm practise-more" disabled={more !== null} onClick={practiseMore}>
+                  {more === null ? '🔁 Practise more' : 'Saving…'}
+                </button>
+                <button className="btn btn-ghost btn-sm practise-more" disabled={more !== null} onClick={knowIt}>
+                  ✓ I know this
+                </button>
+              </div>
             )}
           </motion.div>
         )

@@ -81,6 +81,7 @@ export function buildQueue(cards: ReviewCard[], now: Date, newPerDay = NEW_PER_D
     if (queued.has(w) || (seenToday.has(w) && seenToday.get(w) !== c.id)) return false
     queued.add(w); out.push(c.id); return true
   }
+  cards = cards.filter(c => !c.known)
   cards
     .filter(c => c.fsrs.state !== State.New && new Date(c.fsrs.due) <= now)
     .sort((a, b) => +new Date(a.fsrs.due) - +new Date(b.fsrs.due))
@@ -141,6 +142,21 @@ export async function markTricky(word: { id: string; unit: number }, now = new D
       const prev = await db.cards.get(id)
       const base: ReviewCard = prev ?? { id, unit: word.unit, fsrs: createEmptyCard(now), addedAt: now.toISOString() }
       await db.cards.put({ ...base, tricky: now.toISOString(), fsrs: grade(base.fsrs, now, Rating.Again), introducedAt: base.introducedAt ?? now.toISOString() })
+    }
+  })
+}
+
+/**
+ * "I know this": both cards of the word stop coming up in the review and the Vocabulary drill.
+ * `on = false` brings it back, where its schedule left off.
+ */
+export async function markKnown(word: { id: string; unit: number }, on = true, now = new Date()) {
+  await db.transaction('rw', db.cards, async () => {
+    for (const id of [word.id, reverseId(word.id)]) {
+      const prev = await db.cards.get(id)
+      const base: ReviewCard = prev ?? { id, unit: word.unit, fsrs: createEmptyCard(now), addedAt: now.toISOString() }
+      const { known: _k, tricky: _t, ...rest } = base
+      await db.cards.put(on ? { ...rest, known: now.toISOString() } : { ...rest, ...(base.tricky && { tricky: base.tricky }) })
     }
   })
 }
